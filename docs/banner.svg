@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EEF7E6"/><stop offset="0.55" stop-color="#F3F5F0"/><stop offset="1" stop-color="#E8F0F7"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#0C1C10" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1200" height="420" rx="24" fill="url(#bg)"/>
+
+  <text x="56" y="70" font-size="12" font-weight="700" letter-spacing="3" fill="#3C7712">EXPERIMENT PROPOSER</text>
+  <text x="56" y="112" font-size="34" font-weight="800" fill="#15201A" letter-spacing="-1">Which test next?</text>
+  <text x="56" y="140" font-size="15" fill="#566055">Your past results rank your backlog, every week.</text>
+
+  <!-- backlog -->
+  <text x="56" y="190" font-size="11" font-weight="700" letter-spacing="2" fill="#717C70">BACKLOG</text>
+  <g font-size="13" fill="#3C453C">
+    <rect x="56" y="202" width="300" height="34" rx="9" fill="#fff" stroke="#DCE1D8"/><text x="72" y="224">Guest checkout</text>
+    <rect x="56" y="244" width="300" height="34" rx="9" fill="#fff" stroke="#DCE1D8"/><text x="72" y="266">Size guide by the size buttons</text>
+    <rect x="56" y="286" width="300" height="34" rx="9" fill="#fff" stroke="#DCE1D8" opacity=".75"/><text x="72" y="308" opacity=".75">Countdown clock for sale items</text>
+    <rect x="56" y="328" width="300" height="34" rx="9" fill="#fff" stroke="#DCE1D8" opacity=".5"/><text x="72" y="350" opacity=".5">Newsletter popup</text>
+  </g>
+  <path d="M376 282 C 420 282, 420 282, 456 282" stroke="#8FE06A" stroke-width="3" fill="none"/>
+  <path d="M448 274 L460 282 L448 290" stroke="#5DB021" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- brief -->
+  <g filter="url(#sh)"><rect x="480" y="168" width="664" height="212" rx="20" fill="#fff"/></g>
+  <text x="508" y="206" font-size="26" font-weight="800" fill="#717C70">1</text>
+  <text x="540" y="200" font-size="17" font-weight="700" fill="#15201A">Guest checkout</text>
+  <text x="540" y="219" font-size="12" fill="#717C70">basket page, all traffic</text>
+  <rect x="1050" y="186" width="70" height="24" rx="12" fill="#FBF1D8"/><circle cx="1064" cy="198" r="4" fill="#E2A017"/>
+  <text x="1074" y="202" font-size="11" font-weight="600" fill="#8F5E00">Waiting</text>
+
+  <rect x="508" y="236" width="300" height="88" rx="12" fill="#E8F0F7" stroke="#B5CDE0"/>
+  <text x="524" y="257" font-size="10" font-weight="700" letter-spacing="2" fill="#345F80">EVIDENCE, MEASURED</text>
+  <text x="524" y="282" font-size="13" fill="#15201A" font-family="ui-monospace,Menlo,monospace">E13  +9.2%  won</text>
+  <text x="524" y="304" font-size="13" fill="#15201A" font-family="ui-monospace,Menlo,monospace">E03  +2.7%  inconclusive</text>
+
+  <rect x="820" y="236" width="300" height="88" rx="12" fill="#FBF1D8" stroke="#E2A017" stroke-dasharray="5 4"/>
+  <text x="836" y="257" font-size="10" font-weight="700" letter-spacing="2" fill="#8F5E00">ESTIMATE, A GUESS</text>
+  <text x="836" y="284" font-size="20" font-weight="700" fill="#15201A">+4.1%</text>
+  <text x="910" y="284" font-size="12" fill="#566055">lift, range +0.6% to +7.6%</text>
+  <text x="836" y="306" font-size="12" fill="#566055">about 50 extra orders a week</text>
+
+  <rect x="508" y="338" width="88" height="28" rx="14" fill="#5DB021"/><text x="552" y="357" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Approve</text>
+  <rect x="604" y="338" width="76" height="28" rx="14" fill="#fff" stroke="#DCE1D8"/><text x="642" y="357" font-size="12.5" font-weight="600" fill="#B4481C" text-anchor="middle">Reject</text>
+  <rect x="688" y="338" width="132" height="28" rx="14" fill="#fff" stroke="#DCE1D8"/><text x="754" y="357" font-size="12.5" font-weight="600" fill="#15201A" text-anchor="middle">Copy for your AI</text>
+</svg>
