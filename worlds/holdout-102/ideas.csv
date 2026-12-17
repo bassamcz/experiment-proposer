@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Courier options and costs shown early,cart,all
+I02,Survey prompt after adding to bag,cart,all
+I03,Suggest matching accessories in the basket,cart,all
+I04,Frequently bought together bundle,product,all
+I05,Flash sale banner with hours remaining,department,Adwords
+I06,Show total savings in the basket,cart,all
+I07,Model height and size worn under the photo,product,all
+I08,Popular with shoppers like you note by the checkout button,cart,all
+I09,Show how many people bought this item today,product,all
+I10,Progress bar to the free delivery threshold,cart,Adwords
+I11,Autofill address from postcode,cart,all
+I12,Express pay buttons on the item page,product,all
+I13,Similar styles when a size is sold out,product,Adwords
+I14,Customer review snippets beside the photo,product,all
+I15,Buy two get 10 percent off message,cart,all
+I16,Let people pay without registering,cart,Email
+I17,Remind basket holders the discount ends tonight,cart,all
+I18,Push notification permission request on first visit,department,all
+I19,For you row above the grid,department,Adwords
+I20,Zoom on hover for item images,product,all
+I21,Only a few left label on listing tiles,department,Facebook

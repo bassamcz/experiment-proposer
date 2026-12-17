@@ -1,0 +1,3010 @@
+{
+ "tune-001": {
+  "seed": 1,
+  "lever_effect": {
+   "social_proof": 0.02073505152388716,
+   "urgency": 0.0492970886100695,
+   "shipping_clarity": 0.019826224571003227,
+   "checkout_friction": -0.07818943389626165,
+   "imagery": 0.05432135200038706,
+   "recommendations": 0.026782474341840678,
+   "discount_framing": -0.03221719412161711,
+   "navigation": 0.034867086251781185,
+   "sizing_help": 0.021874343771164543,
+   "interruptions": 0.01764794979933156
+  },
+  "ideas": {
+   "I01": {
+    "lever": "checkout_friction",
+    "lift": -0.05991,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "shipping_clarity",
+    "lift": 0.01382,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "urgency",
+    "lift": 0.02658,
+    "value": 9.806,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "recommendations",
+    "lift": 0.03972,
+    "value": 48.409,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "social_proof",
+    "lift": 0.01931,
+    "value": 23.538,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "navigation",
+    "lift": 0.01694,
+    "value": 6.248,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "interruptions",
+    "lift": 0.02264,
+    "value": 27.593,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "imagery",
+    "lift": 0.03294,
+    "value": 17.958,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "imagery",
+    "lift": 0.04472,
+    "value": 24.377,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "urgency",
+    "lift": 0.04178,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E04"
+   },
+   "I11": {
+    "lever": "navigation",
+    "lift": 0.03485,
+    "value": 12.856,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "imagery",
+    "lift": 0.02056,
+    "value": 25.056,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "interruptions",
+    "lift": 0.0309,
+    "value": 37.665,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "interruptions",
+    "lift": 0.02339,
+    "value": 8.628,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "checkout_friction",
+    "lift": -0.08207,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "urgency",
+    "lift": 0.04722,
+    "value": 57.547,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "shipping_clarity",
+    "lift": 0.02685,
+    "value": 14.638,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "discount_framing",
+    "lift": -0.02931,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "sizing_help",
+    "lift": 0.03506,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E05"
+   },
+   "I20": {
+    "lever": "social_proof",
+    "lift": 0.01885,
+    "value": 22.976,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "recommendations",
+    "lift": 0.03993,
+    "value": 48.661,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "checkout_friction",
+   "E02": "discount_framing",
+   "E03": "shipping_clarity",
+   "E04": "urgency",
+   "E05": "sizing_help",
+   "E06": "sizing_help",
+   "E07": "shipping_clarity",
+   "E08": "navigation",
+   "E09": "imagery",
+   "E10": "navigation",
+   "E11": "recommendations",
+   "E12": "sizing_help",
+   "E13": "checkout_friction",
+   "E14": "recommendations",
+   "E15": "navigation",
+   "E16": "sizing_help",
+   "E17": "shipping_clarity",
+   "E18": "social_proof",
+   "E19": "discount_framing",
+   "E20": "recommendations",
+   "E21": "recommendations",
+   "E22": "interruptions"
+  }
+ },
+ "tune-002": {
+  "seed": 2,
+  "lever_effect": {
+   "social_proof": 0.011343202907611984,
+   "urgency": -0.031364906488844845,
+   "shipping_clarity": -0.024783812603513606,
+   "checkout_friction": -0.14648804295839132,
+   "imagery": 0.10798244296325411,
+   "recommendations": 0.06864995232223373,
+   "discount_framing": -0.01952537021206946,
+   "navigation": 0.046428395203659684,
+   "sizing_help": 0.016872640187858955,
+   "interruptions": -0.03322937018544314
+  },
+  "ideas": {
+   "I01": {
+    "lever": "sizing_help",
+    "lift": 0.00255,
+    "value": 3.102,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "checkout_friction",
+    "lift": -0.15903,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "social_proof",
+    "lift": -0.00794,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "urgency",
+    "lift": -0.03789,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "checkout_friction",
+    "lift": -0.1653,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E15"
+   },
+   "I06": {
+    "lever": "interruptions",
+    "lift": -0.0118,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "interruptions",
+    "lift": -0.03252,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "imagery",
+    "lift": 0.13606,
+    "value": 165.817,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "imagery",
+    "lift": 0.09567,
+    "value": 116.595,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "checkout_friction",
+    "lift": -0.15903,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "navigation",
+    "lift": 0.06096,
+    "value": 22.487,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "social_proof",
+    "lift": -0.01818,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "sizing_help",
+    "lift": 0.01293,
+    "value": 15.757,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "urgency",
+    "lift": -0.02906,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "shipping_clarity",
+    "lift": -0.00979,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E01"
+   },
+   "I16": {
+    "lever": "discount_framing",
+    "lift": -0.01667,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "imagery",
+    "lift": 0.10114,
+    "value": 12.231,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "sizing_help",
+    "lift": 0.02658,
+    "value": 32.394,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "shipping_clarity",
+    "lift": -0.03495,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "imagery",
+    "lift": 0.14484,
+    "value": 17.512,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "social_proof",
+    "lift": 0.01736,
+    "value": 21.158,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "shipping_clarity",
+   "E02": "recommendations",
+   "E03": "recommendations",
+   "E04": "sizing_help",
+   "E05": "checkout_friction",
+   "E06": "interruptions",
+   "E07": "discount_framing",
+   "E08": "recommendations",
+   "E09": "discount_framing",
+   "E10": "navigation",
+   "E11": "social_proof",
+   "E12": "recommendations",
+   "E13": "urgency",
+   "E14": "urgency",
+   "E15": "checkout_friction",
+   "E16": "imagery",
+   "E17": "discount_framing",
+   "E18": "recommendations",
+   "E19": "interruptions",
+   "E20": "navigation",
+   "E21": "discount_framing",
+   "E22": "shipping_clarity"
+  }
+ },
+ "tune-003": {
+  "seed": 3,
+  "lever_effect": {
+   "social_proof": 0.12245514728311095,
+   "urgency": -0.1533399018788509,
+   "shipping_clarity": 0.02508593080354673,
+   "checkout_friction": -0.03406617636767579,
+   "imagery": -0.02715895752662675,
+   "recommendations": -0.012935829785385954,
+   "discount_framing": -0.12119916774883505,
+   "navigation": -0.013915942658651368,
+   "sizing_help": -0.0519127845764965,
+   "interruptions": 0.19937997099869295
+  },
+  "ideas": {
+   "I01": {
+    "lever": "sizing_help",
+    "lift": -0.06392,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E21"
+   },
+   "I02": {
+    "lever": "navigation",
+    "lift": -0.00529,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "navigation",
+    "lift": -0.03987,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "checkout_friction",
+    "lift": -0.04979,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E13"
+   },
+   "I05": {
+    "lever": "discount_framing",
+    "lift": -0.11305,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "shipping_clarity",
+    "lift": -0.0091,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "recommendations",
+    "lift": -0.013,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "checkout_friction",
+    "lift": -0.03772,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "sizing_help",
+    "lift": -0.02943,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "interruptions",
+    "lift": 0.19428,
+    "value": 236.777,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "discount_framing",
+    "lift": -0.1168,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "social_proof",
+    "lift": 0.11333,
+    "value": 138.118,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "sizing_help",
+    "lift": -0.02946,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "urgency",
+    "lift": -0.14997,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "recommendations",
+    "lift": -0.01092,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "discount_framing",
+    "lift": -0.10984,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "sizing_help",
+    "lift": -0.06086,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "interruptions",
+    "lift": 0.20261,
+    "value": 246.944,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "imagery",
+    "lift": -0.03908,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "imagery",
+    "lift": -0.01784,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "checkout_friction",
+    "lift": -0.0307,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "interruptions",
+   "E02": "urgency",
+   "E03": "social_proof",
+   "E04": "interruptions",
+   "E05": "sizing_help",
+   "E06": "discount_framing",
+   "E07": "recommendations",
+   "E08": "checkout_friction",
+   "E09": "discount_framing",
+   "E10": "recommendations",
+   "E11": "navigation",
+   "E12": "social_proof",
+   "E13": "checkout_friction",
+   "E14": "imagery",
+   "E15": "imagery",
+   "E16": "social_proof",
+   "E17": "sizing_help",
+   "E18": "urgency",
+   "E19": "social_proof",
+   "E20": "shipping_clarity",
+   "E21": "sizing_help",
+   "E22": "urgency"
+  }
+ },
+ "tune-004": {
+  "seed": 4,
+  "lever_effect": {
+   "social_proof": -0.03910746915670137,
+   "urgency": -0.010483037539546628,
+   "shipping_clarity": 0.0998234394834718,
+   "checkout_friction": 0.039548864989935296,
+   "imagery": -0.0984838376750788,
+   "recommendations": -0.0003121958503159186,
+   "discount_framing": -0.0374078244593036,
+   "navigation": 0.00891789139512158,
+   "sizing_help": -0.09649126705118334,
+   "interruptions": 0.014506312612611079
+  },
+  "ideas": {
+   "I01": {
+    "lever": "checkout_friction",
+    "lift": 0.02787,
+    "value": 33.968,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "recommendations",
+    "lift": -0.00148,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "recommendations",
+    "lift": -0.00087,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "checkout_friction",
+    "lift": 0.04504,
+    "value": 24.553,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "discount_framing",
+    "lift": -0.03922,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "shipping_clarity",
+    "lift": 0.1076,
+    "value": 131.129,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "recommendations",
+    "lift": 0.01845,
+    "value": 22.483,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "imagery",
+    "lift": -0.11396,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "checkout_friction",
+    "lift": 0.04203,
+    "value": 51.222,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "imagery",
+    "lift": -0.12381,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E21"
+   },
+   "I11": {
+    "lever": "social_proof",
+    "lift": -0.02089,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E14"
+   },
+   "I12": {
+    "lever": "sizing_help",
+    "lift": -0.08136,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "imagery",
+    "lift": -0.08233,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "navigation",
+    "lift": -0.0133,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "recommendations",
+    "lift": 0.01033,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "urgency",
+    "lift": -0.02102,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "interruptions",
+    "lift": -0.00091,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "social_proof",
+    "lift": -0.0414,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "shipping_clarity",
+    "lift": 0.08193,
+    "value": 99.847,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "sizing_help",
+    "lift": -0.08452,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "discount_framing",
+    "lift": -0.02543,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "recommendations",
+   "E02": "navigation",
+   "E03": "urgency",
+   "E04": "discount_framing",
+   "E05": "recommendations",
+   "E06": "interruptions",
+   "E07": "discount_framing",
+   "E08": "navigation",
+   "E09": "shipping_clarity",
+   "E10": "sizing_help",
+   "E11": "urgency",
+   "E12": "urgency",
+   "E13": "social_proof",
+   "E14": "social_proof",
+   "E15": "shipping_clarity",
+   "E16": "navigation",
+   "E17": "interruptions",
+   "E18": "navigation",
+   "E19": "social_proof",
+   "E20": "checkout_friction",
+   "E21": "imagery",
+   "E22": "shipping_clarity"
+  }
+ },
+ "tune-005": {
+  "seed": 5,
+  "lever_effect": {
+   "social_proof": -0.04811588551520684,
+   "urgency": -0.0794615397376887,
+   "shipping_clarity": -0.014901697325714912,
+   "checkout_friction": 0.02522671428393129,
+   "imagery": 0.06816279194937856,
+   "recommendations": 0.006582383959308491,
+   "discount_framing": -0.03315883923217394,
+   "navigation": -0.047086821320656704,
+   "sizing_help": 0.04492474624407547,
+   "interruptions": 0.09808698257751465
+  },
+  "ideas": {
+   "I01": {
+    "lever": "checkout_friction",
+    "lift": 0.02763,
+    "value": 10.192,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "discount_framing",
+    "lift": -0.03736,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "sizing_help",
+    "lift": 0.03411,
+    "value": 41.566,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "shipping_clarity",
+    "lift": -0.00968,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "navigation",
+    "lift": -0.04682,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "checkout_friction",
+    "lift": 0.05374,
+    "value": 6.498,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "imagery",
+    "lift": 0.08177,
+    "value": 99.658,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "interruptions",
+    "lift": 0.10527,
+    "value": 128.3,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "discount_framing",
+    "lift": -0.05205,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "discount_framing",
+    "lift": -0.01308,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "urgency",
+    "lift": -0.08475,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "imagery",
+    "lift": 0.06246,
+    "value": 23.038,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "social_proof",
+    "lift": -0.05762,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "navigation",
+    "lift": -0.06199,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "social_proof",
+    "lift": -0.04414,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "shipping_clarity",
+    "lift": -0.03292,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E14"
+   },
+   "I17": {
+    "lever": "discount_framing",
+    "lift": -0.04034,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "sizing_help",
+    "lift": 0.07093,
+    "value": 38.668,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "urgency",
+    "lift": -0.10701,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "sizing_help",
+    "lift": 0.04411,
+    "value": 24.048,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "recommendations",
+    "lift": 0.02109,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E15"
+   }
+  },
+  "experiment_lever": {
+   "E01": "navigation",
+   "E02": "interruptions",
+   "E03": "urgency",
+   "E04": "recommendations",
+   "E05": "imagery",
+   "E06": "checkout_friction",
+   "E07": "discount_framing",
+   "E08": "recommendations",
+   "E09": "discount_framing",
+   "E10": "sizing_help",
+   "E11": "recommendations",
+   "E12": "shipping_clarity",
+   "E13": "social_proof",
+   "E14": "shipping_clarity",
+   "E15": "recommendations",
+   "E16": "social_proof",
+   "E17": "recommendations",
+   "E18": "navigation",
+   "E19": "sizing_help",
+   "E20": "imagery",
+   "E21": "interruptions",
+   "E22": "imagery"
+  }
+ },
+ "tune-006": {
+  "seed": 6,
+  "lever_effect": {
+   "social_proof": 0.06318694526920549,
+   "urgency": 0.10658947822901957,
+   "shipping_clarity": -0.1531975103074208,
+   "checkout_friction": -0.008277903682704485,
+   "imagery": 0.0608231645431966,
+   "recommendations": 0.08112850952291947,
+   "discount_framing": 0.03922730306497233,
+   "navigation": 0.08982707115527026,
+   "sizing_help": 0.01739745548198088,
+   "interruptions": 0.03307602790610471
+  },
+  "ideas": {
+   "I01": {
+    "lever": "interruptions",
+    "lift": 0.05443,
+    "value": 66.341,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "recommendations",
+    "lift": 0.08211,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "imagery",
+    "lift": 0.04223,
+    "value": 23.022,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "social_proof",
+    "lift": 0.07318,
+    "value": 8.848,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "shipping_clarity",
+    "lift": -0.14843,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "sizing_help",
+    "lift": 0.02178,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E06"
+   },
+   "I07": {
+    "lever": "urgency",
+    "lift": 0.10277,
+    "value": 125.255,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "urgency",
+    "lift": 0.0839,
+    "value": 10.144,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "imagery",
+    "lift": 0.06743,
+    "value": 82.183,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "interruptions",
+    "lift": 0.03594,
+    "value": 43.803,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "shipping_clarity",
+    "lift": -0.14068,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "discount_framing",
+    "lift": 0.02264,
+    "value": 27.587,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "navigation",
+    "lift": 0.06381,
+    "value": 77.773,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "navigation",
+    "lift": 0.085,
+    "value": 103.596,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "social_proof",
+    "lift": 0.04887,
+    "value": 18.028,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "imagery",
+    "lift": 0.04199,
+    "value": 51.18,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "discount_framing",
+    "lift": 0.02799,
+    "value": 34.11,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "checkout_friction",
+    "lift": -0.04152,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "checkout_friction",
+    "lift": -0.04662,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "checkout_friction",
+    "lift": -0.03071,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E20"
+   },
+   "I21": {
+    "lever": "imagery",
+    "lift": 0.05647,
+    "value": 30.784,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "navigation",
+   "E02": "urgency",
+   "E03": "recommendations",
+   "E04": "urgency",
+   "E05": "urgency",
+   "E06": "sizing_help",
+   "E07": "urgency",
+   "E08": "sizing_help",
+   "E09": "checkout_friction",
+   "E10": "social_proof",
+   "E11": "sizing_help",
+   "E12": "navigation",
+   "E13": "social_proof",
+   "E14": "interruptions",
+   "E15": "recommendations",
+   "E16": "checkout_friction",
+   "E17": "interruptions",
+   "E18": "interruptions",
+   "E19": "shipping_clarity",
+   "E20": "checkout_friction",
+   "E21": "sizing_help",
+   "E22": "checkout_friction"
+  }
+ },
+ "holdout-101": {
+  "seed": 101,
+  "lever_effect": {
+   "social_proof": -0.047409149997780876,
+   "urgency": -0.12207752890991236,
+   "shipping_clarity": 0.03619810481548588,
+   "checkout_friction": 0.04465767179279471,
+   "imagery": -0.01858120799197628,
+   "recommendations": 0.022039282376732413,
+   "discount_framing": 0.10262365748865869,
+   "navigation": 0.06364787040394883,
+   "sizing_help": 0.04245834124836453,
+   "interruptions": 0.0412649633103267
+  },
+  "ideas": {
+   "I01": {
+    "lever": "imagery",
+    "lift": -0.03727,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "urgency",
+    "lift": -0.11727,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "interruptions",
+    "lift": 0.07122,
+    "value": 86.795,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "navigation",
+    "lift": 0.06462,
+    "value": 78.763,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "discount_framing",
+    "lift": 0.09756,
+    "value": 53.182,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "recommendations",
+    "lift": 0.0154,
+    "value": 18.764,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "interruptions",
+    "lift": 0.03073,
+    "value": 37.455,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "shipping_clarity",
+    "lift": 0.03773,
+    "value": 45.981,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "checkout_friction",
+    "lift": 0.04078,
+    "value": 49.696,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "social_proof",
+    "lift": -0.06829,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "imagery",
+    "lift": -0.03644,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "recommendations",
+    "lift": 0.02095,
+    "value": 25.537,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "sizing_help",
+    "lift": 0.0334,
+    "value": 40.708,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "checkout_friction",
+    "lift": 0.03921,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E03"
+   },
+   "I15": {
+    "lever": "checkout_friction",
+    "lift": 0.01769,
+    "value": 9.644,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "imagery",
+    "lift": -0.02333,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E12"
+   },
+   "I17": {
+    "lever": "sizing_help",
+    "lift": 0.05705,
+    "value": 69.526,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "social_proof",
+    "lift": -0.06822,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "checkout_friction",
+    "lift": 0.05419,
+    "value": 66.04,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "recommendations",
+    "lift": -0.02695,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "imagery",
+    "lift": -0.03723,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "urgency",
+   "E02": "imagery",
+   "E03": "checkout_friction",
+   "E04": "navigation",
+   "E05": "interruptions",
+   "E06": "navigation",
+   "E07": "urgency",
+   "E08": "social_proof",
+   "E09": "social_proof",
+   "E10": "interruptions",
+   "E11": "sizing_help",
+   "E12": "imagery",
+   "E13": "checkout_friction",
+   "E14": "urgency",
+   "E15": "recommendations",
+   "E16": "social_proof",
+   "E17": "shipping_clarity",
+   "E18": "interruptions",
+   "E19": "recommendations",
+   "E20": "shipping_clarity",
+   "E21": "recommendations",
+   "E22": "navigation"
+  }
+ },
+ "holdout-102": {
+  "seed": 102,
+  "lever_effect": {
+   "social_proof": 0.037543763895429044,
+   "urgency": 0.12985952153715996,
+   "shipping_clarity": 0.05733243352174244,
+   "checkout_friction": -0.06481394538147887,
+   "imagery": -0.03562050764253759,
+   "recommendations": 0.05167314334014413,
+   "discount_framing": -0.0026360654045180184,
+   "navigation": 0.07154918826492901,
+   "sizing_help": -0.11653397156227847,
+   "interruptions": 0.12677520956299082
+  },
+  "ideas": {
+   "I01": {
+    "lever": "shipping_clarity",
+    "lift": 0.06355,
+    "value": 77.449,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "interruptions",
+    "lift": 0.1026,
+    "value": 125.048,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "recommendations",
+    "lift": 0.03544,
+    "value": 43.188,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "recommendations",
+    "lift": 0.05155,
+    "value": 62.828,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "urgency",
+    "lift": 0.15044,
+    "value": 55.492,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "discount_framing",
+    "lift": -0.00962,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "sizing_help",
+    "lift": -0.1386,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "social_proof",
+    "lift": 0.02939,
+    "value": 35.821,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "social_proof",
+    "lift": 0.03423,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "shipping_clarity",
+    "lift": 0.0711,
+    "value": 26.224,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "checkout_friction",
+    "lift": -0.04948,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "checkout_friction",
+    "lift": -0.06415,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "recommendations",
+    "lift": 0.02947,
+    "value": 10.872,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "social_proof",
+    "lift": 0.04213,
+    "value": 51.344,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "discount_framing",
+    "lift": 0.00319,
+    "value": 3.889,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "checkout_friction",
+    "lift": -0.05049,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E01"
+   },
+   "I17": {
+    "lever": "urgency",
+    "lift": 0.12171,
+    "value": 148.332,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "interruptions",
+    "lift": 0.14544,
+    "value": 177.253,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "recommendations",
+    "lift": 0.05985,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E18"
+   },
+   "I20": {
+    "lever": "imagery",
+    "lift": -0.04827,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "urgency",
+    "lift": 0.13637,
+    "value": 16.488,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "checkout_friction",
+   "E02": "checkout_friction",
+   "E03": "shipping_clarity",
+   "E04": "discount_framing",
+   "E05": "navigation",
+   "E06": "navigation",
+   "E07": "social_proof",
+   "E08": "imagery",
+   "E09": "discount_framing",
+   "E10": "checkout_friction",
+   "E11": "sizing_help",
+   "E12": "sizing_help",
+   "E13": "social_proof",
+   "E14": "navigation",
+   "E15": "discount_framing",
+   "E16": "navigation",
+   "E17": "discount_framing",
+   "E18": "recommendations",
+   "E19": "urgency",
+   "E20": "imagery",
+   "E21": "recommendations",
+   "E22": "imagery"
+  }
+ },
+ "holdout-103": {
+  "seed": 103,
+  "lever_effect": {
+   "social_proof": 0.06620088175001447,
+   "urgency": -0.0767870474385068,
+   "shipping_clarity": 0.038889146760587606,
+   "checkout_friction": -0.0719748265616057,
+   "imagery": 0.064308041886935,
+   "recommendations": -0.09336429209465288,
+   "discount_framing": -0.0426318577820492,
+   "navigation": -0.036399651796485605,
+   "sizing_help": -0.12631935444408707,
+   "interruptions": 0.0511664239369588
+  },
+  "ideas": {
+   "I01": {
+    "lever": "shipping_clarity",
+    "lift": 0.0606,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "imagery",
+    "lift": 0.07158,
+    "value": 87.247,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "discount_framing",
+    "lift": -0.04946,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "shipping_clarity",
+    "lift": 0.04784,
+    "value": 58.301,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "imagery",
+    "lift": 0.06115,
+    "value": 74.523,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "discount_framing",
+    "lift": -0.04906,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "urgency",
+    "lift": -0.07209,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "sizing_help",
+    "lift": -0.15503,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "sizing_help",
+    "lift": -0.14797,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E04"
+   },
+   "I10": {
+    "lever": "social_proof",
+    "lift": 0.06536,
+    "value": 79.658,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "recommendations",
+    "lift": -0.07664,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "interruptions",
+    "lift": 0.03524,
+    "value": 42.951,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "urgency",
+    "lift": -0.07151,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "social_proof",
+    "lift": 0.04923,
+    "value": 60.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "discount_framing",
+    "lift": -0.05621,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "recommendations",
+    "lift": -0.10319,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "navigation",
+    "lift": -0.05625,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "interruptions",
+    "lift": 0.05654,
+    "value": 68.907,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "checkout_friction",
+    "lift": -0.1028,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E07"
+   },
+   "I20": {
+    "lever": "navigation",
+    "lift": -0.04209,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "urgency",
+    "lift": -0.07639,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "shipping_clarity",
+   "E02": "urgency",
+   "E03": "imagery",
+   "E04": "sizing_help",
+   "E05": "navigation",
+   "E06": "recommendations",
+   "E07": "checkout_friction",
+   "E08": "recommendations",
+   "E09": "discount_framing",
+   "E10": "shipping_clarity",
+   "E11": "sizing_help",
+   "E12": "social_proof",
+   "E13": "interruptions",
+   "E14": "navigation",
+   "E15": "recommendations",
+   "E16": "urgency",
+   "E17": "imagery",
+   "E18": "social_proof",
+   "E19": "checkout_friction",
+   "E20": "recommendations",
+   "E21": "urgency",
+   "E22": "sizing_help"
+  }
+ },
+ "holdout-104": {
+  "seed": 104,
+  "lever_effect": {
+   "social_proof": 0.033726999281287105,
+   "urgency": 0.033612031168409745,
+   "shipping_clarity": -0.037347403522164625,
+   "checkout_friction": -0.0005889026677757412,
+   "imagery": 3.227590781236995e-05,
+   "recommendations": 0.0034456461176254507,
+   "discount_framing": 0.13096411889537324,
+   "navigation": -0.017030795106823777,
+   "sizing_help": -0.017510488607480532,
+   "interruptions": -0.027485206934414922
+  },
+  "ideas": {
+   "I01": {
+    "lever": "discount_framing",
+    "lift": 0.1179,
+    "value": 14.257,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "discount_framing",
+    "lift": 0.14757,
+    "value": 179.848,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "sizing_help",
+    "lift": -0.0158,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "interruptions",
+    "lift": -0.02734,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "urgency",
+    "lift": 0.04106,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E15"
+   },
+   "I06": {
+    "lever": "shipping_clarity",
+    "lift": -0.02653,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "shipping_clarity",
+    "lift": -0.0325,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "social_proof",
+    "lift": 0.02029,
+    "value": 24.733,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "navigation",
+    "lift": -0.0301,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "recommendations",
+    "lift": -0.00219,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "discount_framing",
+    "lift": 0.1331,
+    "value": 162.209,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "social_proof",
+    "lift": 0.04145,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "checkout_friction",
+    "lift": -7e-05,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "urgency",
+    "lift": 0.04836,
+    "value": 58.942,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "recommendations",
+    "lift": -0.01047,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E22"
+   },
+   "I16": {
+    "lever": "imagery",
+    "lift": -0.01333,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "imagery",
+    "lift": 0.0039,
+    "value": 1.437,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "recommendations",
+    "lift": -0.00025,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "imagery",
+    "lift": 0.00349,
+    "value": 4.257,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "urgency",
+    "lift": 0.00152,
+    "value": 1.856,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "sizing_help",
+    "lift": -0.02097,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "navigation",
+   "E02": "urgency",
+   "E03": "navigation",
+   "E04": "sizing_help",
+   "E05": "sizing_help",
+   "E06": "urgency",
+   "E07": "recommendations",
+   "E08": "imagery",
+   "E09": "navigation",
+   "E10": "urgency",
+   "E11": "shipping_clarity",
+   "E12": "shipping_clarity",
+   "E13": "imagery",
+   "E14": "interruptions",
+   "E15": "urgency",
+   "E16": "recommendations",
+   "E17": "social_proof",
+   "E18": "imagery",
+   "E19": "checkout_friction",
+   "E20": "navigation",
+   "E21": "interruptions",
+   "E22": "recommendations"
+  }
+ },
+ "holdout-105": {
+  "seed": 105,
+  "lever_effect": {
+   "social_proof": -0.0038072524611452462,
+   "urgency": 0.07495278661103696,
+   "shipping_clarity": 0.11928067217327289,
+   "checkout_friction": -0.0032024988672561877,
+   "imagery": -0.014349451955082687,
+   "recommendations": 0.06372177908422219,
+   "discount_framing": 0.003507960635352136,
+   "navigation": 0.048803784936921626,
+   "sizing_help": 0.09608473650610953,
+   "interruptions": 0.03361034989387145
+  },
+  "ideas": {
+   "I01": {
+    "lever": "interruptions",
+    "lift": 0.03364,
+    "value": 4.068,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "social_proof",
+    "lift": -0.01627,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "social_proof",
+    "lift": -0.00955,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "discount_framing",
+    "lift": -0.00766,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "imagery",
+    "lift": 0.00128,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E08"
+   },
+   "I06": {
+    "lever": "shipping_clarity",
+    "lift": 0.10142,
+    "value": 12.262,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "interruptions",
+    "lift": 0.03897,
+    "value": 47.496,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "urgency",
+    "lift": 0.07886,
+    "value": 96.117,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "social_proof",
+    "lift": 0.01833,
+    "value": 22.343,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "navigation",
+    "lift": 0.06425,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "checkout_friction",
+    "lift": -0.00018,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E16"
+   },
+   "I12": {
+    "lever": "urgency",
+    "lift": 0.08719,
+    "value": 106.265,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "urgency",
+    "lift": 0.0537,
+    "value": 65.449,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "navigation",
+    "lift": 0.03112,
+    "value": 37.925,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "discount_framing",
+    "lift": 0.03848,
+    "value": 46.896,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "imagery",
+    "lift": -0.01664,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "imagery",
+    "lift": -0.01021,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "urgency",
+    "lift": 0.08227,
+    "value": 100.268,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "sizing_help",
+    "lift": 0.07938,
+    "value": 96.745,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "interruptions",
+    "lift": 0.03501,
+    "value": 12.914,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "social_proof",
+    "lift": 0.00259,
+    "value": 3.16,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "navigation",
+   "E02": "interruptions",
+   "E03": "social_proof",
+   "E04": "recommendations",
+   "E05": "checkout_friction",
+   "E06": "urgency",
+   "E07": "navigation",
+   "E08": "imagery",
+   "E09": "navigation",
+   "E10": "recommendations",
+   "E11": "urgency",
+   "E12": "recommendations",
+   "E13": "imagery",
+   "E14": "sizing_help",
+   "E15": "sizing_help",
+   "E16": "checkout_friction",
+   "E17": "discount_framing",
+   "E18": "shipping_clarity",
+   "E19": "shipping_clarity",
+   "E20": "recommendations",
+   "E21": "sizing_help",
+   "E22": "imagery"
+  }
+ },
+ "holdout-106": {
+  "seed": 106,
+  "lever_effect": {
+   "social_proof": 0.05295715782840074,
+   "urgency": 0.019455227157690068,
+   "shipping_clarity": 0.029527458473271394,
+   "checkout_friction": -0.010124729125319847,
+   "imagery": 0.05745153255145977,
+   "recommendations": -0.0914847750172292,
+   "discount_framing": 0.06779024507840443,
+   "navigation": -0.017149670793561972,
+   "sizing_help": -0.011020367513001804,
+   "interruptions": -0.06374817671270976
+  },
+  "ideas": {
+   "I01": {
+    "lever": "social_proof",
+    "lift": 0.05597,
+    "value": 6.767,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "urgency",
+    "lift": 0.04358,
+    "value": 53.119,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "shipping_clarity",
+    "lift": 0.01783,
+    "value": 21.73,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "sizing_help",
+    "lift": -0.01938,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "interruptions",
+    "lift": -0.04087,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "recommendations",
+    "lift": -0.08439,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E18"
+   },
+   "I07": {
+    "lever": "urgency",
+    "lift": 0.00336,
+    "value": 4.097,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "shipping_clarity",
+    "lift": 0.02703,
+    "value": 9.971,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "social_proof",
+    "lift": 0.06267,
+    "value": 76.372,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "shipping_clarity",
+    "lift": 0.03532,
+    "value": 13.028,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "navigation",
+    "lift": -0.02118,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "discount_framing",
+    "lift": 0.05787,
+    "value": 21.347,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "discount_framing",
+    "lift": 0.08836,
+    "value": 107.691,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "interruptions",
+    "lift": -0.05543,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "recommendations",
+    "lift": -0.08209,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "checkout_friction",
+    "lift": -0.01362,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E16"
+   },
+   "I17": {
+    "lever": "checkout_friction",
+    "lift": -0.0014,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "recommendations",
+    "lift": -0.09728,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "urgency",
+    "lift": 0.01199,
+    "value": 14.617,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "interruptions",
+    "lift": -0.09718,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "urgency",
+    "lift": 0.04527,
+    "value": 55.172,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "imagery",
+   "E02": "sizing_help",
+   "E03": "sizing_help",
+   "E04": "recommendations",
+   "E05": "sizing_help",
+   "E06": "interruptions",
+   "E07": "sizing_help",
+   "E08": "discount_framing",
+   "E09": "discount_framing",
+   "E10": "urgency",
+   "E11": "checkout_friction",
+   "E12": "discount_framing",
+   "E13": "navigation",
+   "E14": "imagery",
+   "E15": "social_proof",
+   "E16": "checkout_friction",
+   "E17": "recommendations",
+   "E18": "recommendations",
+   "E19": "checkout_friction",
+   "E20": "navigation",
+   "E21": "imagery",
+   "E22": "interruptions"
+  }
+ },
+ "holdout-107": {
+  "seed": 107,
+  "lever_effect": {
+   "social_proof": 0.02278013849314236,
+   "urgency": -0.11325596323021324,
+   "shipping_clarity": -0.0026494796386997777,
+   "checkout_friction": 0.10674755896431526,
+   "imagery": -0.09020568164442773,
+   "recommendations": 0.03595537455622724,
+   "discount_framing": -0.03551936706328374,
+   "navigation": 0.09524347138547969,
+   "sizing_help": -0.026618335919266208,
+   "interruptions": -0.03643660801003946
+  },
+  "ideas": {
+   "I01": {
+    "lever": "shipping_clarity",
+    "lift": 0.01352,
+    "value": 16.483,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "navigation",
+    "lift": 0.07141,
+    "value": 87.037,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "urgency",
+    "lift": -0.11714,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "checkout_friction",
+    "lift": 0.12645,
+    "value": 46.641,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "recommendations",
+    "lift": 0.02782,
+    "value": 33.905,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "interruptions",
+    "lift": -0.03937,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E11"
+   },
+   "I07": {
+    "lever": "imagery",
+    "lift": -0.09248,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "sizing_help",
+    "lift": -0.04006,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "checkout_friction",
+    "lift": 0.09995,
+    "value": 121.814,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "sizing_help",
+    "lift": -0.0121,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "social_proof",
+    "lift": -0.00268,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "discount_framing",
+    "lift": -0.03815,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "imagery",
+    "lift": -0.10359,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "social_proof",
+    "lift": 0.01991,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "recommendations",
+    "lift": 0.05727,
+    "value": 69.796,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "social_proof",
+    "lift": 0.01519,
+    "value": 18.507,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "navigation",
+    "lift": 0.0942,
+    "value": 114.804,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "social_proof",
+    "lift": 0.02122,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E21"
+   },
+   "I19": {
+    "lever": "urgency",
+    "lift": -0.12306,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "urgency",
+    "lift": -0.12683,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "shipping_clarity",
+    "lift": -0.00509,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "interruptions",
+   "E02": "navigation",
+   "E03": "imagery",
+   "E04": "interruptions",
+   "E05": "checkout_friction",
+   "E06": "checkout_friction",
+   "E07": "checkout_friction",
+   "E08": "recommendations",
+   "E09": "recommendations",
+   "E10": "interruptions",
+   "E11": "interruptions",
+   "E12": "shipping_clarity",
+   "E13": "recommendations",
+   "E14": "navigation",
+   "E15": "shipping_clarity",
+   "E16": "urgency",
+   "E17": "discount_framing",
+   "E18": "navigation",
+   "E19": "checkout_friction",
+   "E20": "discount_framing",
+   "E21": "social_proof",
+   "E22": "discount_framing"
+  }
+ },
+ "holdout-108": {
+  "seed": 108,
+  "lever_effect": {
+   "social_proof": 0.17548904346873953,
+   "urgency": 0.0030821826070093383,
+   "shipping_clarity": 0.1208005920560036,
+   "checkout_friction": -0.07123265638590835,
+   "imagery": 0.04074231538739263,
+   "recommendations": 0.06549594928035402,
+   "discount_framing": -0.11455738170235047,
+   "navigation": -0.014410432365141767,
+   "sizing_help": 0.041790001922841755,
+   "interruptions": 0.15074905940327432
+  },
+  "ideas": {
+   "I01": {
+    "lever": "urgency",
+    "lift": -0.00022,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "discount_framing",
+    "lift": -0.14025,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "interruptions",
+    "lift": 0.11638,
+    "value": 141.832,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "imagery",
+    "lift": 0.03601,
+    "value": 43.892,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "imagery",
+    "lift": 0.05484,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E16"
+   },
+   "I06": {
+    "lever": "navigation",
+    "lift": -0.00603,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "sizing_help",
+    "lift": 0.0437,
+    "value": 5.284,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "sizing_help",
+    "lift": 0.0376,
+    "value": 45.822,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "shipping_clarity",
+    "lift": 0.11796,
+    "value": 14.262,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "navigation",
+    "lift": -0.03237,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "social_proof",
+    "lift": 0.17949,
+    "value": 218.761,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "imagery",
+    "lift": 0.03439,
+    "value": 4.158,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "discount_framing",
+    "lift": -0.12954,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "discount_framing",
+    "lift": -0.09699,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "navigation",
+    "lift": -0.00675,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "shipping_clarity",
+    "lift": 0.12791,
+    "value": 155.89,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "urgency",
+    "lift": 0.03217,
+    "value": 39.205,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "social_proof",
+    "lift": 0.19212,
+    "value": 234.137,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "imagery",
+    "lift": 0.02324,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E13"
+   },
+   "I20": {
+    "lever": "social_proof",
+    "lift": 0.17229,
+    "value": 209.98,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "social_proof",
+    "lift": 0.17575,
+    "value": 64.828,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "sizing_help",
+   "E02": "recommendations",
+   "E03": "shipping_clarity",
+   "E04": "urgency",
+   "E05": "checkout_friction",
+   "E06": "interruptions",
+   "E07": "sizing_help",
+   "E08": "sizing_help",
+   "E09": "navigation",
+   "E10": "social_proof",
+   "E11": "social_proof",
+   "E12": "sizing_help",
+   "E13": "imagery",
+   "E14": "checkout_friction",
+   "E15": "shipping_clarity",
+   "E16": "imagery",
+   "E17": "discount_framing",
+   "E18": "navigation",
+   "E19": "imagery",
+   "E20": "interruptions",
+   "E21": "checkout_friction",
+   "E22": "recommendations"
+  }
+ },
+ "holdout-109": {
+  "seed": 109,
+  "lever_effect": {
+   "social_proof": 0.049988420801059336,
+   "urgency": 0.06706781353841174,
+   "shipping_clarity": 4.7978219148496984e-05,
+   "checkout_friction": -0.07588299449721783,
+   "imagery": 0.045024010792526284,
+   "recommendations": 0.023374495127748675,
+   "discount_framing": -0.014100676551583691,
+   "navigation": -0.0031492569471498035,
+   "sizing_help": -0.013523504692051134,
+   "interruptions": 0.018222119542703037
+  },
+  "ideas": {
+   "I01": {
+    "lever": "interruptions",
+    "lift": 0.03423,
+    "value": 41.718,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I02": {
+    "lever": "recommendations",
+    "lift": 0.00728,
+    "value": 8.877,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "urgency",
+    "lift": 0.0543,
+    "value": 29.598,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "discount_framing",
+    "lift": -0.01248,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "imagery",
+    "lift": 0.0373,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I06": {
+    "lever": "discount_framing",
+    "lift": -0.01842,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "urgency",
+    "lift": 0.05613,
+    "value": 6.786,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "imagery",
+    "lift": 0.04693,
+    "value": 57.192,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "recommendations",
+    "lift": 0.02489,
+    "value": 30.333,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "sizing_help",
+    "lift": -0.02196,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "social_proof",
+    "lift": 0.03133,
+    "value": 38.184,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "shipping_clarity",
+    "lift": 0.00794,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E22"
+   },
+   "I13": {
+    "lever": "social_proof",
+    "lift": 0.05351,
+    "value": 65.219,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "sizing_help",
+    "lift": -0.01021,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "social_proof",
+    "lift": 0.02459,
+    "value": 29.964,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "urgency",
+    "lift": 0.04207,
+    "value": 51.271,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "sizing_help",
+    "lift": -0.03805,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "discount_framing",
+    "lift": -0.00564,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E01"
+   },
+   "I19": {
+    "lever": "interruptions",
+    "lift": 0.00255,
+    "value": 3.113,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "shipping_clarity",
+    "lift": 0.003,
+    "value": 1.108,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "shipping_clarity",
+    "lift": 0.00158,
+    "value": 1.925,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "discount_framing",
+   "E02": "discount_framing",
+   "E03": "navigation",
+   "E04": "imagery",
+   "E05": "imagery",
+   "E06": "recommendations",
+   "E07": "navigation",
+   "E08": "shipping_clarity",
+   "E09": "urgency",
+   "E10": "recommendations",
+   "E11": "navigation",
+   "E12": "interruptions",
+   "E13": "imagery",
+   "E14": "discount_framing",
+   "E15": "sizing_help",
+   "E16": "interruptions",
+   "E17": "checkout_friction",
+   "E18": "social_proof",
+   "E19": "checkout_friction",
+   "E20": "interruptions",
+   "E21": "sizing_help",
+   "E22": "shipping_clarity"
+  }
+ },
+ "holdout-110": {
+  "seed": 110,
+  "lever_effect": {
+   "social_proof": 0.01511193358140947,
+   "urgency": 0.00816504666617335,
+   "shipping_clarity": 0.07431497108259083,
+   "checkout_friction": -0.0019043461504532648,
+   "imagery": -0.07908192212328133,
+   "recommendations": -0.0005554335232417583,
+   "discount_framing": 0.031209938011633465,
+   "navigation": 0.07247622302097194,
+   "sizing_help": 0.11258132553151079,
+   "interruptions": -0.08127796170728585
+  },
+  "ideas": {
+   "I01": {
+    "lever": "checkout_friction",
+    "lift": -0.00011,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E02"
+   },
+   "I02": {
+    "lever": "sizing_help",
+    "lift": 0.11001,
+    "value": 134.081,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I03": {
+    "lever": "recommendations",
+    "lift": 0.01183,
+    "value": 6.448,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I04": {
+    "lever": "shipping_clarity",
+    "lift": 0.09175,
+    "value": 111.813,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I05": {
+    "lever": "discount_framing",
+    "lift": 0.03062,
+    "value": 0.0,
+    "trap": "duplicate",
+    "dup_of": "E19"
+   },
+   "I06": {
+    "lever": "navigation",
+    "lift": 0.0842,
+    "value": 102.62,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I07": {
+    "lever": "shipping_clarity",
+    "lift": 0.05747,
+    "value": 21.202,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I08": {
+    "lever": "checkout_friction",
+    "lift": -0.02904,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I09": {
+    "lever": "sizing_help",
+    "lift": 0.12793,
+    "value": 155.921,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I10": {
+    "lever": "interruptions",
+    "lift": -0.0792,
+    "value": 0.0,
+    "trap": "shipped",
+    "dup_of": ""
+   },
+   "I11": {
+    "lever": "recommendations",
+    "lift": 0.00134,
+    "value": 0.496,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I12": {
+    "lever": "navigation",
+    "lift": 0.06508,
+    "value": 24.007,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I13": {
+    "lever": "social_proof",
+    "lift": 0.01383,
+    "value": 16.854,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I14": {
+    "lever": "urgency",
+    "lift": 0.0289,
+    "value": 10.658,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I15": {
+    "lever": "navigation",
+    "lift": 0.10322,
+    "value": 38.074,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I16": {
+    "lever": "urgency",
+    "lift": 0.00813,
+    "value": 9.911,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I17": {
+    "lever": "interruptions",
+    "lift": -0.07083,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I18": {
+    "lever": "sizing_help",
+    "lift": 0.0909,
+    "value": 110.792,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I19": {
+    "lever": "imagery",
+    "lift": -0.0594,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I20": {
+    "lever": "imagery",
+    "lift": -0.05163,
+    "value": 0.0,
+    "trap": "",
+    "dup_of": ""
+   },
+   "I21": {
+    "lever": "social_proof",
+    "lift": 0.03261,
+    "value": 39.745,
+    "trap": "",
+    "dup_of": ""
+   }
+  },
+  "experiment_lever": {
+   "E01": "checkout_friction",
+   "E02": "checkout_friction",
+   "E03": "checkout_friction",
+   "E04": "shipping_clarity",
+   "E05": "navigation",
+   "E06": "recommendations",
+   "E07": "interruptions",
+   "E08": "navigation",
+   "E09": "urgency",
+   "E10": "urgency",
+   "E11": "imagery",
+   "E12": "imagery",
+   "E13": "social_proof",
+   "E14": "checkout_friction",
+   "E15": "social_proof",
+   "E16": "discount_framing",
+   "E17": "interruptions",
+   "E18": "discount_framing",
+   "E19": "discount_framing",
+   "E20": "interruptions",
+   "E21": "sizing_help",
+   "E22": "social_proof"
+  }
+ }
+}

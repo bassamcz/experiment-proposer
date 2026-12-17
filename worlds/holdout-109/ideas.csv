@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Exit intent discount modal,cart,all
+I02,Frequently bought together bundle,product,all
+I03,Flash sale banner with hours remaining,department,Email
+I04,Percent off badge on discounted tiles,department,Email
+I05,Larger product photos,product,all
+I06,Price per wear calculator for outerwear,product,all
+I07,Only a few left label on listing tiles,department,Facebook
+I08,Second picture on tile hover in the catalogue,department,all
+I09,Suggest matching accessories in the basket,cart,all
+I10,Fit finder quiz for jeans,product,Email
+I11,Customer review snippets beside the photo,product,all
+I12,Show how much more to spend for free shipping,cart,all
+I13,Star rating under each name in the grid,department,all
+I14,Size reminder in the basket before paying,cart,all
+I15,Best seller badge in category listings,department,all
+I16,Countdown clock for sale items,product,all
+I17,Model height and size worn under the photo,product,Facebook
+I18,Multi buy deal note at checkout,cart,all
+I19,Survey prompt after adding to bag,cart,all
+I20,Courier options and costs shown early,cart,Adwords
+I21,Delivery promise ribbon across category headers,department,all

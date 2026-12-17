@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Express pay buttons on the item page,product,Adwords,2026-01-05,2026-02-02,1461,1461,763,760,inconclusive
+E02,Autofill address from postcode,cart,all,2026-01-11,2026-01-25,1829,1829,1253,1177,lost
+E03,Add to bag straight from the listing grid,department,all,2026-01-19,2026-02-23,4564,4564,3036,3013,inconclusive
+E04,Courier options and costs shown early,cart,Facebook,2026-01-27,2026-02-17,271,271,175,192,inconclusive
+E05,Sticky filter bar on category pages,department,all,2026-02-08,2026-03-22,5476,5476,3655,3956,won
+E06,Personalised picks row at the top of the category,department,Adwords,2026-02-17,2026-03-17,1103,1103,719,736,inconclusive
+E07,Survey prompt after adding to bag,cart,all,2026-02-25,2026-03-25,3658,3658,2499,2358,lost
+E08,Search suggestions as you type,department,all,2026-03-04,2026-03-25,2738,2738,1802,1930,won
+E09,Flash sale banner with hours remaining,department,all,2026-03-14,2026-04-18,4564,4564,3080,3120,inconclusive
+E10,Reserved items expire in 15 minutes message,cart,Email,2026-03-20,2026-04-03,822,822,566,534,inconclusive
+E11,Second picture on tile hover in the catalogue,department,Facebook,2026-03-26,2026-04-16,271,271,176,170,inconclusive
+E12,Zoom on hover for item images,product,all,2026-04-03,2026-04-17,2429,2429,1241,1098,lost
+E13,Popular with shoppers like you note by the checkout button,cart,all,2026-04-14,2026-04-28,1829,1829,1226,1274,inconclusive
+E14,Drop the newsletter opt in step at payment,cart,all,2026-04-20,2026-05-18,3658,3658,2485,2474,inconclusive
+E15,Customer review snippets beside the photo,product,all,2026-04-29,2026-06-10,7289,7289,3663,3572,inconclusive
+E16,Member price shown beside regular price,department,all,2026-05-10,2026-06-21,5476,5476,3722,3742,inconclusive
+E17,Push notification permission request on first visit,department,all,2026-05-18,2026-06-29,5476,5476,3662,3266,lost
+E18,Buy two get 10 percent off message,cart,all,2026-05-27,2026-06-17,2743,2743,1787,1891,won
+E19,Show total savings in the basket,cart,all,2026-06-06,2026-06-20,1829,1829,1219,1232,inconclusive
+E20,Exit intent discount modal,cart,all,2026-06-18,2026-07-02,1829,1829,1228,1071,lost
+E21,Size reminder in the basket before paying,cart,all,2026-06-25,2026-08-06,5487,5487,3686,4075,won
+E22,Best seller badge in category listings,department,all,2026-07-06,2026-08-03,3651,3651,2420,2468,inconclusive

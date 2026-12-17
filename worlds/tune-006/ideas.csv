@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Newsletter signup popup after 10 seconds,department,all
+I02,Recently viewed strip at the bottom of listings,department,all
+I03,Photos of models wearing the garment,product,Email
+I04,Star rating under each name in the grid,department,Facebook
+I05,Free returns message on item pages,product,all
+I06,Measurements chart beside the size buttons,product,all
+I07,Only a few left label on listing tiles,department,all
+I08,Reserved items expire in 15 minutes message,cart,Facebook
+I09,Larger product photos,product,all
+I10,App download banner at the top of item pages,product,all
+I11,Courier options and costs shown early,cart,all
+I12,Member price shown beside regular price,department,all
+I13,Breadcrumb back to category from item page,product,all
+I14,Search suggestions as you type,department,all
+I15,Customer review snippets beside the photo,product,Adwords
+I16,Bigger thumbnails in the basket summary,cart,all
+I17,Show total savings in the basket,cart,all
+I18,Express pay buttons on the item page,product,Email
+I19,One page checkout form,cart,all
+I20,Look up the street from the zip code,cart,all
+I21,Second picture on tile hover in the catalogue,department,Email

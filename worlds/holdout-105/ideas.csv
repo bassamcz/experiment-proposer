@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Newsletter signup popup after 10 seconds,department,Facebook
+I02,Star rating under each name in the grid,department,Email
+I03,Number of reviews on product tiles,department,all
+I04,Buy two get 10 percent off message,cart,Email
+I05,On body shots instead of flat lays,product,all
+I06,Delivery promise ribbon across category headers,department,Facebook
+I07,Exit intent discount modal,cart,all
+I08,Only a few left label on listing tiles,department,all
+I09,Popular with shoppers like you note by the checkout button,cart,all
+I10,Sort by newest arrivals by default,department,all
+I11,Look up the street from the zip code,cart,all
+I12,Countdown clock for sale items,product,all
+I13,Flash sale banner with hours remaining,department,all
+I14,Filter by size in stock,department,all
+I15,Show total savings in the basket,cart,all
+I16,Bigger thumbnails in the basket summary,cart,all
+I17,Second picture on tile hover in the catalogue,department,all
+I18,Low stock warning when fewer than five remain,product,all
+I19,Size guide link next to the size selector,product,all
+I20,Survey prompt after adding to bag,cart,Adwords
+I21,Best seller badge in category listings,department,all

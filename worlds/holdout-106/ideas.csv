@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Number of reviews on product tiles,department,Facebook
+I02,Only a few left label on listing tiles,department,all
+I03,Progress bar to the free delivery threshold,cart,all
+I04,Filter listings by your saved size,department,Email
+I05,Newsletter signup popup after 10 seconds,department,all
+I06,Row of items you looked at before,department,all
+I07,Flash sale banner with hours remaining,department,all
+I08,Free returns message on item pages,product,Adwords
+I09,Popular with shoppers like you note by the checkout button,cart,all
+I10,Courier options and costs shown early,cart,Adwords
+I11,Filter by size in stock,department,all
+I12,Show total savings in the basket,cart,Adwords
+I13,Price per wear calculator for outerwear,product,all
+I14,App download banner at the top of item pages,product,all
+I15,Personalised picks row at the top of the category,department,all
+I16,Apple Pay and Google Pay before the basket,product,all
+I17,One page checkout form,cart,all
+I18,Similar styles when a size is sold out,product,all
+I19,Remind basket holders the discount ends tonight,cart,all
+I20,Chat widget that opens by itself,product,all
+I21,Low stock warning when fewer than five remain,product,all

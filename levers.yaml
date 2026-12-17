@@ -1,0 +1,85 @@
+# The hidden key of the eval. Proposers never read this file.
+# Each lever is one underlying mechanism; its ideas are different ways to pull it, on one surface.
+# A world draws one true effect per lever, so ideas of one lever move together.
+# `alt` is the same idea in other words: used for a reworded duplicate in the backlog, or a release-log line.
+# Surfaces: department (category listing), product (item page), cart (basket and checkout).
+
+social_proof:
+  - {title: Show how many people bought this item today, surface: product, alt: Daily purchase count on the item page}
+  - {title: Star rating under each name in the grid, surface: department}
+  - {title: Customer review snippets beside the photo, surface: product, alt: Quote two short reviews next to the main image}
+  - {title: Best seller badge in category listings, surface: department, alt: Mark top sellers on listing tiles}
+  - {title: Popular with shoppers like you note by the checkout button, surface: cart}
+  - {title: Number of reviews on product tiles, surface: department}
+
+urgency:
+  - {title: Countdown clock for sale items, surface: product, alt: Timer showing when the sale price ends}
+  - {title: Low stock warning when fewer than five remain, surface: product}
+  - {title: Reserved items expire in 15 minutes message, surface: cart, alt: Hold the basket for a quarter of an hour and say so}
+  - {title: Flash sale banner with hours remaining, surface: department}
+  - {title: Only a few left label on listing tiles, surface: department, alt: Scarcity tag in the grid for nearly sold out items}
+  - {title: Remind basket holders the discount ends tonight, surface: cart}
+
+shipping_clarity:
+  - {title: Progress bar to the free delivery threshold, surface: cart, alt: Show how much more to spend for free shipping}
+  - {title: State the delivery fee before checkout, surface: cart}
+  - {title: Estimated arrival date under the price, surface: product, alt: Expected delivery day on the item page}
+  - {title: Free returns message on item pages, surface: product}
+  - {title: Delivery promise ribbon across category headers, surface: department, alt: Next day dispatch strip on listing pages}
+  - {title: Courier options and costs shown early, surface: cart}
+
+checkout_friction:
+  - {title: Guest checkout without account creation, surface: cart, alt: Let people pay without registering}
+  - {title: One page checkout form, surface: cart}
+  - {title: Autofill address from postcode, surface: cart, alt: Look up the street from the zip code}
+  - {title: Drop the newsletter opt in step at payment, surface: cart}
+  - {title: Express pay buttons on the item page, surface: product, alt: Apple Pay and Google Pay before the basket}
+  - {title: Add to bag straight from the listing grid, surface: department}
+
+imagery:
+  - {title: Larger product photos, surface: product, alt: Make the main picture fill the screen width}
+  - {title: Zoom on hover for item images, surface: product}
+  - {title: Photos of models wearing the garment, surface: product, alt: On body shots instead of flat lays}
+  - {title: Second picture on tile hover in the catalogue, surface: department}
+  - {title: Short video clip of the fabric in motion, surface: product, alt: Looping clip showing how the cloth moves}
+  - {title: Bigger thumbnails in the basket summary, surface: cart}
+
+recommendations:
+  - {title: Complete the look carousel, surface: product, alt: Outfit suggestions under the item}
+  - {title: Frequently bought together bundle, surface: product}
+  - {title: Recently viewed strip at the bottom of listings, surface: department, alt: Row of items you looked at before}
+  - {title: Suggest matching accessories in the basket, surface: cart}
+  - {title: Personalised picks row at the top of the category, surface: department, alt: For you row above the grid}
+  - {title: Similar styles when a size is sold out, surface: product}
+
+discount_framing:
+  - {title: Strikethrough original price next to sale price, surface: product, alt: Cross out the old price beside the new one}
+  - {title: Percent off badge on discounted tiles, surface: department}
+  - {title: Show total savings in the basket, surface: cart, alt: You saved line above the order total}
+  - {title: Price per wear calculator for outerwear, surface: product}
+  - {title: Buy two get 10 percent off message, surface: cart, alt: Multi buy deal note at checkout}
+  - {title: Member price shown beside regular price, surface: department}
+
+navigation:
+  - {title: Sticky filter bar on category pages, surface: department, alt: Keep the filters pinned while scrolling}
+  - {title: Filter by size in stock, surface: department}
+  - {title: Search suggestions as you type, surface: department, alt: Autocomplete in the search box}
+  - {title: Breadcrumb back to category from item page, surface: product}
+  - {title: Sort by newest arrivals by default, surface: department, alt: Default ordering puts new items first}
+  - {title: Keep scroll position when returning to the listing, surface: department}
+
+sizing_help:
+  - {title: Size guide link next to the size selector, surface: product, alt: Measurements chart beside the size buttons}
+  - {title: Fit finder quiz for jeans, surface: product}
+  - {title: Runs small or true to size note, surface: product, alt: Tell shoppers how the cut fits compared with usual}
+  - {title: Model height and size worn under the photo, surface: product}
+  - {title: Size reminder in the basket before paying, surface: cart, alt: Confirm chosen sizes on the order summary}
+  - {title: Filter listings by your saved size, surface: department}
+
+interruptions:
+  - {title: Newsletter signup popup after 10 seconds, surface: department, alt: Email capture overlay on first visit}
+  - {title: Exit intent discount modal, surface: cart}
+  - {title: Chat widget that opens by itself, surface: product, alt: Auto launching support chat window}
+  - {title: App download banner at the top of item pages, surface: product}
+  - {title: Survey prompt after adding to bag, surface: cart, alt: Feedback questionnaire right after add to basket}
+  - {title: Push notification permission request on first visit, surface: department}

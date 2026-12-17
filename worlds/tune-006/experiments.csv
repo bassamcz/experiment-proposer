@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Sort by newest arrivals by default,department,Email,2026-01-05,2026-02-02,1637,1637,1075,1211,won
+E02,Flash sale banner with hours remaining,department,all,2026-01-15,2026-02-12,3651,3651,2467,2765,won
+E03,Personalised picks row at the top of the category,department,all,2026-01-23,2026-02-27,4564,4564,3082,3210,won
+E04,Countdown clock for sale items,product,all,2026-01-31,2026-02-14,2429,2429,1218,1364,won
+E05,Low stock warning when fewer than five remain,product,all,2026-02-09,2026-03-02,3644,3644,1766,2022,won
+E06,Size guide link next to the size selector,product,all,2026-02-17,2026-03-03,2429,2429,1247,1230,inconclusive
+E07,Remind basket holders the discount ends tonight,cart,all,2026-02-24,2026-03-31,4572,4572,3089,3425,won
+E08,Size reminder in the basket before paying,cart,all,2026-03-04,2026-04-15,5487,5487,3614,3745,won
+E09,Drop the newsletter opt in step at payment,cart,all,2026-03-16,2026-04-27,5487,5487,3591,3721,won
+E10,Popular with shoppers like you note by the checkout button,cart,all,2026-03-22,2026-04-19,3658,3658,2483,2602,won
+E11,Filter listings by your saved size,department,all,2026-03-29,2026-04-19,2738,2738,1818,1804,inconclusive
+E12,Keep scroll position when returning to the listing,department,all,2026-04-05,2026-04-19,1825,1825,1224,1340,won
+E13,Number of reviews on product tiles,department,Facebook,2026-04-16,2026-04-30,180,180,125,129,inconclusive
+E14,Survey prompt after adding to bag,cart,all,2026-04-27,2026-05-18,2743,2743,1840,1886,inconclusive
+E15,Similar styles when a size is sold out,product,Adwords,2026-05-06,2026-06-17,2191,2191,1152,1212,inconclusive
+E16,Guest checkout without account creation,cart,all,2026-05-12,2026-06-09,3658,3658,2425,2335,lost
+E17,Exit intent discount modal,cart,all,2026-05-21,2026-06-11,2743,2743,1839,1910,won
+E18,Push notification permission request on first visit,department,all,2026-05-30,2026-07-11,5476,5476,3586,3784,won
+E19,Delivery promise ribbon across category headers,department,all,2026-06-10,2026-07-15,4564,4564,3043,2562,lost
+E20,Autofill address from postcode,cart,all,2026-06-19,2026-07-03,1829,1829,1235,1200,inconclusive
+E21,Fit finder quiz for jeans,product,Facebook,2026-06-26,2026-08-07,722,722,358,358,inconclusive
+E22,Add to bag straight from the listing grid,department,all,2026-07-06,2026-08-03,3651,3651,2424,2389,inconclusive

@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Search suggestions as you type,department,Email,2026-01-05,2026-02-16,2455,2455,1578,1610,inconclusive
+E02,Flash sale banner with hours remaining,department,all,2026-01-14,2026-02-25,5476,5476,3615,3739,won
+E03,Sort by newest arrivals by default,department,Facebook,2026-01-25,2026-03-01,451,451,304,311,inconclusive
+E04,Size guide link next to the size selector,product,Email,2026-02-04,2026-03-04,2190,2190,1089,1092,inconclusive
+E05,Model height and size worn under the photo,product,all,2026-02-15,2026-03-29,7289,7289,3647,3611,inconclusive
+E06,Remind basket holders the discount ends tonight,cart,all,2026-02-22,2026-03-22,3658,3658,2483,2540,inconclusive
+E07,Personalised picks row at the top of the category,department,Facebook,2026-03-01,2026-04-05,451,451,305,309,inconclusive
+E08,Bigger thumbnails in the basket summary,cart,all,2026-03-08,2026-03-29,2743,2743,1776,1859,won
+E09,Sticky filter bar on category pages,department,all,2026-03-19,2026-04-02,1825,1825,1221,1195,inconclusive
+E10,Countdown clock for sale items,product,Email,2026-03-30,2026-04-20,1642,1642,828,857,inconclusive
+E11,Estimated arrival date under the price,product,all,2026-04-08,2026-05-20,7289,7289,3608,3479,lost
+E12,Progress bar to the free delivery threshold,cart,all,2026-04-18,2026-05-09,2743,2743,1837,1826,inconclusive
+E13,Zoom on hover for item images,product,Adwords,2026-04-29,2026-05-13,730,730,371,384,inconclusive
+E14,Survey prompt after adding to bag,cart,all,2026-05-09,2026-06-20,5487,5487,3701,3502,lost
+E15,Reserved items expire in 15 minutes message,cart,Email,2026-05-21,2026-06-25,2057,2057,1370,1426,inconclusive
+E16,Suggest matching accessories in the basket,cart,all,2026-05-27,2026-06-10,1829,1829,1233,1277,inconclusive
+E17,Number of reviews on product tiles,department,all,2026-06-07,2026-07-05,3651,3651,2395,2525,won
+E18,Photos of models wearing the garment,product,Facebook,2026-06-16,2026-07-21,602,602,272,309,won
+E19,One page checkout form,cart,all,2026-06-25,2026-08-06,5487,5487,3633,3709,inconclusive
+E20,Filter by size in stock,department,Facebook,2026-07-07,2026-07-21,180,180,132,118,inconclusive
+E21,Push notification permission request on first visit,department,all,2026-07-16,2026-08-13,3651,3651,2448,2314,lost
+E22,Recently viewed strip at the bottom of listings,department,Facebook,2026-07-23,2026-08-06,180,180,111,121,inconclusive

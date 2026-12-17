@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Guest checkout without account creation,cart,Adwords
+I02,Strikethrough original price next to sale price,product,all
+I03,Filter listings by your saved size,department,all
+I04,State the delivery fee before checkout,cart,all
+I05,Sort by newest arrivals by default,department,all
+I06,Autofill address from postcode,cart,Facebook
+I07,Short video clip of the fabric in motion,product,all
+I08,Exit intent discount modal,cart,all
+I09,Percent off badge on discounted tiles,department,all
+I10,Member price shown beside regular price,department,all
+I11,Flash sale banner with hours remaining,department,all
+I12,Second picture on tile hover in the catalogue,department,Adwords
+I13,Customer review snippets beside the photo,product,Email
+I14,Keep scroll position when returning to the listing,department,all
+I15,Show how many people bought this item today,product,all
+I16,Show how much more to spend for free shipping,cart,all
+I17,Show total savings in the basket,cart,all
+I18,Size reminder in the basket before paying,cart,Email
+I19,Countdown clock for sale items,product,Facebook
+I20,Runs small or true to size note,product,Email
+I21,Row of items you looked at before,department,all

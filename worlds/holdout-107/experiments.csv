@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,App download banner at the top of item pages,product,all,2026-01-05,2026-01-19,2429,2429,1219,1175,inconclusive
+E02,Filter by size in stock,department,Adwords,2026-01-15,2026-02-19,1379,1379,922,997,won
+E03,Short video clip of the fabric in motion,product,all,2026-01-24,2026-03-07,7289,7289,3679,3209,lost
+E04,Survey prompt after adding to bag,cart,all,2026-01-31,2026-02-14,1829,1829,1231,1142,lost
+E05,One page checkout form,cart,Adwords,2026-02-08,2026-03-08,1101,1101,755,800,won
+E06,Drop the newsletter opt in step at payment,cart,all,2026-02-14,2026-03-07,2743,2743,1820,2004,won
+E07,Express pay buttons on the item page,product,all,2026-02-22,2026-04-05,7289,7289,3736,4174,won
+E08,Complete the look carousel,product,all,2026-03-03,2026-04-14,7289,7289,3684,3886,won
+E09,Similar styles when a size is sold out,product,Adwords,2026-03-13,2026-04-17,1826,1826,963,932,inconclusive
+E10,Chat widget that opens by itself,product,all,2026-03-25,2026-05-06,7289,7289,3667,3568,inconclusive
+E11,Newsletter signup popup after 10 seconds,department,all,2026-04-06,2026-05-04,3651,3651,2413,2292,lost
+E12,Estimated arrival date under the price,product,Email,2026-04-12,2026-05-03,1642,1642,835,776,lost
+E13,Frequently bought together bundle,product,all,2026-04-19,2026-05-31,7289,7289,3583,3874,won
+E14,Breadcrumb back to category from item page,product,all,2026-04-26,2026-05-17,3644,3644,1846,1880,inconclusive
+E15,Courier options and costs shown early,cart,all,2026-05-05,2026-06-09,4572,4572,3035,2995,inconclusive
+E16,Low stock warning when fewer than five remain,product,Email,2026-05-15,2026-05-29,1095,1095,518,497,inconclusive
+E17,Show total savings in the basket,cart,all,2026-05-25,2026-06-15,2743,2743,1848,1787,inconclusive
+E18,Search suggestions as you type,department,Facebook,2026-06-05,2026-07-10,451,451,293,330,won
+E19,Guest checkout without account creation,cart,all,2026-06-17,2026-07-22,4572,4572,2975,3246,won
+E20,Percent off badge on discounted tiles,department,all,2026-06-28,2026-08-02,4564,4564,3021,2956,inconclusive
+E21,Best seller badge in category listings,department,all,2026-07-08,2026-08-05,3651,3651,2466,2447,inconclusive
+E22,Member price shown beside regular price,department,Adwords,2026-07-20,2026-08-17,1103,1103,719,756,inconclusive

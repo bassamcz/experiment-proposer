@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Buy two get 10 percent off message,cart,all,2026-01-05,2026-02-02,3658,3658,2455,2445,inconclusive
+E02,Strikethrough original price next to sale price,product,all,2026-01-13,2026-02-24,7289,7289,3639,3663,inconclusive
+E03,Sort by newest arrivals by default,department,Facebook,2026-01-19,2026-02-16,361,361,235,260,won
+E04,Zoom on hover for item images,product,all,2026-01-30,2026-03-13,7289,7289,3585,3754,won
+E05,Photos of models wearing the garment,product,Email,2026-02-11,2026-03-04,1642,1642,816,866,inconclusive
+E06,Similar styles when a size is sold out,product,all,2026-02-21,2026-03-28,6074,6074,3009,3064,inconclusive
+E07,Breadcrumb back to category from item page,product,Facebook,2026-03-02,2026-03-16,240,240,116,130,inconclusive
+E08,Estimated arrival date under the price,product,all,2026-03-14,2026-04-04,3644,3644,1799,1824,inconclusive
+E09,Low stock warning when fewer than five remain,product,Adwords,2026-03-20,2026-04-03,730,730,374,364,inconclusive
+E10,Recently viewed strip at the bottom of listings,department,all,2026-03-27,2026-05-08,5476,5476,3642,3776,won
+E11,Search suggestions as you type,department,all,2026-04-05,2026-04-19,1825,1825,1237,1182,inconclusive
+E12,Newsletter signup popup after 10 seconds,department,all,2026-04-12,2026-04-26,1825,1825,1219,1229,inconclusive
+E13,Bigger thumbnails in the basket summary,cart,Facebook,2026-04-23,2026-05-21,361,361,230,254,inconclusive
+E14,Member price shown beside regular price,department,all,2026-05-05,2026-05-19,1825,1825,1224,1212,inconclusive
+E15,Filter listings by your saved size,department,Email,2026-05-16,2026-05-30,818,818,554,526,inconclusive
+E16,App download banner at the top of item pages,product,Email,2026-05-24,2026-07-05,3285,3285,1639,1599,inconclusive
+E17,Guest checkout without account creation,cart,all,2026-06-04,2026-06-18,1829,1829,1209,1146,lost
+E18,Popular with shoppers like you note by the checkout button,cart,Adwords,2026-06-16,2026-07-07,826,826,561,560,inconclusive
+E19,Autofill address from postcode,cart,all,2026-06-25,2026-07-09,1829,1829,1242,1157,lost
+E20,Push notification permission request on first visit,department,all,2026-07-04,2026-07-25,2738,2738,1830,1852,inconclusive
+E21,Size guide link next to the size selector,product,all,2026-07-11,2026-08-08,4859,4859,2446,2266,lost
+E22,Progress bar to the free delivery threshold,cart,all,2026-07-23,2026-08-06,1829,1829,1250,1242,inconclusive

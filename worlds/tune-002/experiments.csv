@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Estimated arrival date under the price,product,all,2026-01-05,2026-02-16,7289,7289,3706,3607,inconclusive
+E02,Suggest matching accessories in the basket,cart,Email,2026-01-11,2026-02-15,2057,2057,1359,1463,won
+E03,Frequently bought together bundle,product,all,2026-01-20,2026-02-17,4859,4859,2413,2537,won
+E04,Size reminder in the basket before paying,cart,all,2026-01-29,2026-02-26,3658,3658,2420,2555,won
+E05,One page checkout form,cart,all,2026-02-09,2026-03-16,4572,4572,3045,2604,lost
+E06,Survey prompt after adding to bag,cart,Email,2026-02-18,2026-03-04,822,822,518,520,inconclusive
+E07,Member price shown beside regular price,department,all,2026-02-28,2026-03-21,2738,2738,1783,1786,inconclusive
+E08,Recently viewed strip at the bottom of listings,department,Adwords,2026-03-09,2026-04-13,1379,1379,918,964,inconclusive
+E09,Buy two get 10 percent off message,cart,Adwords,2026-03-21,2026-04-11,826,826,556,493,lost
+E10,Search suggestions as you type,department,all,2026-03-28,2026-04-18,2738,2738,1813,1948,won
+E11,Number of reviews on product tiles,department,all,2026-04-03,2026-04-17,1825,1825,1217,1243,inconclusive
+E12,Similar styles when a size is sold out,product,all,2026-04-10,2026-05-15,6074,6074,3021,3240,won
+E13,Low stock warning when fewer than five remain,product,Facebook,2026-04-21,2026-06-02,722,722,382,330,lost
+E14,Remind basket holders the discount ends tonight,cart,Adwords,2026-05-01,2026-05-15,550,550,380,359,inconclusive
+E15,Guest checkout without account creation,cart,all,2026-05-13,2026-06-03,2743,2743,1813,1538,lost
+E16,Zoom on hover for item images,product,all,2026-05-22,2026-06-05,2429,2429,1237,1411,won
+E17,Show total savings in the basket,cart,all,2026-05-28,2026-06-18,2743,2743,1818,1784,inconclusive
+E18,Personalised picks row at the top of the category,department,all,2026-06-03,2026-07-15,5476,5476,3758,3908,won
+E19,Exit intent discount modal,cart,all,2026-06-11,2026-07-09,3658,3658,2377,2251,lost
+E20,Filter by size in stock,department,all,2026-06-22,2026-07-20,3651,3651,2416,2552,won
+E21,Price per wear calculator for outerwear,product,Email,2026-06-30,2026-07-21,1642,1642,816,768,inconclusive
+E22,Progress bar to the free delivery threshold,cart,all,2026-07-07,2026-08-04,3658,3658,2448,2349,lost

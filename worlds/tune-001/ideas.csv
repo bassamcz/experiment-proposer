@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Add to bag straight from the listing grid,department,all
+I02,Progress bar to the free delivery threshold,cart,all
+I03,Low stock warning when fewer than five remain,product,Adwords
+I04,Complete the look carousel,product,all
+I05,Customer review snippets beside the photo,product,all
+I06,Filter by size in stock,department,Adwords
+I07,Newsletter signup popup after 10 seconds,department,all
+I08,Short video clip of the fabric in motion,product,Email
+I09,Larger product photos,product,Email
+I10,Timer showing when the sale price ends,product,all
+I11,Keep scroll position when returning to the listing,department,Adwords
+I12,Zoom on hover for item images,product,all
+I13,Exit intent discount modal,cart,all
+I14,Push notification permission request on first visit,department,Adwords
+I15,One page checkout form,cart,all
+I16,Flash sale banner with hours remaining,department,all
+I17,Estimated arrival date under the price,product,Email
+I18,Show total savings in the basket,cart,all
+I19,Tell shoppers how the cut fits compared with usual,product,Adwords
+I20,Show how many people bought this item today,product,all
+I21,Recently viewed strip at the bottom of listings,department,all

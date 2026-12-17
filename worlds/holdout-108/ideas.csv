@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Low stock warning when fewer than five remain,product,all
+I02,Percent off badge on discounted tiles,department,all
+I03,Exit intent discount modal,cart,all
+I04,Zoom on hover for item images,product,all
+I05,Looping clip showing how the cloth moves,product,all
+I06,Breadcrumb back to category from item page,product,Adwords
+I07,Runs small or true to size note,product,Facebook
+I08,Size guide link next to the size selector,product,all
+I09,Delivery promise ribbon across category headers,department,Facebook
+I10,Sticky filter bar on category pages,department,all
+I11,Show how many people bought this item today,product,all
+I12,Second picture on tile hover in the catalogue,department,Facebook
+I13,Price per wear calculator for outerwear,product,all
+I14,Show total savings in the basket,cart,all
+I15,Sort by newest arrivals by default,department,Facebook
+I16,Estimated arrival date under the price,product,all
+I17,Only a few left label on listing tiles,department,all
+I18,Popular with shoppers like you note by the checkout button,cart,all
+I19,On body shots instead of flat lays,product,Facebook
+I20,Customer review snippets beside the photo,product,all
+I21,Number of reviews on product tiles,department,Adwords

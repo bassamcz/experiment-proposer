@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Price per wear calculator for outerwear,product,Facebook
+I02,Show total savings in the basket,cart,all
+I03,Runs small or true to size note,product,Adwords
+I04,Exit intent discount modal,cart,all
+I05,Hold the basket for a quarter of an hour and say so,cart,Email
+I06,Delivery promise ribbon across category headers,department,all
+I07,Free returns message on item pages,product,all
+I08,Show how many people bought this item today,product,all
+I09,Breadcrumb back to category from item page,product,Adwords
+I10,Frequently bought together bundle,product,all
+I11,Buy two get 10 percent off message,cart,all
+I12,Best seller badge in category listings,department,all
+I13,Guest checkout without account creation,cart,Email
+I14,Low stock warning when fewer than five remain,product,all
+I15,Row of items you looked at before,department,Facebook
+I16,Larger product photos,product,all
+I17,Second picture on tile hover in the catalogue,department,Adwords
+I18,Complete the look carousel,product,all
+I19,Short video clip of the fabric in motion,product,all
+I20,Only a few left label on listing tiles,department,all
+I21,Fit finder quiz for jeans,product,Adwords

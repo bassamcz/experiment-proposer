@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Model height and size worn under the photo,product,all
+I02,Add to bag straight from the listing grid,department,all
+I03,Show how many people bought this item today,product,all
+I04,Flash sale banner with hours remaining,department,all
+I05,Let people pay without registering,cart,all
+I06,Chat widget that opens by itself,product,Facebook
+I07,Newsletter signup popup after 10 seconds,department,Email
+I08,Bigger thumbnails in the basket summary,cart,all
+I09,Photos of models wearing the garment,product,all
+I10,Drop the newsletter opt in step at payment,cart,all
+I11,Breadcrumb back to category from item page,product,Adwords
+I12,Best seller badge in category listings,department,Facebook
+I13,Runs small or true to size note,product,all
+I14,Countdown clock for sale items,product,all
+I15,Expected delivery day on the item page,product,all
+I16,Percent off badge on discounted tiles,department,all
+I17,Short video clip of the fabric in motion,product,Facebook
+I18,Fit finder quiz for jeans,product,all
+I19,Courier options and costs shown early,cart,Facebook
+I20,Second picture on tile hover in the catalogue,department,Facebook
+I21,Popular with shoppers like you note by the checkout button,cart,all

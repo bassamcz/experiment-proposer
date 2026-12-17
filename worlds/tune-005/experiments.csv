@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Search suggestions as you type,department,all,2026-01-05,2026-02-02,3651,3651,2426,2341,lost
+E02,Push notification permission request on first visit,department,all,2026-01-17,2026-02-07,2738,2738,1847,2069,won
+E03,Remind basket holders the discount ends tonight,cart,all,2026-01-25,2026-02-22,3658,3658,2422,2277,lost
+E04,Personalised picks row at the top of the category,department,all,2026-02-03,2026-03-17,5476,5476,3650,3737,inconclusive
+E05,Bigger thumbnails in the basket summary,cart,Facebook,2026-02-10,2026-02-24,180,180,135,125,inconclusive
+E06,Express pay buttons on the item page,product,all,2026-02-20,2026-03-13,3644,3644,1841,1934,won
+E07,Price per wear calculator for outerwear,product,all,2026-03-02,2026-03-30,4859,4859,2421,2396,inconclusive
+E08,Complete the look carousel,product,all,2026-03-09,2026-04-13,6074,6074,2996,3105,won
+E09,Buy two get 10 percent off message,cart,all,2026-03-17,2026-04-14,3658,3658,2440,2327,lost
+E10,Model height and size worn under the photo,product,Email,2026-03-26,2026-05-07,3285,3285,1663,1688,inconclusive
+E11,Frequently bought together bundle,product,all,2026-04-05,2026-05-03,4859,4859,2453,2404,inconclusive
+E12,Courier options and costs shown early,cart,Email,2026-04-15,2026-04-29,822,822,545,520,inconclusive
+E13,Popular with shoppers like you note by the checkout button,cart,all,2026-04-27,2026-06-08,5487,5487,3695,3445,lost
+E14,Progress bar to the free delivery threshold,cart,all,2026-05-03,2026-05-31,3658,3658,2443,2331,lost
+E15,Recently viewed strip at the bottom of listings,department,all,2026-05-10,2026-05-24,1825,1825,1204,1253,inconclusive
+E16,Star rating under each name in the grid,department,Email,2026-05-19,2026-06-16,1637,1637,1119,1034,lost
+E17,Similar styles when a size is sold out,product,all,2026-05-26,2026-07-07,7289,7289,3634,3606,inconclusive
+E18,Sticky filter bar on category pages,department,Email,2026-06-01,2026-07-06,2046,2046,1369,1284,lost
+E19,Fit finder quiz for jeans,product,all,2026-06-09,2026-06-30,3644,3644,1782,1869,won
+E20,Photos of models wearing the garment,product,all,2026-06-19,2026-07-03,2429,2429,1227,1283,inconclusive
+E21,Newsletter signup popup after 10 seconds,department,Email,2026-06-30,2026-07-21,1227,1227,830,904,won
+E22,Larger product photos,product,all,2026-07-11,2026-08-15,6074,6074,3035,3270,won

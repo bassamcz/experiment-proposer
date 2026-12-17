@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Size reminder in the basket before paying,cart,all,2026-01-05,2026-01-19,1829,1829,1204,1233,inconclusive
+E02,Personalised picks row at the top of the category,department,all,2026-01-12,2026-02-02,2738,2738,1825,2033,won
+E03,State the delivery fee before checkout,cart,all,2026-01-19,2026-02-23,4572,4572,3011,3451,won
+E04,Countdown clock for sale items,product,all,2026-01-26,2026-02-09,2429,2429,1224,1226,inconclusive
+E05,Drop the newsletter opt in step at payment,cart,Adwords,2026-02-04,2026-03-04,1101,1101,739,663,lost
+E06,Newsletter signup popup after 10 seconds,department,all,2026-02-11,2026-03-18,4564,4564,3041,3453,won
+E07,Model height and size worn under the photo,product,Facebook,2026-02-23,2026-03-30,602,602,294,306,inconclusive
+E08,Filter listings by your saved size,department,all,2026-03-02,2026-04-06,4564,4564,3009,3289,won
+E09,Keep scroll position when returning to the listing,department,all,2026-03-14,2026-04-04,2738,2738,1815,1777,inconclusive
+E10,Star rating under each name in the grid,department,all,2026-03-21,2026-04-11,2738,2738,1855,2217,won
+E11,Best seller badge in category listings,department,all,2026-03-30,2026-04-20,2738,2738,1804,2106,won
+E12,Fit finder quiz for jeans,product,all,2026-04-10,2026-04-24,2429,2429,1225,1274,inconclusive
+E13,Photos of models wearing the garment,product,Facebook,2026-04-20,2026-05-04,240,240,117,110,inconclusive
+E14,Express pay buttons on the item page,product,all,2026-04-28,2026-05-12,2429,2429,1218,1129,lost
+E15,Free returns message on item pages,product,all,2026-05-07,2026-05-28,3644,3644,1807,2034,won
+E16,Short video clip of the fabric in motion,product,all,2026-05-15,2026-06-12,4859,4859,2482,2527,inconclusive
+E17,Buy two get 10 percent off message,cart,all,2026-05-23,2026-06-13,2743,2743,1788,1570,lost
+E18,Filter by size in stock,department,all,2026-05-30,2026-07-04,4564,4564,3023,3125,won
+E19,Larger product photos,product,all,2026-06-11,2026-07-02,3644,3644,1812,1859,inconclusive
+E20,App download banner at the top of item pages,product,all,2026-06-19,2026-07-31,7289,7289,3596,4224,won
+E21,Guest checkout without account creation,cart,Facebook,2026-07-01,2026-07-22,271,271,185,154,lost
+E22,Similar styles when a size is sold out,product,all,2026-07-13,2026-08-24,7289,7289,3708,3952,won

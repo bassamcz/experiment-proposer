@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Drop the newsletter opt in step at payment,cart,all
+I02,Frequently bought together bundle,product,Adwords
+I03,Personalised picks row at the top of the category,department,all
+I04,One page checkout form,cart,Email
+I05,Show total savings in the basket,cart,all
+I06,Courier options and costs shown early,cart,all
+I07,Suggest matching accessories in the basket,cart,all
+I08,Second picture on tile hover in the catalogue,department,all
+I09,Add to bag straight from the listing grid,department,all
+I10,On body shots instead of flat lays,product,all
+I11,Mark top sellers on listing tiles,department,Facebook
+I12,Size guide link next to the size selector,product,all
+I13,Larger product photos,product,all
+I14,Search suggestions as you type,department,all
+I15,Recently viewed strip at the bottom of listings,department,all
+I16,Reserved items expire in 15 minutes message,cart,all
+I17,Survey prompt after adding to bag,cart,all
+I18,Star rating under each name in the grid,department,Facebook
+I19,State the delivery fee before checkout,cart,all
+I20,Fit finder quiz for jeans,product,all
+I21,Price per wear calculator for outerwear,product,all

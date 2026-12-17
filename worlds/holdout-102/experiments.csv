@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Guest checkout without account creation,cart,Email,2026-01-05,2026-01-26,1234,1234,829,760,lost
+E02,Add to bag straight from the listing grid,department,all,2026-01-12,2026-02-02,2738,2738,1844,1678,lost
+E03,Estimated arrival date under the price,product,all,2026-01-18,2026-02-08,3644,3644,1837,1976,won
+E04,Strikethrough original price next to sale price,product,all,2026-01-27,2026-02-24,4859,4859,2375,2426,inconclusive
+E05,Breadcrumb back to category from item page,product,Adwords,2026-02-05,2026-03-19,2191,2191,1095,1141,inconclusive
+E06,Filter by size in stock,department,all,2026-02-12,2026-03-05,2738,2738,1839,1931,won
+E07,Number of reviews on product tiles,department,Adwords,2026-02-23,2026-04-06,1655,1655,1132,1137,inconclusive
+E08,Short video clip of the fabric in motion,product,Facebook,2026-03-01,2026-04-05,602,602,292,287,inconclusive
+E09,Percent off badge on discounted tiles,department,Facebook,2026-03-10,2026-04-07,361,361,239,247,inconclusive
+E10,One page checkout form,cart,all,2026-03-18,2026-04-22,4572,4572,3074,2825,lost
+E11,Size guide link next to the size selector,product,all,2026-03-29,2026-04-19,3644,3644,1821,1709,lost
+E12,Filter listings by your saved size,department,Email,2026-04-09,2026-05-07,1637,1637,1083,1002,lost
+E13,Best seller badge in category listings,department,Adwords,2026-04-15,2026-04-29,551,551,375,352,inconclusive
+E14,Keep scroll position when returning to the listing,department,all,2026-04-26,2026-05-10,1825,1825,1216,1305,won
+E15,Member price shown beside regular price,department,Facebook,2026-05-08,2026-06-19,542,542,368,366,inconclusive
+E16,Sort by newest arrivals by default,department,all,2026-05-20,2026-06-10,2738,2738,1801,1957,won
+E17,Price per wear calculator for outerwear,product,all,2026-05-31,2026-06-28,4859,4859,2447,2382,inconclusive
+E18,Personalised picks row at the top of the category,department,Adwords,2026-06-10,2026-07-01,827,827,579,570,inconclusive
+E19,Low stock warning when fewer than five remain,product,all,2026-06-19,2026-07-03,2429,2429,1267,1349,won
+E20,Bigger thumbnails in the basket summary,cart,Adwords,2026-06-29,2026-07-13,550,550,383,352,lost
+E21,Recently viewed strip at the bottom of listings,department,all,2026-07-08,2026-08-19,5476,5476,3626,3844,won
+E22,Photos of models wearing the garment,product,all,2026-07-14,2026-08-25,7289,7289,3670,3576,inconclusive

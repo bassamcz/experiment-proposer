@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Survey prompt after adding to bag,cart,all,2026-01-05,2026-02-02,3658,3658,2448,2815,won
+E02,Reserved items expire in 15 minutes message,cart,Facebook,2026-01-13,2026-02-03,271,271,192,159,lost
+E03,Show how many people bought this item today,product,all,2026-01-25,2026-02-15,3644,3644,1773,2025,won
+E04,Newsletter signup popup after 10 seconds,department,all,2026-02-03,2026-03-03,3651,3651,2404,2921,won
+E05,Filter listings by your saved size,department,Email,2026-02-12,2026-03-05,1227,1227,819,775,inconclusive
+E06,Show total savings in the basket,cart,all,2026-02-22,2026-03-22,3658,3658,2384,2115,lost
+E07,Similar styles when a size is sold out,product,all,2026-02-28,2026-04-11,7289,7289,3671,3695,inconclusive
+E08,Guest checkout without account creation,cart,Adwords,2026-03-06,2026-03-20,550,550,351,351,inconclusive
+E09,Member price shown beside regular price,department,Facebook,2026-03-18,2026-04-29,542,542,369,308,lost
+E10,Frequently bought together bundle,product,all,2026-03-30,2026-05-04,6074,6074,3043,2960,inconclusive
+E11,Search suggestions as you type,department,Email,2026-04-05,2026-05-17,2455,2455,1644,1667,inconclusive
+E12,Customer review snippets beside the photo,product,all,2026-04-12,2026-05-17,6074,6074,3017,3435,won
+E13,Express pay buttons on the item page,product,all,2026-04-23,2026-05-28,6074,6074,3033,2943,inconclusive
+E14,Short video clip of the fabric in motion,product,all,2026-05-02,2026-06-06,6074,6074,3044,3015,inconclusive
+E15,Photos of models wearing the garment,product,Adwords,2026-05-09,2026-06-06,1461,1461,729,734,inconclusive
+E16,Popular with shoppers like you note by the checkout button,cart,all,2026-05-15,2026-06-05,2743,2743,1781,2131,won
+E17,Runs small or true to size note,product,all,2026-05-21,2026-06-18,4859,4859,2438,2392,inconclusive
+E18,Low stock warning when fewer than five remain,product,Facebook,2026-05-30,2026-06-27,481,481,258,213,lost
+E19,Best seller badge in category listings,department,Email,2026-06-08,2026-07-06,1637,1637,1109,1238,won
+E20,Courier options and costs shown early,cart,Facebook,2026-06-16,2026-06-30,180,180,121,119,inconclusive
+E21,Size reminder in the basket before paying,cart,Email,2026-06-24,2026-07-29,2057,2057,1370,1271,lost
+E22,Remind basket holders the discount ends tonight,cart,all,2026-07-02,2026-07-30,3658,3658,2435,1964,lost

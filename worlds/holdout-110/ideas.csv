@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Look up the street from the zip code,cart,all
+I02,Fit finder quiz for jeans,product,all
+I03,Suggest matching accessories in the basket,cart,Email
+I04,State the delivery fee before checkout,cart,all
+I05,You saved line above the order total,cart,all
+I06,Keep scroll position when returning to the listing,department,all
+I07,Estimated arrival date under the price,product,Adwords
+I08,One page checkout form,cart,all
+I09,Size guide link next to the size selector,product,all
+I10,Newsletter signup popup after 10 seconds,department,all
+I11,Similar styles when a size is sold out,product,Adwords
+I12,Breadcrumb back to category from item page,product,Adwords
+I13,Show how many people bought this item today,product,all
+I14,Remind basket holders the discount ends tonight,cart,Adwords
+I15,Sort by newest arrivals by default,department,Adwords
+I16,Low stock warning when fewer than five remain,product,all
+I17,App download banner at the top of item pages,product,all
+I18,Filter listings by your saved size,department,all
+I19,Larger product photos,product,Email
+I20,Photos of models wearing the garment,product,Email
+I21,Star rating under each name in the grid,department,all

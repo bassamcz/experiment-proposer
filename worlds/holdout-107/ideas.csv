@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Delivery promise ribbon across category headers,department,all
+I02,Keep scroll position when returning to the listing,department,all
+I03,Flash sale banner with hours remaining,department,all
+I04,Autofill address from postcode,cart,Adwords
+I05,Personalised picks row at the top of the category,department,all
+I06,Email capture overlay on first visit,department,all
+I07,Zoom on hover for item images,product,all
+I08,Model height and size worn under the photo,product,all
+I09,Add to bag straight from the listing grid,department,all
+I10,Fit finder quiz for jeans,product,Adwords
+I11,Star rating under each name in the grid,department,all
+I12,Strikethrough original price next to sale price,product,Facebook
+I13,Larger product photos,product,Facebook
+I14,Customer review snippets beside the photo,product,all
+I15,Recently viewed strip at the bottom of listings,department,all
+I16,Show how many people bought this item today,product,all
+I17,Sort by newest arrivals by default,department,all
+I18,Mark top sellers on listing tiles,department,all
+I19,Remind basket holders the discount ends tonight,cart,Adwords
+I20,Reserved items expire in 15 minutes message,cart,Facebook
+I21,Free returns message on item pages,product,all

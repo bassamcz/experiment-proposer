@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Confirm chosen sizes on the order summary,cart,Email
+I02,Sticky filter bar on category pages,department,all
+I03,Filter by size in stock,department,all
+I04,Apple Pay and Google Pay before the basket,product,all
+I05,Percent off badge on discounted tiles,department,Facebook
+I06,Progress bar to the free delivery threshold,cart,Adwords
+I07,Personalised picks row at the top of the category,department,all
+I08,Add to bag straight from the listing grid,department,all
+I09,Fit finder quiz for jeans,product,all
+I10,Push notification permission request on first visit,department,all
+I11,Price per wear calculator for outerwear,product,all
+I12,Number of reviews on product tiles,department,all
+I13,Size guide link next to the size selector,product,all
+I14,Countdown clock for sale items,product,all
+I15,Complete the look carousel,product,all
+I16,Strikethrough original price next to sale price,product,Facebook
+I17,Model height and size worn under the photo,product,all
+I18,App download banner at the top of item pages,product,all
+I19,Zoom on hover for item images,product,all
+I20,Larger product photos,product,all
+I21,One page checkout form,cart,Adwords

@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Express pay buttons on the item page,product,all,2026-01-05,2026-01-19,2429,2429,1214,1126,lost
+E02,Member price shown beside regular price,department,all,2026-01-17,2026-02-21,4564,4564,2992,2958,inconclusive
+E03,Delivery promise ribbon across category headers,department,all,2026-01-26,2026-03-02,4564,4564,3045,3067,inconclusive
+E04,Countdown clock for sale items,product,all,2026-02-05,2026-02-26,3644,3644,1831,1899,inconclusive
+E05,Runs small or true to size note,product,Adwords,2026-02-16,2026-03-09,1095,1095,558,589,inconclusive
+E06,Model height and size worn under the photo,product,all,2026-02-24,2026-04-07,7289,7289,3617,3821,won
+E07,Free returns message on item pages,product,Adwords,2026-03-05,2026-03-26,1095,1095,564,574,inconclusive
+E08,Breadcrumb back to category from item page,product,all,2026-03-17,2026-04-21,6074,6074,3001,3239,won
+E09,Second picture on tile hover in the catalogue,department,all,2026-03-28,2026-04-18,2738,2738,1823,1972,won
+E10,Sticky filter bar on category pages,department,Adwords,2026-04-09,2026-04-30,827,827,566,574,inconclusive
+E11,Suggest matching accessories in the basket,cart,all,2026-04-15,2026-05-20,4572,4572,3018,3075,inconclusive
+E12,Fit finder quiz for jeans,product,Facebook,2026-04-25,2026-06-06,722,722,381,379,inconclusive
+E13,Autofill address from postcode,cart,all,2026-05-07,2026-06-11,4572,4572,3037,2773,lost
+E14,Frequently bought together bundle,product,Adwords,2026-05-14,2026-06-11,1461,1461,762,750,inconclusive
+E15,Search suggestions as you type,department,Adwords,2026-05-23,2026-07-04,1655,1655,1125,1148,inconclusive
+E16,Size guide link next to the size selector,product,all,2026-06-03,2026-07-08,6074,6074,3070,3134,inconclusive
+E17,Courier options and costs shown early,cart,all,2026-06-12,2026-07-03,2743,2743,1801,1855,inconclusive
+E18,Best seller badge in category listings,department,all,2026-06-18,2026-07-09,2738,2738,1848,1861,inconclusive
+E19,Price per wear calculator for outerwear,product,all,2026-06-24,2026-07-29,6074,6074,3080,3011,inconclusive
+E20,Similar styles when a size is sold out,product,all,2026-07-06,2026-08-17,7289,7289,3661,3664,inconclusive
+E21,Personalised picks row at the top of the category,department,Facebook,2026-07-15,2026-07-29,180,180,124,129,inconclusive
+E22,Chat widget that opens by itself,product,all,2026-07-21,2026-09-01,7289,7289,3684,3811,won
