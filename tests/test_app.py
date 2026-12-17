@@ -32,3 +32,36 @@ def test_decisions_are_saved_and_served(tmp_path, monkeypatch):
     json.dump({first: {"status": "rejected", "at": "x"}}, open(app.STATE, "w"))
     out = app.briefs_json()
     assert out[0]["decision"]["status"] == "rejected" and out[1]["decision"]["status"] == "waiting"
+
+
+def test_llm_on_your_own_data_caches_outside_the_repo(tmp_path, monkeypatch):
+    import shutil
+    import types
+
+    import llm
+    shutil.copytree("worlds/holdout-101", tmp_path / "mine")
+    reply = json.dumps([{"id": "I01", "related": ["E02"], "duplicate_of": "", "shipped": False,
+                         "lift_low": 0.0, "lift_mid": 0.02, "lift_high": 0.04, "why": "a \u2014 b"}])
+    fake = types.SimpleNamespace(messages=types.SimpleNamespace(create=lambda **k: types.SimpleNamespace(
+        content=[types.SimpleNamespace(type="text", text=reply)], usage=types.SimpleNamespace(input_tokens=10, output_tokens=10))))
+    monkeypatch.setattr(llm, "_client", lambda: fake)
+    monkeypatch.setattr(llm, "CACHE", llm.CACHE)
+    monkeypatch.setattr(llm, "BUDGETS", llm.BUDGETS)
+    monkeypatch.setattr(app, "HERE", app.HERE)
+    monkeypatch.setattr(app, "STATE", str(tmp_path / "d.json"))
+    local = tmp_path / "local.yaml"
+    local.write_text(f"data_dir: {tmp_path / 'mine'}\njudge: llm\nprovider: anthropic\nmodel: claude-sonnet-5-5\n")
+    monkeypatch.setattr(app, "LOCAL", str(local))
+    before = open("results/llm_cache.json").read()
+    cache = app.os.path.join(app.HERE, ".proposer", "llm_cache.json")
+    had = app.os.path.exists(cache) and open(cache).read()
+    try:
+        app.run()
+        assert not app.NOW["error"], app.NOW["error"]
+        assert llm.CACHE == cache and open("results/llm_cache.json").read() == before
+        assert "\u2014" not in json.dumps([b["estimate"]["why"] for b in app.NOW["briefs"]], ensure_ascii=False)
+    finally:
+        if had is False:
+            app.os.remove(cache)
+        else:
+            open(cache, "w").write(had)

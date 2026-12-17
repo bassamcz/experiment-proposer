@@ -107,7 +107,7 @@ def briefs(w, judged, direct=False, p=PARAMS):
                 "extra_orders_week": None if mid is None else [weekly * conv * x for x in (low, mid, high)],
                 "weeks_to_test_5pct": ref_weeks,
                 "weeks_to_test_mid": evidence.weeks_to_test(weekly, conv, mid) if mid and mid > 0.001 else None,
-                "why": str(j.get("why") or ""),
+                "why": str(j.get("why") or "").replace("\u2014", ",").replace("\u2013", "-"),
             },
             "testable": ref_weeks <= evidence.MAX_WEEKS,
         })

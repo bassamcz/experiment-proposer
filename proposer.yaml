@@ -5,4 +5,5 @@ data_dir: worlds/holdout-101     # the demo: a simulated shop from the frozen te
 judge: llm                       # llm (the demo reply is cached, no key needed) or rules (offline, weaker: see README)
 provider: anthropic              # for judge: llm. anthropic or deepseek
 model: claude-sonnet-5-5         # for judge: llm
+llm_budget_usd: 2.0              # for judge: llm on your own data, per model, counted from .proposer/llm_cache.json
 run_every_days: 7                # the app re-ranks on its own this often

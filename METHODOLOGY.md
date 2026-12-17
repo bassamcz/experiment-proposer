@@ -94,10 +94,14 @@ grid is in `results/tune-grid.txt`.
 - Cross-check: the value of the top 5 recomputed from `results/holdout.json` top-5 ids and `worlds/truth.json`
   alone, without `scoring.py`, gives the same 34%, 68% and 69%.
 - Median signal to noise (spread of true lever effects over the noise of one past test): 2.8 on holdout.
-- Spend, 2026-12-17: Claude Sonnet 5.5 $0.43, DeepSeek V4 Flash $0.15 (prices in `llm.py`: Sonnet at the
-  rate used in Metric Watchdog, not re-checked; DeepSeek at an assumed upper bound). 16 calls each, one per shop, none discarded. Every reply is in `results/llm_cache.json` with its token counts.
+- Spend, 2026-12-17: Claude Sonnet 5.5 $0.43, DeepSeek V4 Flash $0.15 (prices in `llm.py`: Sonnet at its
+  list price of $2 and $10 per million input and output tokens; DeepSeek at an assumed upper bound). 16 calls each, one per shop, none discarded. Every reply is in `results/llm_cache.json` with its token counts.
 
 ## Limits
+
+- The prompt says that ideas pulling the same lever move together, and names three of the ten levers as
+  examples. That is how the shops were built. The LLM rows measure how well a model applies that rule
+  to differently worded titles; a real shop where effects do not cluster by mechanism would gain less.
 
 - The same person wrote the idea titles and the rules. The titles were written to describe ideas,
   not to beat word overlap, but nobody wrote them blind.

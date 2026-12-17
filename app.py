@@ -51,9 +51,14 @@ def run():
     with LOCK:
         try:
             cfg = load_config()
-            w = evidence.load(os.path.join(HERE, os.path.expanduser(cfg["data_dir"])))
+            folder = os.path.join(HERE, os.path.expanduser(cfg["data_dir"]))
+            w = evidence.load(folder)
             if cfg["judge"] == "llm":
                 llm.PROVIDER, llm.MODEL = cfg["provider"], cfg["model"]
+                if not os.path.abspath(folder).startswith(os.path.join(HERE, "worlds") + os.sep):
+                    # your own data: replies (which quote your tests) go to a git-ignored cache with its own budget
+                    llm.CACHE = os.path.join(HERE, ".proposer", "llm_cache.json")
+                    llm.BUDGETS = {**llm.BUDGETS, cfg["model"]: cfg.get("llm_budget_usd", 2.0)}
                 judged = proposer.judge_llm(w, live=True)  # a cached reply costs nothing; a new one calls the API
                 judge = cfg["model"]
             else:

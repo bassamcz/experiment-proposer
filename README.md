@@ -38,7 +38,7 @@
 Set up Experiment Proposer for my tests: https://github.com/bassamcz/experiment-proposer (follow INSTALL-WITH-AI.md)
 ```
 
-<p align="center">It asks where your past results, your idea backlog and your release notes live, shapes them into four CSV files, ranks them once with you, and starts the page. It works from any tool that can export test results. It ranks ideas you already have; it does not invent new ones.</p>
+<p align="center">It asks where your past results, your idea backlog and your release notes live, shapes them into four CSV files, ranks them once with you, and starts the page. It ranks ideas you already have; it does not invent new ones.</p>
 
 <h2 align="center">How we know the ranking is right</h2>
 
@@ -49,18 +49,19 @@ Set up Experiment Proposer for my tests: https://github.com/bassamcz/experiment-
 | Holdout, 10 shops | Value of top 5 | Beats rules | Traps set aside | Related tests it cited that really were | 80% range holds the truth |
 |---|---|---|---|---|---|
 | Random order | 31% | | | | |
+| Biggest page first (past tests ignored) | 35% | | 0 of 30 | | |
 | Rules (same page, pooled) | 34% | | 0 of 30 | 10% | 62% |
 | DeepSeek V4 Flash picks, code estimates | 68% | 8 of 10 shops | 17 of 30 | 73% | 80% |
 | Claude Sonnet 5.5 picks, code estimates | 69% | 9 of 10 shops | 27 of 30 | 74% | 81% |
 | Claude Sonnet 5.5 estimates itself | 66% | 9 of 10 shops | 27 of 30 | 74% | 65% |
 
-<p align="center">The gain is reading meaning. "Let people pay without registering" and "Guest checkout" share no words; the models matched them, the rules could not.<br>
+<p align="center">The gain is reading meaning. "Let people pay without registering" and "Guest checkout without account creation" share one word; the models matched them, the rules could not.<br>
 Let the model pick the evidence, not do the math. Its own ranges held the truth 65% of the time when they claimed 80%; the code's held it 81%.<br>
 No model cited a test that does not exist. Sonnet set aside 4 real ideas as duplicates; DeepSeek set aside none, but missed 13 traps.<br>
 The worst shop still went badly: Sonnet's top 5 there held 20% of the best value. One shop is noisy; read the per-shop file.<br>
-Total LLM spend for the eval: $0.58 (Sonnet $0.43, DeepSeek $0.15). Every reply is cached, so it re-runs for free.</p>
+Total LLM spend for the eval: $0.58 (Sonnet $0.43 at list price, DeepSeek at most $0.15). Every reply is cached, so it re-runs for free.</p>
 
-<p align="center">What this does not show: the effects are simulated, one effect per lever, no seasonality. The same person wrote the idea titles and the rules. It was not tried on a real team's tests. How it was built and scored: <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>
+<p align="center">What this does not show: the effects are simulated, one effect per lever, no seasonality. The prompt tells the model that ideas pulling the same lever move together, which is the rule these shops were built on; a real shop may not follow it. The same person wrote the idea titles and the rules. The rules do no better than ranking by page size. It was not tried on a real team's tests. How it was built and scored: <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>
 
 <h2 align="center">Run it</h2>
 

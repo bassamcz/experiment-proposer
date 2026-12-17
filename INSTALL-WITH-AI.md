@@ -9,7 +9,8 @@ How to work:
 - Ask one short question at a time. Offer a sensible default so they can just say yes.
 - Do the technical work yourself. Never ask them to edit a file.
 - Their experiment data stays on this machine. With `judge: llm` the evidence pack (past test titles
-  and numbers, idea titles) is sent to the model provider: say so before you turn it on.
+  and numbers, idea titles) is sent to the model provider: say so before you turn it on. Replies are
+  cached in `.proposer/llm_cache.json` (git ignores it), with a spend cap of `llm_budget_usd` per model.
 - API keys are secrets: read them from the environment or the OS keychain, never write them to a file,
   never print them.
 - Ask before you install a background job or anything outside this folder.

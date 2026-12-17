@@ -15,7 +15,7 @@ PROVIDER = os.environ.get("PROVIDER", "deepseek")
 MODEL = os.environ.get("MODEL") or {"deepseek": "deepseek-flash"}.get(PROVIDER, "claude-sonnet-5-5")
 # $ per million tokens (input, output), for the spend guard. DeepSeek is an upper bound, not its list price.
 PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "deepseek-flash": (1.0, 4.0)}
-BUDGETS = {"claude-sonnet-5-5": 0.60, "deepseek-flash": 0.30}  # per model; total stays under $1
+BUDGETS = {"claude-sonnet-5-5": 0.60, "deepseek-flash": 0.30}  # eval, per model; the app sets its own (app.py)
 
 PROMPT = """You help an online clothing shop pick its next A/B tests. Below is everything the shop has
 measured: past experiments with their observed lift on purchase conversion, the release log, the reach of
@@ -78,7 +78,7 @@ def judge(pack, live=os.environ.get("LIVE") == "1"):
         if not live:
             return None
         if spent() > BUDGETS[MODEL]:
-            raise SystemExit(f"spend guard: {MODEL} has used ${spent():.3f}, budget ${BUDGETS[MODEL]}")
+            raise RuntimeError(f"spend guard: {MODEL} has used ${spent():.3f}, budget ${BUDGETS[MODEL]}")
         # DeepSeek without thinking (in Watchdog, thinking ran past 8000 tokens with no answer); Sonnet adaptive, low effort
         extra = {"thinking": {"type": "disabled"}} if PROVIDER == "deepseek" else {"output_config": {"effort": "low"}}
         msg = _client().messages.create(model=MODEL, max_tokens=16000, messages=[{"role": "user", "content": p}], **extra)
