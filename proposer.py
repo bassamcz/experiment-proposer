@@ -46,9 +46,9 @@ def judge_rules(w, p=PARAMS):
     return out
 
 
-def judge_llm(w):
-    """The model's judgement per idea, or None when the reply is not cached (LIVE=1 to call the API)."""
-    reply = llm.judge(evidence.pack_text(w))
+def judge_llm(w, live=None):
+    """The model's judgement per idea, or None when the reply is not cached and live is off (LIVE=1)."""
+    reply = llm.judge(evidence.pack_text(w)) if live is None else llm.judge(evidence.pack_text(w), live)
     if reply is None:
         return None
     known = {r.get("id"): r for r in reply if isinstance(r, dict)}
