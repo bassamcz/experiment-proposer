@@ -9,3 +9,4 @@ export PYTHONWARNINGS=ignore::DeprecationWarning
 uv pip install -q -p .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q tests
 .venv/bin/python eval.py tune holdout
+.venv/bin/python report.py                                         # docs/results.svg

@@ -39,7 +39,8 @@ tests and the eval. All tests must pass before you go on.
 3. **What changed on the site lately?** A changelog or release notes, so ideas already live are set aside.
 4. **What is the main conversion?** Default: a session that buys. Use the one their tests were judged on.
 5. **Rules or an LLM to judge relatedness?** Rules run offline. The LLM reads meaning (two differently
-   worded ideas that pull the same lever); see README, "How we know the ranking is right". Default: rules.
+   worded ideas that pull the same lever) and ranked about twice as well in the eval; see README,
+   "How we know the ranking is right". Default: llm, unless their data must not leave the machine.
 
 ## 3. Shape the data
 

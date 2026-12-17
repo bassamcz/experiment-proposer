@@ -2,7 +2,7 @@
 # (experiments, ideas, shipped, reach; see INSTALL-WITH-AI.md). Write overrides to proposer.local.yaml.
 
 data_dir: worlds/holdout-101     # the demo: a simulated shop from the frozen test set
-judge: rules                     # rules (offline) or llm (needs an API key unless the reply is cached)
+judge: llm                       # llm (the demo reply is cached, no key needed) or rules (offline, weaker: see README)
 provider: anthropic              # for judge: llm. anthropic or deepseek
 model: claude-sonnet-5-5         # for judge: llm
 run_every_days: 7                # the app re-ranks on its own this often

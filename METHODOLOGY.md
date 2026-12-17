@@ -1,0 +1,109 @@
+# Methodology
+
+## What is real and what is simulated
+
+Real: how many sessions reach each page and how many of them buy. `build_data.py` reads golden-mayor's
+DuckDB copy of `bigquery-public-data.thelook_ecommerce` events, 2025-12-01 to 2026-11-29 (52 weeks), and
+writes `data/reach.csv`: weekly sessions and purchase conversion per surface (category listing, item page,
+basket) and traffic source. The home page is left out: in thelook only sessions that buy reach it.
+
+Simulated: every experiment. thelook holds none, and its conversion is flat (about half of item-page
+sessions buy, whatever the source), so no effect can be measured from it. The effects below are drawn
+from a fixed random seed. The numbers in this repo say how well a proposer ranks ideas in shops built
+this way, not in a real shop.
+
+## The worlds
+
+`worlds.py freeze` wrote 16 shops once, with fixed seeds, in the first commit, before any proposer
+existed. Each shop:
+
+- `levers.yaml` lists 10 levers (social proof, urgency, shipping clarity, checkout friction, imagery,
+  recommendations, discount framing, navigation, sizing help, interruptions), each with 6 ideas worded
+  differently and placed on one surface. The lever is hidden from every proposer.
+- Every lever gets a true relative effect on purchase conversion, normal with sd 6%. Every idea adds its
+  own normal noise, sd 1.5%. All levers share one distribution, so knowing what usually works in other
+  shops does not help; only this shop's history does.
+- 22 ideas were tested: 2 to 6 weeks, users split 50/50 from the real weekly reach of the surface and
+  traffic source, orders drawn binomially, verdict by a two-sided z test at 5%. Winners went into the
+  release log.
+- The backlog holds the 18 untested ideas plus traps: up to 2 reworded duplicates of past tests that
+  did not win, and 1 idea already live under other words (its rewording is in the release log).
+
+Splits: tune (6 shops, seeds 1 to 6) and holdout (10 shops, seeds 101 to 110). Nothing was picked on holdout.
+
+Truth value of a backlog idea: extra orders per week if shipped, `max(0, weekly sessions x conversion x true lift)`.
+Traps are worth 0: their question is already answered.
+
+## What a proposer does
+
+Every proposer sees the same four tables (`evidence.pack_text` is the text form) and ranks the backlog.
+The evidence side of a brief is always computed by code from the counts: lift and 95% interval per
+past test, reach and conversion. A proposer only decides which past tests are related to an idea,
+whether the idea was already tested or shipped, and (for the "direct" rows) the lift range itself.
+
+Ranking: ideas that can be tested (a 5% lift shows within 8 weeks at 80% power) by estimated extra
+orders per week, then ideas too small to test, then ideas flagged as already tested or already live.
+The same ranking code serves every proposer.
+
+- **Random order** and **biggest page first** (weekly orders of the surface, past tests ignored) are reference rows.
+- **Rules**: an idea is related to every past test on the same surface, or with enough title words in
+  common. The lift estimate is a precision-weighted mean of the related tests, pulled toward zero by a
+  normal prior; its 80% range adds idea-to-idea spread. Duplicates and shipped ideas are found by title
+  word overlap.
+- **LLM, code estimates**: one call per shop reads the evidence pack and returns, per idea, related
+  past tests, a duplicate id and a shipped flag. Code then does the same estimate as the rules.
+- **LLM estimates itself**: the same reply's own lift range is used instead. Both LLM rows come from one
+  call, so they share its reading of the history.
+
+The prompt is in `llm.py`. It was written and committed with the worlds, before any estimator was tuned.
+
+## Scoring (`scoring.py`, exact, no LLM judge)
+
+- Value of the top 5: true extra orders of the first 5 ideas, over the best 5 possible. 1.0 is perfect.
+- Traps in the top 5, traps flagged, false flags (a real idea flagged as duplicate or live).
+- Cited same lever: of the past tests a proposer cites, how many share the idea's hidden lever.
+  Same-lever tests found: of the same-lever tests that exist, how many it cited.
+- Invented ids: cited experiment ids that are not in the log.
+- 80% range covers truth: share of real ideas whose true lift falls inside the stated 80% range.
+
+## How the rules got their settings (tune only)
+
+`tune.py` searched title-overlap thresholds, surface pooling on or off, the prior's spread and the
+idea-to-idea spread. The rule, written before it ran: highest mean value of the top 5 on tune, ties to
+fewer false flags, then to coverage nearest 80%. Picked: pool by surface, prior sd 4%, idea spread 4%.
+Title overlap alone found no related test at all: the ideas of one lever share almost no words. The full
+grid is in `results/tune-grid.txt`.
+
+## Results
+
+`eval.py` prints both splits. Holdout, 10 shops, run once after every proposer was frozen:
+
+| Proposer | Value of top 5 (worst shop) | Traps in top 5 | Traps set aside | False flags | Cited tests on the same lever | Same-lever tests found | 80% range covers truth |
+|---|---|---|---|---|---|---|---|
+| Random order | 31% (25%) | | | | | | |
+| Biggest page first | 35% (4%) | 7 | 0/30 | 0 | | | |
+| Rules | 34% (0%) | 9 | 0/30 | 0 | 150/1535 | 104/355 | 112/180 |
+| DeepSeek V4 Flash, code estimates | 68% (15%) | 2 | 17/30 | 0 | 249/342 | 216/355 | 144/180 |
+| DeepSeek V4 Flash, own estimates | 60% (19%) | 2 | 17/30 | 0 | 249/342 | 216/355 | 116/180 |
+| Claude Sonnet 5.5, code estimates | 69% (20%) | 0 | 27/30 | 4 | 280/377 | 244/355 | 146/180 |
+| Claude Sonnet 5.5, own estimates | 66% (20%) | 0 | 27/30 | 4 | 280/377 | 244/355 | 117/180 |
+
+- No proposer cited an experiment id that is not in the log.
+- The rules fell from 44% on tune to 34% on holdout: pooling by surface is weak, and its tune score was partly luck.
+- Paired by shop, Sonnet with code estimates beats the rules in 9 of 10, DeepSeek in 8 of 10.
+- Cross-check: the value of the top 5 recomputed from `results/holdout.json` top-5 ids and `worlds/truth.json`
+  alone, without `scoring.py`, gives the same 34%, 68% and 69%.
+- Median signal to noise (spread of true lever effects over the noise of one past test): 2.8 on holdout.
+- Spend, 2026-12-17: Claude Sonnet 5.5 $0.43, DeepSeek V4 Flash $0.15 (prices in `llm.py`: Sonnet at the
+  rate used in Metric Watchdog, not re-checked; DeepSeek at an assumed upper bound). 16 calls each, one per shop, none discarded. Every reply is in `results/llm_cache.json` with its token counts.
+
+## Limits
+
+- The same person wrote the idea titles and the rules. The titles were written to describe ideas,
+  not to beat word overlap, but nobody wrote them blind.
+- The effect model is simple: one effect per lever, no interactions, no seasonality, no novelty decay.
+  Real shops are messier, and their levers are not a clean list of 10.
+- 10 holdout shops is small. Per-shop results are in `results/holdout.json`; read the worst shop, not only the mean.
+- thelook's traffic is small (about 2,400 item-page sessions a week), so many past tests are noisy, and
+  ideas for a single traffic source are mostly too small to test.
+- It ranks a backlog. It does not invent new ideas: there is no ground truth for that.
