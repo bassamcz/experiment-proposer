@@ -38,3 +38,15 @@ def test_shrinkage_pulls_a_single_noisy_test_toward_zero():
     r = e.loc[e.se.idxmax()]
     low, mid, high = proposer.shrink([r])
     assert abs(mid) < abs(r.lift) and low < mid < high
+
+
+def test_a_missing_reach_row_is_named(tmp_path):
+    import shutil
+    shutil.copytree(f"{worlds.WORLDS}/holdout-101", tmp_path / "w")
+    r = tmp_path / "w" / "reach.csv"
+    r.write_text("\n".join(l for l in r.read_text().splitlines() if not l.startswith("cart,all")))
+    try:
+        evidence.load(str(tmp_path / "w"))
+        raise AssertionError("should have failed")
+    except ValueError as e:
+        assert "cart / all" in str(e)

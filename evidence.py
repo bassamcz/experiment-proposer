@@ -9,11 +9,23 @@ import os
 import pandas as pd
 
 Z95, Z80, POWER = 1.96, 1.2816, 0.8416  # two-sided 95%, two-sided 80%, 80% power
+COLUMNS = {"experiments": ["id", "title", "surface", "segment", "start", "end", "users_control", "users_variant",
+                           "orders_control", "orders_variant", "verdict"],
+           "ideas": ["id", "title", "surface", "segment"], "shipped": ["date", "change"],
+           "reach": ["surface", "segment", "weekly_sessions", "conversion"]}
 REF_LIFT, MAX_WEEKS = 0.05, 8  # an idea is "testable" if a 5% lift shows within 8 weeks
 
 
 def load(folder):
-    w = {n: pd.read_csv(os.path.join(folder, f"{n}.csv")) for n in ("experiments", "ideas", "shipped", "reach")}
+    w = {n: pd.read_csv(os.path.join(folder, f"{n}.csv")) for n in COLUMNS}
+    for n, cols in COLUMNS.items():
+        missing = [c for c in cols if c not in w[n].columns]
+        if missing:
+            raise ValueError(f"{n}.csv is missing {', '.join(missing)}. Found: {', '.join(w[n].columns)}.")
+    have = set(zip(w["reach"].surface, w["reach"].segment))
+    gaps = sorted({(r.surface, r.segment) for n in ("experiments", "ideas") for r in w[n].itertuples()} - have)
+    if gaps:
+        raise ValueError(f"reach.csv has no row for: {', '.join(f'{a} / {b}' for a, b in gaps)}.")
     w["name"] = os.path.basename(os.path.normpath(folder))
     e = w["experiments"]
     pc, pv = e.orders_control / e.users_control, e.orders_variant / e.users_variant
