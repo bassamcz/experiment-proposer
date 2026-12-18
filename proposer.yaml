@@ -9,4 +9,4 @@ model: claude-sonnet-5-5         # only for ai: anthropic
 llm_budget_usd: 2.0              # API spend cap for judging your ideas, per model
 chat_budget_usd: 2.0             # API spend cap for the chat, per model
 run_every_days: 7                # the app reads the sources and ranks again this often
-sources: {}                      # database, growthbook, jira, confluence: set on the Connections page
+sources: {}                      # database, growthbook, asana, jira, confluence: set on the Connections page

@@ -95,6 +95,8 @@ class Fake(BaseHTTPRequestHandler):
                   "/api/v1/experiments/results": {"experimentResults": [gb_result("exp_1", "m1", (1000, 100), (1000, 150)), gb_result("exp_2", "m2", (10, 999), (10, 1200))], "hasMore": False},
                   "/rest/api/3/search/jql": {"issues": [{"key": "AB-2", "fields": {"summary": "Trust badges", "labels": [], "description": None}}]} if "nextPageToken" in q else
                   {"nextPageToken": "t", "issues": [{"key": "AB-1", "fields": {"summary": "Red button", "labels": ["page:cart"], "description": {"type": "doc", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "From a customer call"}]}]}}}]},
+                  "/api/1.0/projects/77/tasks": {"data": [{"gid": "2", "name": "Gift wrap", "notes": "", "tags": []}, {"gid": "3", "name": ""}], "next_page": None} if "offset" in q else
+                  {"next_page": {"offset": "o"}, "data": [{"gid": "1", "name": "Shorter form", "notes": "Asked by support", "tags": [{"name": "page:cart"}, {"name": "audience:email"}]}]},
                   "/wiki/api/v2/spaces": {"results": [{"id": "9"}] if q.get("keys") == ["GROW"] else []},
                   "/wiki/api/v2/spaces/9/pages": {"results": [{"id": "1", "title": "Rules", "body": {"storage": {"value": "<h1>Rules</h1><p>No pop-ups &amp; no timers</p>"}}}], "_links": {"next": "/wiki/api/v2/spaces/9/more"}},
                   "/wiki/api/v2/spaces/9/more": {"results": [{"id": "2", "title": "Empty", "body": {}}], "_links": {}}}.get(u.path, {}))
@@ -114,6 +116,7 @@ def fake(monkeypatch):
     threading.Thread(target=s.serve_forever, daemon=True).start()
     monkeypatch.setenv("GROWTHBOOK_API_KEY", "good")
     monkeypatch.setenv("ATLASSIAN_API_TOKEN", "good")
+    monkeypatch.setattr(sources, "save_token", lambda *a: pytest.fail("a test must not touch the Keychain"))
     yield f"http://127.0.0.1:{s.server_address[1]}"
     s.shutdown()
 
@@ -268,3 +271,31 @@ def test_a_page_load_never_waits_for_the_ai_and_a_late_file_is_read(monkeypatch)
     go.set()
     back.join(10)
     assert not waited and app.NOW["brain"].judge == "claude-code" and app.NOW["brain"].brief("L1")
+
+
+def test_asana_with_a_token_typed_on_the_page(fake, monkeypatch):
+    import app
+    import page
+    kept = []
+    monkeypatch.setattr(sources, "save_token", lambda *a: kept.append(a))
+    monkeypatch.delenv("ASANA_ACCESS_TOKEN", raising=False)
+    form = {"url": fake, "project": "https://app.asana.com/1/5/project/77/list/9"}
+    with pytest.raises(ValueError, match="refused"):
+        app.connect({"source": "asana", "settings": form | {"token": "wrong"}})
+    assert not kept and "asana" not in brain.load_config()["sources"]
+    app.connect({"source": "asana", "settings": form | {"token": "good-SECRET"}})
+    assert kept == [("asana", "good-SECRET")]
+    got = brain.read_json(brain.home("sources", "asana.json"), {})
+    assert [(i["id"], i["surface"], i["segment"]) for i in got["ideas"]] == [("A1", "cart", "email"), ("A2", "", "all")] and got["docs"][0]["text"] == "Asked by support"
+    on_disk = "".join(open(p).read() for p in brain.glob.glob(os.path.join(brain.HOME, "**", "*.json"), recursive=True))
+    b = brain.Brain()
+    assert "SECRET" not in on_disk + page.connections(b) + json.dumps(agent.overview(b), default=str)
+
+
+def test_a_token_cannot_smuggle_a_command_and_a_bad_project_link_is_named(monkeypatch):
+    monkeypatch.setattr(sources.subprocess, "run", lambda *a, **k: pytest.fail("must not run"))
+    for bad in ('abcdefgh"\ndelete-keychain x', "has space in it", "short", "a" * 9 + "\n"):
+        with pytest.raises(ValueError, match="token"):
+            sources.save_token("asana", bad)
+    with pytest.raises(ValueError, match="one project"):
+        sources.asana({"project": "https://app.asana.com/home", "token": "x"})

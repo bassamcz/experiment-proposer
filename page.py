@@ -311,6 +311,8 @@ def decide_big(b, d):
 FORMS = {
     "growthbook": ("GrowthBook", "Past tests and their results", [("url", "Address", "https://api.growthbook.io", "Change it only if you host GrowthBook yourself"), ("metric", "Main metric", "", "Optional: name or id. Empty uses each test's first goal")],
                    "Tag tests with page:cart (and audience:email) so the app knows where they ran."),
+    "asana": ("Asana", "Ideas waiting in your backlog", [("project", "Project link", "", "Open the project in Asana and copy the address from your browser")],
+              "Open tasks are read. Tag them with page:cart so they can be ranked. The token is a personal access token from Asana's developer console."),
     "jira": ("Jira", "Ideas waiting in your backlog", [("url", "Address", "", "https://your-team.atlassian.net"), ("email", "Your Atlassian email", "", ""), ("jql", "Which tickets", "", "JQL, for example: labels = experiment-idea AND statusCategory != Done")],
              "Label tickets with page:cart so they can be ranked."),
     "confluence": ("Confluence", "Strategy, research and rules", [("url", "Address", "", "https://your-team.atlassian.net"), ("email", "Your Atlassian email", "", ""), ("space", "Space key", "", "The short code in the space's address, for example GROWTH")], "Every page of that space becomes searchable."),
@@ -321,8 +323,9 @@ def connections(br, busy=False):
     src, av = br.cfg["sources"], agent.available()
     files = sorted(os.listdir(brain.home("files"))) if os.path.isdir(brain.home("files")) else []
     flist = "".join(f'<li>{esc(f)} <button class="link" data-remove="{esc(f)}" aria-label="Remove {esc(f)}">Remove</button></li>' for f in files)
-    cards = f'''<div class="src" id="files"><div class="sh"><div><h3>Files</h3><p>Decks, docs, PDFs, notes, or a CSV of past tests or ideas. No setup needed</p></div>{state(bool(files), f"{len(files)} added")}</div>
-<ul class="plainlist">{flist}</ul><label class="plain file">Add files<input type="file" multiple accept=".pptx,.docx,.pdf,.md,.txt,.csv" data-upload></label><p class="err" role="alert"></p></div>'''
+    cards = f'''<div class="src" id="files"><div class="sh"><div><h3>Files</h3><p>Decks, docs, PDFs, notes, or CSVs. No setup needed. One CSV of past tests and one of ideas is enough for a real ranking</p></div>{state(bool(files), f"{len(files)} added")}</div>
+<ul class="plainlist">{flist}</ul><label class="plain file">Add files<input type="file" multiple accept=".pptx,.docx,.pdf,.md,.txt,.csv" data-upload></label><p class="err" role="alert"></p>
+<details class="more"><summary>What goes in the CSVs</summary><p class="soft"><b>Past tests:</b> {", ".join(evidence.COLUMNS["experiments"])}</p><p class="soft"><b>Ideas:</b> {", ".join(evidence.COLUMNS["ideas"])}</p><p class="soft">Surface is the page, such as cart. Segment is all, or an audience such as email. Your AI agent can make these from any export.</p></details></div>'''
     db = src.get("database", {}).get("target", "")
     tables = [n for n, _ in br.db.schema if n not in ("ideas", "past_tests", "releases", "reach", "suggestions")]
     cards += source_card("database", "Database", "Your AI writes SQL on it. It can only read.",
@@ -341,7 +344,7 @@ def connections(br, busy=False):
     cmd = f"claude mcp add experiments -- {shq(sys.executable)} {shq(os.path.join(HERE, 'mcp_server.py'))}"
     other = json.dumps({"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}, indent=1)
     body = f'''<h1>Connections</h1><p class="sub">Everything is read, nothing is changed. Copies stay on this computer. To answer, the AI you pick is sent your question, the idea list and whatever rows or passages it looks up.</p>{problems(br)}
-<h2 class="bandh">Your data</h2>{'<p class="soft">The demo shop steps aside as soon as you connect something of your own.</p>' if br.demo else ""}<p class="soft">Files work right away. The others need an address and a token once. Your developer or your AI agent can do it in a few minutes.</p><div class="srcs">{cards}</div>
+<h2 class="bandh">Your data</h2>{'<p class="soft">The demo shop steps aside as soon as you connect something of your own.</p>' if br.demo else ""}<p class="soft">Files work right away. The others need an address and a token from that tool, once.</p><div class="srcs">{cards}</div>
 <h2 class="bandh">The AI that answers here</h2><fieldset class="card opts"><legend class="sr">The AI that answers here</legend>{radios}</fieldset>
 <h2 class="bandh">Ask from your own AI chat</h2><section class="card"><p>Your AI agent gets the same tools as the chat here: suggestions, past tests, SQL, documents, the goal. For Claude Code, run this once:</p>
 <div class="code"><code id="mcp">{esc(cmd)}</code><button class="plain" data-copy="mcp">Copy</button></div>
@@ -364,7 +367,8 @@ def state(on, text):
 
 def source_card(n, title, what, got, on, fields, tip, tok):
     inputs = "".join(f'<label>{l}<input name="{f}" value="{esc(v)}" placeholder="{esc(h)}" {"" if f == "metric" else "required"} autocomplete="off" spellcheck="false"></label>' for f, l, v, h in fields)
-    token = f'<p class="tok">Save your token once in the Terminal. It asks for the token and keeps it in your Mac\'s Keychain, or set {tok} yourself.</p><div class="code"><code id="t-{n}">security add-generic-password -U -s experiment-proposer -a {tok} -w</code><button type="button" class="plain" data-copy="t-{n}">Copy</button></div>' if tok else ""
+    token = (f'<label>Token<input type="password" name="token" placeholder="{"Leave empty to keep the saved one" if on else "Paste it here once"}" autocomplete="off" spellcheck="false"></label>'
+             f'<p class="tok">It goes into your Mac\'s Keychain, not into a file. Not on a Mac? Set {tok} before you start the app and leave this empty.</p>') if tok else ""
     off = f'<button type="button" class="plain" data-disconnect="{n}">Disconnect</button>' if on or fields[0][2] and n == "database" else ""
     return f'''<div class="src"><div class="sh"><div><h3>{title}</h3><p>{what}</p></div>{state(on, "Connected")}</div>{f'<p class="got">{esc(got)}</p>' if got else ""}
 <details class="more"><summary>{"Change or read again" if on else f"Connect {title}"}</summary><form data-source="{n}">{inputs}<p class="soft">{esc(tip)}</p>{token}<p class="err" role="alert"></p>

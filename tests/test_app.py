@@ -159,7 +159,7 @@ def test_yes_add_it_carries_the_agreed_sizing_and_a_failed_connect_keeps_the_old
     assert '"E13"' in sent[1]["text"] and "save_idea" in sent[1]["text"]
     brain.save_settings({"sources": {"growthbook": {"url": "https://old.example"}}})
     with pytest.raises(ValueError, match="No token|refused|reach"):
-        monkeypatch.setattr(app.sources, "token", lambda s: (_ for _ in ()).throw(ValueError("No token found.")))
+        monkeypatch.setattr(app.sources, "token", lambda *_: (_ for _ in ()).throw(ValueError("No token found.")))
         app.connect({"source": "growthbook", "settings": {"url": "https://new.example"}})
     assert brain.load_config()["sources"]["growthbook"]["url"] == "https://old.example"
 

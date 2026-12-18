@@ -136,6 +136,7 @@ def goal(a):
 
 def connect(a):
     n, cfg = a.get("source"), {k: str(v).strip() for k, v in (a.get("settings") or {}).items() if str(v).strip()}
+    typed = cfg.pop("token", "")  # goes to the Keychain or nowhere, never into settings.json
     if n == "database":
         if not cfg.get("target"):
             raise ValueError("Type the address of the database.")
@@ -151,7 +152,9 @@ def connect(a):
         if missing:
             raise ValueError("Fill in: " + ", ".join(missing))
         try:
-            brain.sync(n, cfg)  # read first, save after: a failed try never costs you a working connection
+            brain.sync(n, cfg | ({"token": typed} if typed else {}))  # read first, save after: a failed try never costs you a working connection
+            if typed:
+                sources.save_token(n, typed)
         except ValueError as e:
             raise ValueError(f"Not connected: {e}") from None
         brain.save_settings({"sources": {n: cfg}})

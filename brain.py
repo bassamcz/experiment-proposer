@@ -1,6 +1,6 @@
 """Everything the team knows about its experiments, in one read-only place.
 
-  past tests, ideas, releases, reach      four tables (evidence.COLUMNS), from CSVs, GrowthBook, Jira or your database
+  past tests, ideas, releases, reach      four tables (evidence.COLUMNS), from CSVs, GrowthBook, Asana, Jira or your database
   documents                               decks, Confluence pages, tickets, notes
   your database                           DuckDB, SQLite, Postgres or a folder of CSV and Parquet files
   the North Star                          the long-term goal every suggestion is measured against

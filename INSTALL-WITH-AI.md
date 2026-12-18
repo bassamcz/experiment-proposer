@@ -35,7 +35,7 @@ tests and the eval. All tests must pass before you go on.
 1. **What is the one number you want to grow, where is it now, where should it be, and by when?**
    A weekly number. If it is money, also ask what one order is worth.
 2. **Where are the past test results?** GrowthBook, a warehouse table, or an export.
-3. **Where do ideas wait?** Jira, a sheet, a doc.
+3. **Where do ideas wait?** Asana, Jira, a sheet, a doc.
 4. **Where are strategy, rules and research written down?** Confluence, decks, PDFs, notes.
 5. **Which database may the AI read?** Ask for a login that can only read.
 6. **Which AI should answer?** Claude Code on this computer (their own plan, no key), the Anthropic API
@@ -52,6 +52,7 @@ documents_dir: /path/to/decks-and-notes
 ai: auto                         # claude-code, anthropic, deepseek
 sources:
   growthbook: {url: "https://api.growthbook.io", metric: ""}
+  asana: {project: "https://app.asana.com/0/1234567890/list"}
   jira: {url: "https://team.atlassian.net", email: "person@example.com", jql: "labels = experiment-idea AND statusCategory != Done"}
   confluence: {url: "https://team.atlassian.net", email: "person@example.com", space: "GROWTH"}
   database:
@@ -60,7 +61,8 @@ sources:
       reach: "SELECT page AS surface, 'all' AS segment, visits AS weekly_sessions, rate AS conversion FROM db.public.weekly_pages"
 ```
 
-Tokens: `GROWTHBOOK_API_KEY` and `ATLASSIAN_API_TOKEN` as environment variables, or in the macOS Keychain.
+Tokens: the person can paste them on the Connections page, which puts them in the macOS Keychain. Or
+`GROWTHBOOK_API_KEY`, `ASANA_ACCESS_TOKEN` and `ATLASSIAN_API_TOKEN` as environment variables, or in the macOS Keychain.
 The person runs this and types the token when asked:
 
 ```bash
@@ -69,10 +71,10 @@ security add-generic-password -U -s experiment-proposer -a GROWTHBOOK_API_KEY -w
 
 Postgres: set `PGPASSWORD` in the environment, never in the address.
 
-Pages: past tests and ideas need to say which page they touch. In GrowthBook and Jira that is a tag or label
+Pages: past tests and ideas need to say which page they touch. In GrowthBook, Asana and Jira that is a tag or label
 like `page:cart`, and `audience:email` if it was not for everyone. Ideas without one are listed but not ranked.
 
-## 4. No GrowthBook or Jira? Four CSV files
+## 4. No GrowthBook, Asana or Jira? Four CSV files
 
 `experiments.csv`, one row per finished test:
 

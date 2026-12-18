@@ -30,8 +30,8 @@
 <p align="center"><img src="docs/app/sql.png" alt="The chat answers which traffic source buys the most, with the SQL it wrote opened up" width="100%"></p>
 <p align="center"><b>It writes the SQL.</b> Ask for a number and it queries your database. Open the step to see the query. It can only run one SELECT at a time, on your tables, and nothing else.</p>
 
-<p align="center"><img src="docs/app/connections.png" alt="The Connections page: files, database, GrowthBook, Jira, Confluence, the AI that answers, and the command for your own AI" width="100%"></p>
-<p align="center"><b>Connect what you have.</b> Decks, docs, PDFs and CSVs. DuckDB, SQLite or Postgres. GrowthBook for past tests, Jira for ideas, Confluence for strategy and research. All of it is only read.</p>
+<p align="center"><img src="docs/app/connections.png" alt="The Connections page: files, database, GrowthBook, Asana, Jira, Confluence, the AI that answers, and the command for your own AI" width="100%"></p>
+<p align="center"><b>Connect what you have.</b> Decks, docs, PDFs and CSVs. DuckDB, SQLite or Postgres. GrowthBook for past tests, Asana or Jira for ideas, Confluence for strategy and research. All of it is only read.</p>
 
 <h2 align="center">Ask it from your own AI</h2>
 
@@ -87,7 +87,7 @@ Total LLM spend for the eval: $0.58 (Sonnet $0.43 at list price, DeepSeek at mos
 | Your own files | Uploaded in a browser and ranked live by Claude Code, with one broken file among them. The files were another simulated shop |
 | Chat with the Anthropic API or DeepSeek | Only with a pretend model. DeepSeek with tools was never tried |
 | Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
-| GrowthBook, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
+| GrowthBook, Asana, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
 | Files | A .pptx, a PDF and markdown, and a minimal .docx. Scanned PDFs have no text to read |
 | MCP server | Answers the protocol in a test, and the app's own chat uses it through Claude Code. Not tried in Cursor or Claude Desktop |
 

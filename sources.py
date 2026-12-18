@@ -26,20 +26,33 @@ import pandas as pd
 
 import evidence
 
-TOKENS = {"growthbook": "GROWTHBOOK_API_KEY", "jira": "ATLASSIAN_API_TOKEN", "confluence": "ATLASSIAN_API_TOKEN"}
+TOKENS = {"growthbook": "GROWTHBOOK_API_KEY", "asana": "ASANA_ACCESS_TOKEN", "jira": "ATLASSIAN_API_TOKEN", "confluence": "ATLASSIAN_API_TOKEN"}
 DOC_TYPES = (".pptx", ".docx", ".pdf", ".md", ".txt")
 MAX_PAGES = 20  # shortcut: at most 20 pages of 100 items per connector, raise it if a team has more
 
 
-def token(source):
+def token(source, cfg):
     name = TOKENS[source]
+    if cfg.get("token"):  # just typed on the Connections page, not saved yet
+        return cfg["token"]
     if os.environ.get(name):
         return os.environ[name]
     if sys.platform == "darwin":
         r = subprocess.run(["security", "find-generic-password", "-s", "experiment-proposer", "-a", name, "-w"], capture_output=True, text=True)
         if r.returncode == 0:
             return r.stdout.strip()
-    raise ValueError(f"No token found. Save it as {name} first.")
+    raise ValueError(f"No token found. Paste it in the form, or set {name}.")
+
+
+def save_token(source, value):
+    """Into the Mac's Keychain, over stdin so it never shows up in the list of running programs."""
+    if not re.fullmatch(r"[\w.=:/+~%@|-]{8,2000}", value, re.ASCII):
+        raise ValueError("this does not look like a token. Copy it again, without spaces")
+    if sys.platform != "darwin":
+        raise ValueError(f"only a Mac can keep the token for you. Set {TOKENS[source]} before you start the app")
+    r = subprocess.run(["security", "-i"], input=f'add-generic-password -U -s experiment-proposer -a {TOKENS[source]} -w "{value}"\n', capture_output=True, text=True)
+    if r.returncode or r.stderr.strip():
+        raise ValueError("the Keychain did not take the token. Is it locked?")
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -64,7 +77,7 @@ def get(url, headers):
 
 
 def atlassian(cfg, source):
-    return {"Authorization": "Basic " + base64.b64encode(f"{cfg['email']}:{token(source)}".encode()).decode(), "Accept": "application/json"}
+    return {"Authorization": "Basic " + base64.b64encode(f"{cfg['email']}:{token(source, cfg)}".encode()).decode(), "Accept": "application/json"}
 
 
 def tag_value(tags, key):
@@ -84,7 +97,7 @@ def verdict(uc, uv, oc, ov):
 
 def growthbook(cfg):
     """Stopped tests with their latest result. Pages come from a tag like `page:cart`, audiences from `audience:email`."""
-    base, head = cfg.get("url", "https://api.growthbook.io").rstrip("/"), {"Authorization": f"Bearer {token('growthbook')}"}
+    base, head = cfg.get("url", "https://api.growthbook.io").rstrip("/"), {"Authorization": f"Bearer {token('growthbook', cfg)}"}
 
     def pages(path, key):
         offset, out = 0, []
@@ -151,6 +164,28 @@ def jira(cfg):
     return {"ideas": out, "docs": docs, "note": ""}
 
 
+def asana(cfg):
+    """Open tasks of one project become ideas. The page comes from a tag like `page:cart`."""
+    link = re.search(r"/project/(\d+)", cfg["project"]) or re.search(r"/0/(\d+)", cfg["project"]) or re.fullmatch(r"(\d+)", cfg["project"])
+    if not link:
+        raise ValueError("paste the link of one project, as your browser shows it")
+    base, head, out, docs, offset = cfg.get("url", "https://app.asana.com").rstrip("/"), {"Authorization": f"Bearer {token('asana', cfg)}"}, [], [], None
+    for _ in range(MAX_PAGES):
+        q = {"limit": 100, "completed_since": "now", "opt_fields": "name,notes,tags.name"} | ({"offset": offset} if offset else {})
+        r = get(f"{base}/api/1.0/projects/{link[1]}/tasks?{urllib.parse.urlencode(q)}", head)
+        for t in r["data"]:
+            if not (t.get("name") or "").strip():
+                continue
+            tags = [x.get("name") or "" for x in t.get("tags") or []]
+            out.append({"id": f"A{t['gid']}", "title": t["name"], "surface": tag_value(tags, "page"), "segment": tag_value(tags, "audience") or "all"})
+            if t.get("notes"):
+                docs.append({"id": f"A{t['gid']}", "source": "Asana", "title": t["name"], "text": t["notes"]})
+        offset = (r.get("next_page") or {}).get("offset")
+        if not offset:
+            break
+    return {"ideas": out, "docs": docs, "note": ""}
+
+
 def strip_tags(s):
     return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</(p|h\d|li|tr)>|<br ?/?>", "\n", s)))).strip()
 
@@ -175,7 +210,7 @@ def confluence(cfg):
     return {"docs": docs, "note": ""}
 
 
-CONNECTORS = {"growthbook": growthbook, "jira": jira, "confluence": confluence}
+CONNECTORS = {"growthbook": growthbook, "asana": asana, "jira": jira, "confluence": confluence}
 
 
 # ---------- files ----------
