@@ -53,7 +53,7 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .rn{font-family:var(--mono);font-weight:600;color:var(--amber-ink);text-align:right;min-width:92px}.rn small{display:block;font-family:var(--body);font-weight:400;font-size:12px}
 .cv{width:9px;height:9px;border-right:2px solid var(--soft2);border-bottom:2px solid var(--soft2);transform:rotate(45deg) translate(-2px,-2px);transition:transform .18s;flex:none}details[open]>summary>.cv{transform:rotate(225deg) translate(-2px,-2px)}
 .in{padding:2px 18px 20px 56px}.why{max-width:66ch}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:16px 0;background:rgba(226,160,23,.4);border:1px dashed rgba(190,130,10,.6);border-radius:12px;overflow:hidden}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1px;margin:16px 0;background:rgba(226,160,23,.4);border:1px dashed rgba(190,130,10,.6);border-radius:12px;overflow:hidden}
 .facts>div{background:var(--amber-wash);padding:12px 14px;display:flex;flex-direction:column}.facts dt{order:1;font-size:13px;color:var(--soft)}.facts dd{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:-.02em}.facts small{order:2;margin-top:2px}
 .doc{border-radius:12px;padding:12px 14px;margin:0 0 16px;background:var(--green-wash);color:var(--soft)}.doc.against{background:var(--coral-wash)}.doc b{color:var(--green-ink)}.doc.against b{color:var(--coral-ink)}
 .doc blockquote{margin:10px 0 4px;font-size:16px;color:var(--ink)}.doc blockquote:before{content:"\201C"}.doc blockquote:after{content:"\201D"}

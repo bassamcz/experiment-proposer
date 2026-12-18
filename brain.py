@@ -249,7 +249,7 @@ class Brain:
                   & (e.orders_variant >= 0) & (e.orders_variant <= e.users_variant) & e.surface.notna() & e.title.notna()
                   & pd.to_datetime(e.start, errors="coerce", format="mixed").notna() & pd.to_datetime(e.end, errors="coerce", format="mixed").notna())
             if (~ok).any():
-                self.errors.append(f"{int((~ok).sum())} past tests left out, because a date, page, user or order number is missing or impossible: {', '.join(e.id[~ok].astype(str)[:10])}")
+                self.errors.append(f"Past tests left out, because a date, page, user or order number is missing or impossible: {', '.join(e.id[~ok].astype(str)[:10])}")
             f["experiments"] = e = e[ok].reset_index(drop=True)
             have = set(zip(f["reach"].surface, f["reach"].segment))
             guess = reach_from_tests(e)

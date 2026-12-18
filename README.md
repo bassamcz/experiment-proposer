@@ -84,6 +84,7 @@ Total LLM spend for the eval: $0.58 (Sonnet $0.43 at list price, DeepSeek at mos
 |---|---|
 | Ranking | Scored on 10 simulated shops, table above |
 | Chat with Claude Code, including adding an idea | Run live in a browser on the demo shop |
+| Your own files | Uploaded in a browser and ranked live by Claude Code, with one broken file among them. The files were another simulated shop |
 | Chat with the Anthropic API or DeepSeek | Only with a pretend model. DeepSeek with tools was never tried |
 | Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
 | GrowthBook, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
