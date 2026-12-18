@@ -283,16 +283,27 @@ class Brain:
                 import agent
                 provider, model = ("anthropic", "claude-sonnet-5-5") if self.demo else agent.pick(cfg)
                 if provider:
-                    with LOCK:
+                    def setup():
                         llm.PROVIDER, llm.MODEL = provider, model
                         llm.CACHE = os.path.join(HERE, "results", "llm_cache.json") if self.demo else home("llm_cache.json")
                         if not self.demo:
                             llm.BUDGETS = {**llm.BUDGETS, model: cfg.get("llm_budget_usd", 2.0)}
-                        try:
-                            judged = proposer.judge_llm(w, live=live and not self.demo)
-                            self.judge = model
-                        except Exception as e:  # no key, no network, budget used up: rank with the rules and say so
-                            self.errors.append(f"The AI could not judge the ideas, so simple rules ranked them: {e}")
+                    try:
+                        with LOCK:
+                            setup()
+                            judged = proposer.judge_llm(w, live=False)
+                            if judged is None and live and not self.demo:
+                                llm.check_budget()
+                        if judged is None and live and not self.demo:
+                            p = llm.prompt(evidence.pack_text(w))
+                            answer = llm.fetch(p, provider, model)  # can take a minute: no lock, or every page would wait for it
+                            with LOCK:
+                                setup()
+                                llm._save(llm._key(p), *answer)
+                                judged = proposer.judge_llm(w, live=False)
+                        self.judge = model if judged is not None else "rules"
+                    except Exception as e:  # no key, no network, budget used up: rank with the rules and say so
+                        self.errors.append(f"The AI could not judge the ideas, so simple rules ranked them: {e}")
             if judged is None:
                 judged, self.judge = proposer.judge_rules(w), "rules"
         if added:

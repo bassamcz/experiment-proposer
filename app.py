@@ -53,6 +53,11 @@ def current():
         return NOW["brain"]
 
 
+def inputs():
+    """The stamp without the files a background read writes itself."""
+    return [x for x in brain.stamp() if not x[0].endswith(("llm_cache.json", "reviews.json"))]
+
+
 def run():
     """Read the connectors again and let the AI judge what is new. Slow, so it runs beside the page."""
     if NOW["busy"]:
@@ -66,10 +71,14 @@ def run():
                     brain.sync(n)
                 except ValueError as e:
                     problems.append(f"{n}: {e}. Showing the last copy.")
-        fresh = brain.Brain(live=True)
-        fresh.errors += problems
-        with LOCK:
-            NOW.update(brain=fresh, stamp=brain.stamp(), ts=time.time())
+        while True:
+            seen = inputs()
+            fresh = brain.Brain(live=True)
+            fresh.errors += problems
+            with LOCK:
+                if inputs() == seen:
+                    NOW.update(brain=fresh, stamp=brain.stamp(), ts=time.time())
+                    break  # otherwise a file or idea came in meanwhile: read again with it
     except Exception:  # a broken source must not stop the app; the last good brain stays
         traceback.print_exc()
         NOW["ts"] = time.time()

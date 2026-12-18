@@ -240,3 +240,31 @@ def test_confluence_cannot_send_the_token_elsewhere(monkeypatch):
     with pytest.raises(ValueError, match="outside"):
         sources.confluence({"url": "https://team.atlassian.net", "email": "a", "space": "G"})
     assert not any("evil" in u for u in seen)
+
+
+def test_a_page_load_never_waits_for_the_ai_and_a_late_file_is_read(monkeypatch):
+    import threading
+    import app
+    import llm
+    asked, go = threading.Event(), threading.Event()
+
+    def slow(p, provider, model):
+        asked.set()
+        assert go.wait(10)
+        return "[]", [0, 0]
+    monkeypatch.setattr(llm, "fetch", slow)
+    monkeypatch.setattr(agent, "pick", lambda cfg: ("claude-code", "claude-code"))
+    for n in ("experiments", "ideas"):
+        put(f"{n}.csv", open(f"worlds/holdout-101/{n}.csv").read())
+    app.current()
+    back = threading.Thread(target=app.run, daemon=True)
+    back.start()
+    assert asked.wait(10)
+    put("late.csv", "id,title,surface,segment\nL1,Came in late,cart,all\n")
+    page_load = threading.Thread(target=app.current, daemon=True)
+    page_load.start()
+    page_load.join(5)
+    waited = page_load.is_alive()
+    go.set()
+    back.join(10)
+    assert not waited and app.NOW["brain"].judge == "claude-code" and app.NOW["brain"].brief("L1")

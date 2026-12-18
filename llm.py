@@ -49,9 +49,9 @@ def _key(prompt):
     return hashlib.sha256(f"{MODEL}\n{prompt}".encode()).hexdigest()[:16]
 
 
-def _client():
+def _client(provider=None):
     import anthropic
-    if PROVIDER == "deepseek":
+    if (provider or PROVIDER) == "deepseek":
         key = os.environ.get("DEEPSEEK_API_KEY") or subprocess.run(
             ["security", "find-generic-password", "-s", "Deepseek", "-w"], capture_output=True, text=True).stdout.strip()
         return anthropic.Anthropic(api_key=key, base_url="https://api.deepseek.com/anthropic")
@@ -78,17 +78,25 @@ def judge(pack, live=os.environ.get("LIVE") == "1"):
     if key not in cache:
         if not live:
             return None
-        if spent() > BUDGETS[MODEL]:
-            raise RuntimeError(f"spend guard: {MODEL} has used ${spent():.3f}, budget ${BUDGETS[MODEL]}")
-        # DeepSeek without thinking (in Watchdog, thinking ran past 8000 tokens with no answer); Sonnet adaptive, low effort
-        extra = {"thinking": {"type": "disabled"}} if PROVIDER == "deepseek" else {"output_config": {"effort": "low"}}
-        if PROVIDER == "claude-code":
-            import agent
-            return _parse(_save(key, agent.ask_claude_code(p), [0, 0]))
-        msg = _client().messages.create(model=MODEL, max_tokens=16000, messages=[{"role": "user", "content": p}], **extra)
-        return _parse(_save(key, "".join(b.text for b in msg.content if b.type == "text"),
-                            [msg.usage.input_tokens, msg.usage.output_tokens]))
+        check_budget()
+        return _parse(_save(key, *fetch(p, PROVIDER, MODEL)))
     return _parse(cache[key]["text"])
+
+
+def check_budget():
+    if spent() > BUDGETS[MODEL]:
+        raise RuntimeError(f"spend guard: {MODEL} has used ${spent():.3f}, budget ${BUDGETS[MODEL]}")
+
+
+def fetch(p, provider, model):
+    """The slow part: one call, (text, [input tokens, output tokens]). Reads no module settings, so it can run without a lock."""
+    if provider == "claude-code":
+        import agent
+        return agent.ask_claude_code(p), [0, 0]
+    # DeepSeek without thinking (in Watchdog, thinking ran past 8000 tokens with no answer); Sonnet adaptive, low effort
+    extra = {"thinking": {"type": "disabled"}} if provider == "deepseek" else {"output_config": {"effort": "low"}}
+    msg = _client(provider).messages.create(model=model, max_tokens=16000, messages=[{"role": "user", "content": p}], **extra)
+    return "".join(b.text for b in msg.content if b.type == "text"), [msg.usage.input_tokens, msg.usage.output_tokens]
 
 
 def _save(key, text, usage):

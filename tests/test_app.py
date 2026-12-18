@@ -106,7 +106,7 @@ def pretend(monkeypatch, *replies):
     def create(**k):
         seen.append(json.loads(json.dumps(k, default=lambda o: getattr(o, "__dict__", str(o)))))
         return block(content=left.pop(0), usage=block(input_tokens=1000, output_tokens=100))
-    monkeypatch.setattr(llm, "_client", lambda: block(messages=block(create=create)))
+    monkeypatch.setattr(llm, "_client", lambda *_: block(messages=block(create=create)))
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     return seen
 
