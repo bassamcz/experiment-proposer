@@ -327,6 +327,7 @@ def connections(br, busy=False):
 <ul class="plainlist">{flist}</ul><label class="plain file">Add files<input type="file" multiple accept=".pptx,.docx,.pdf,.md,.txt,.csv" data-upload></label><p class="err" role="alert"></p>
 <details class="more"><summary>What goes in the CSVs</summary><p class="soft"><b>Past tests:</b> {", ".join(evidence.COLUMNS["experiments"])}</p><p class="soft"><b>Ideas:</b> {", ".join(evidence.COLUMNS["ideas"])}</p><p class="soft">Surface is the page, such as cart. Segment is all, or an audience such as email. Your AI agent can make these from any export.</p></details></div>'''
     db = src.get("database", {}).get("target", "")
+    db = "" if brain.has_password(db) else db  # refused anyway; never show it
     tables = [n for n, _ in br.db.schema if n not in ("ideas", "past_tests", "releases", "reach", "suggestions")]
     cards += source_card("database", "Database", "Your AI writes SQL on it. It can only read.",
                          f"{len(tables)} table{'s' * (len(tables) != 1)}: {', '.join(tables[:6])}" if db and br.db_ok else "", bool(db and br.db_ok),

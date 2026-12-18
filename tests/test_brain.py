@@ -233,7 +233,7 @@ def test_a_login_never_reaches_a_page_or_the_prompt(home):
     (home / "none.yaml").write_text("data_dir: ''\nsources:\n  database: {target: 'postgresql://reader@127.0.0.1:1/shop?password=SENTPW'}\n")
     import page
     b = brain.Brain()
-    assert b.errors and "SENTPW" not in json.dumps(agent.overview(b), default=str) + page.home(b)
+    assert b.errors and "SENTPW" not in json.dumps(agent.overview(b), default=str) + page.home(b) + page.connections(b) + agent.system_prompt(b)
 
 
 def test_confluence_cannot_send_the_token_elsewhere(monkeypatch):

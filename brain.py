@@ -80,6 +80,10 @@ def save_settings(change):
 BLOCKED = re.compile(r"\b(duckdb_\w+|pragma_\w+|postgres_query|postgres_execute|mysql_query|mysql_execute|sqlite_query|getenv|read_\w+|glob|which_secret)\"?\s*\(", re.I)  # second lock; the first is enable_external_access = false
 
 
+def has_password(target):
+    return bool(urllib.parse.urlparse(target).password or re.search(r"pass(word|file)?\s*=", target, re.I))
+
+
 class Database:
     """One in-memory DuckDB. Your own database is attached read-only next to the tables of this app."""
 
@@ -106,7 +110,7 @@ class Database:
         target = os.path.expanduser(target)
         path = target if os.path.isabs(target) else os.path.join(HERE, target)
         if re.match(r"postgres(ql)?://", target):
-            if urllib.parse.urlparse(target).password or re.search(r"pass(word|file)?\s*=", target, re.I):
+            if has_password(target):
                 raise ValueError("leave the password out of the address and set PGPASSWORD instead")
             self.con.execute("INSTALL postgres; LOAD postgres")
             self.con.execute(f"ATTACH '{quote(target)}' AS db (TYPE postgres, READ_ONLY)")
