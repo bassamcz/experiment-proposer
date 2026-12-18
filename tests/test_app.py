@@ -1,67 +1,174 @@
+import base64
+import http.client
 import json
+import threading
+import types
 
+import pytest
+
+import agent
 import app
-import evidence
+import brain
+import llm
 import page
-import proposer
 
 
-def briefs():
-    w = evidence.load("worlds/holdout-101")
-    return proposer.briefs(w, proposer.judge_rules(w))
-
-
-def test_page_keeps_evidence_apart_and_escapes_data():
-    bs = briefs()
-    bs[0] = dict(bs[0], title="<script>x</script>")
-    html = page.render(bs, {bs[0]["id"]: {"status": "approved", "at": "now"}}, {"source": "s", "judge": "rules", "run_at": "t", "port": 1})
-    assert "Evidence, measured" in html and "Estimate, a guess" in html and ">Approved<" in html
-    assert "<script>x</script>" not in html and "\u2014" not in html and "\u2013" not in html
+def test_pages_render_and_escape_data():
+    b = brain.Brain()
+    b.briefs[0] = b.briefs[0] | {"title": "<script>x</script>"}
+    for html in (page.home(b), page.detail(b, b.briefs[0]), page.connections(b)):
+        assert "<script>x</script>" not in html and "\u2014" not in html and "\u2013" not in html
+    assert "best guess" in page.home(b) and "Blue is measured" in page.detail(b, b.briefs[0])
+    for x in b.briefs:
+        assert "nan" not in page.detail(b, x).lower().replace("finance", "")
 
 
 def test_prompt_labels_the_estimate_and_asks_for_approval():
-    p = page.ai_prompt(briefs()[0])
+    p = page.ai_prompt(brain.Brain().briefs[0])
     assert "Estimate (a guess" in p and "Nothing runs until I approve" in p
 
 
-def test_decisions_are_saved_and_served(tmp_path, monkeypatch):
-    monkeypatch.setattr(app, "STATE", str(tmp_path / "d.json"))
-    monkeypatch.setattr(app, "LOCAL", str(tmp_path / "none.yaml"))
-    app.run()
-    first = app.NOW["briefs"][0]["id"]
-    json.dump({first: {"status": "rejected", "at": "x"}}, open(app.STATE, "w"))
-    out = app.briefs_json()
-    assert out[0]["decision"]["status"] == "rejected" and out[1]["decision"]["status"] == "waiting"
+def test_decisions_are_saved_served_and_undone():
+    first = app.current().briefs[0]["id"]
+    app.decide({"id": first, "status": "approved"})
+    assert app.briefs_json()[0]["decision"]["status"] == "approved" and "Undo approval" in page.home(app.current())
+    app.decide({"id": first, "status": "waiting"})
+    assert app.briefs_json()[0]["decision"]["status"] == "waiting"
+    with pytest.raises(ValueError):
+        app.decide({"id": "nope", "status": "approved"})
 
 
-def test_llm_on_your_own_data_caches_outside_the_repo(tmp_path, monkeypatch):
+def test_goal_is_checked_and_moves_the_share():
+    a = {"metric": "revenue a week", "now": "1000", "target": "5000", "by": "2027-06-30", "per_order": "86", "note": ""}
+    app.goal(a)
+    b = app.current()
+    s = b.share(b.briefs[0])
+    assert s["mid"] == pytest.approx(b.briefs[0]["estimate"]["extra_orders_week"][1] * 86) and s["gap_share"] == pytest.approx(s["mid"] / 4000)
+    for bad in ({"target": "900"}, {"by": "soon"}, {"now": "nan"}, {"metric": " "}, {"per_order": "inf"}):
+        with pytest.raises(ValueError):
+            app.goal(a | bad)
+
+
+def test_upload_rejects_bad_files_and_reads_good_ones():
+    send = lambda name, data: app.upload({"name": name, "data": base64.b64encode(data).decode()})
+    for name, data in (("x.exe", b"x"), ("a.pptx", b"not a zip"), ("empty.md", b" ")):
+        with pytest.raises(ValueError):
+            send(name, data)
+    send("../../notes.md", b"# Rules\nNever touch the footer.")
+    assert brain.os.listdir(brain.home("files")) == ["notes.md"]
+    assert app.current().search("footer")[0]["title"] == "notes.md, Rules"
+    app.remove({"name": "notes.md"})
+    assert not app.current().search("footer")
+
+
+@pytest.fixture
+def server():
+    s = app.Server(("127.0.0.1", 0), app.Handler)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield s.server_address[1]
+    s.shutdown()
+
+
+def ask(port, method, path, body=None, **head):
+    c = http.client.HTTPConnection("127.0.0.1", port)
+    c.request(method, path, body, {"Content-Type": "application/json", **head})
+    r = c.getresponse()
+    return r.status, r.read().decode()
+
+
+def test_only_this_machine_can_use_it(server):
+    assert ask(server, "GET", "/", Host="evil.example")[0] == 403
+    assert ask(server, "POST", "/api/run", "{}", **{"Content-Type": "text/plain"})[0] == 415
+    assert ask(server, "POST", "/api/goal", "[]")[0] == 400
+    assert ask(server, "GET", "/experiment/../../etc/passwd")[0] == 404
+    for path in ("/", "/experiment/I09", "/connections", "/style.css", "/app.js", "/api/briefs"):
+        assert ask(server, "GET", path)[0] == 200
+
+
+def test_demo_chat_works_without_an_ai_and_says_it_is_saved(server):
+    say = lambda t: [json.loads(x) for x in ask(server, "POST", "/api/chat", json.dumps({"messages": [{"role": "user", "text": t}]}))[1].splitlines()]
+    for q in page.STARTERS:
+        ev = say(q)
+        assert ev[-2]["type"] == "text" and "saved answer" in ev[-1]["by"]
+    assert say("something else")[0]["type"] == "error"
+
+
+# ---------- the API chat loop, with a pretend model ----------
+
+def block(**k):
+    return types.SimpleNamespace(**k)
+
+
+def pretend(monkeypatch, *replies):
+    """A client that answers with the given content lists and records what it was sent."""
+    seen, left = [], list(replies)
+
+    def create(**k):
+        seen.append(json.loads(json.dumps(k, default=lambda o: getattr(o, "__dict__", str(o)))))
+        return block(content=left.pop(0), usage=block(input_tokens=1000, output_tokens=100))
+    monkeypatch.setattr(llm, "_client", lambda: block(messages=block(create=create)))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    return seen
+
+
+def test_chat_runs_tools_returns_errors_to_the_model_and_counts_spend(monkeypatch):
+    seen = pretend(monkeypatch, [block(type="tool_use", id="1", name="run_sql", input={"sql": "drop table ideas"}), block(type="tool_use", id="2", name="run_sql", input={"sql": "select count(*) n from past_tests"})],
+                   [block(type="text", text="There are 22.")])
+    b = brain.Brain()
+    ev = list(agent.chat(b, [{"role": "user", "text": "how many tests?"}], about="I09"))
+    assert [e["type"] for e in ev] == ["step", "step", "text", "done"] and not ev[0]["ok"] and ev[1]["result"]["rows"] == [[22]]
+    back = seen[1]["messages"][-1]["content"]
+    assert back[0]["is_error"] and "SELECT" in back[0]["content"] and "I09" in seen[0]["messages"][0]["content"]
+    assert brain.read_json(brain.home("chat_spend.json"), {})["claude-sonnet-5-5"] == pytest.approx(2 * (1000 * 2 + 100 * 10) / 1e6)
+    b.cfg["chat_budget_usd"] = 0.001
+    assert "budget" in list(agent.chat(b, [{"role": "user", "text": "again"}]))[0]["text"]
+
+
+def test_own_data_is_judged_once_cached_outside_the_repo_and_survives_no_ai(home, monkeypatch):
     import shutil
-    import types
-
-    import llm
-    shutil.copytree("worlds/holdout-101", tmp_path / "mine")
-    reply = json.dumps([{"id": "I01", "related": ["E02"], "duplicate_of": "", "shipped": False,
-                         "lift_low": 0.0, "lift_mid": 0.02, "lift_high": 0.04, "why": "a \u2014 b"}])
-    fake = types.SimpleNamespace(messages=types.SimpleNamespace(create=lambda **k: types.SimpleNamespace(
-        content=[types.SimpleNamespace(type="text", text=reply)], usage=types.SimpleNamespace(input_tokens=10, output_tokens=10))))
-    monkeypatch.setattr(llm, "_client", lambda: fake)
-    monkeypatch.setattr(llm, "CACHE", llm.CACHE)
-    monkeypatch.setattr(llm, "BUDGETS", llm.BUDGETS)
-    monkeypatch.setattr(app, "HERE", app.HERE)
-    monkeypatch.setattr(app, "STATE", str(tmp_path / "d.json"))
-    local = tmp_path / "local.yaml"
-    local.write_text(f"data_dir: {tmp_path / 'mine'}\njudge: llm\nprovider: anthropic\nmodel: claude-sonnet-5-5\n")
-    monkeypatch.setattr(app, "LOCAL", str(local))
+    shutil.copytree("worlds/holdout-101", home / "mine")
+    (home / "none.yaml").write_text(f"data_dir: {home / 'mine'}\n")
     before = open("results/llm_cache.json").read()
-    cache = app.os.path.join(app.HERE, ".proposer", "llm_cache.json")
-    had = app.os.path.exists(cache) and open(cache).read()
-    try:
-        app.run()
-        assert not app.NOW["error"], app.NOW["error"]
-        assert llm.CACHE == cache and open("results/llm_cache.json").read() == before
-        assert "\u2014" not in json.dumps([b["estimate"]["why"] for b in app.NOW["briefs"]], ensure_ascii=False)
-    finally:
-        if had is False:
-            app.os.remove(cache)
-        else:
-            open(cache, "w").write(had)
+    b = brain.Brain(live=True)  # no AI connected: rules, not a crash
+    assert b.judge == "rules" and not b.demo and b.briefs
+    reply = json.dumps([{"id": "I01", "related": ["E02"], "duplicate_of": "", "shipped": False, "lift_low": 0.0, "lift_mid": 0.02, "lift_high": 0.04, "why": "a \u2014 b"}])
+    seen = pretend(monkeypatch, [block(type="text", text=reply)])
+    assert brain.Brain(live=True).judge == "claude-sonnet-5-5" and len(seen) == 1
+    b = brain.Brain()
+    assert b.judge == "claude-sonnet-5-5" and len(seen) == 1 and open("results/llm_cache.json").read() == before
+    assert "\u2014" not in json.dumps([x["estimate"]["why"] for x in b.briefs], ensure_ascii=False)
+
+
+def test_a_document_note_needs_a_real_quote(monkeypatch):
+    b = brain.Brain()
+    doc = next(d for d in b.docs if "Rules" in d["title"])
+    rows = [{"id": "I09", "fit": "for", "note": "n", "doc": doc["id"], "quote": "this was never written there"},
+            {"id": "I08", "fit": "for", "note": "n", "doc": doc["id"], "quote": "Email is our cheapest channel"}, {"id": "I15", "fit": "for", "note": "n", "doc": "gone", "quote": "x"}]
+    monkeypatch.setattr(agent, "pick", lambda c: ("claude-code", "claude-code"))
+    monkeypatch.setattr(agent, "ask_claude_code", lambda p: json.dumps(rows))
+    b.docs = b.docs[:-1]  # another question than the saved one
+    assert list(agent.review(b, live=True)) == ["I08"]
+    b.briefs = [b.briefs[0] | {"id": "N01", "title": "New"}] + b.briefs  # a new idea keeps the old notes and asks only about itself
+    assert list(agent.review(b)) == ["I08"] and b.unread == 1
+
+
+def test_yes_add_it_carries_the_agreed_sizing_and_a_failed_connect_keeps_the_old_one(server, monkeypatch):
+    sent = []
+    monkeypatch.setattr(agent, "chat", lambda b, m, about=None: sent.extend(m) or iter([{"type": "done"}]))
+    ask(server, "POST", "/api/chat", json.dumps({"messages": [{"role": "user", "text": "idea?"}, {"role": "assistant", "text": "This one.", "sized": [{"page": "cart", "related_tests": ["E13"]}]}, {"role": "user", "text": "Yes"}]}))
+    assert '"E13"' in sent[1]["text"] and "save_idea" in sent[1]["text"]
+    brain.save_settings({"sources": {"growthbook": {"url": "https://old.example"}}})
+    with pytest.raises(ValueError, match="No token|refused|reach"):
+        monkeypatch.setattr(app.sources, "token", lambda s: (_ for _ in ()).throw(ValueError("No token found.")))
+        app.connect({"source": "growthbook", "settings": {"url": "https://new.example"}})
+    assert brain.load_config()["sources"]["growthbook"]["url"] == "https://old.example"
+
+
+def test_chance_of_a_clear_result_matches_a_simulation():
+    import numpy as np
+    b = brain.Brain().brief("I09")
+    n, p, lift = round(b["evidence"]["weekly_sessions"] * page.weeks(b) / 2), b["evidence"]["conversion"], b["estimate"]["lift"][1]
+    rng = np.random.default_rng(1)
+    c, v = rng.binomial(n, p, 20000) / n, rng.binomial(n, p * (1 + lift), 20000) / n
+    won = (v - c) / np.sqrt((c + v) / 2 * (1 - (c + v) / 2) * 2 / n) > 1.96
+    assert page.clear_chance(b) == pytest.approx(won.mean(), abs=0.03)

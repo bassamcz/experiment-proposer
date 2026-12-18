@@ -1,93 +1,223 @@
-"""Experiment Proposer app: this week's ranked briefs, approve or reject, hand-off to your own AI.
+"""Experiment Proposer app: ranked experiments, one page per experiment, and a chat that knows all of it.
 
   .venv/bin/python app.py            then open http://127.0.0.1:8766
   PORT=9000 .venv/bin/python app.py
 
-Setup is done by your AI agent with INSTALL-WITH-AI.md: it writes proposer.local.yaml.
-For agents (plain JSON, no SDK):
+Setup is on the Connections page, or done by your AI agent with INSTALL-WITH-AI.md.
+Plain JSON for scripts (an AI agent should use mcp_server.py instead):
   GET  /api/briefs     ranked briefs with evidence, estimate, decision and a ready prompt
   POST /api/decide     {"id": "I12", "status": "approved" | "rejected" | "waiting"}
   POST /api/run        re-rank now (the app also re-ranks every run_every_days)
 Nothing runs an experiment. Approving only records the decision.
 """
+import base64
 import datetime as dt
 import json
 import os
 import threading
 import time
+import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-import yaml
-
-import evidence
-import llm
+import agent
+import brain
 import page
-import proposer
+import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOCAL = os.path.join(HERE, "proposer.local.yaml")
-STATE = os.path.join(HERE, ".proposer", "decisions.json")
 LOCK = threading.Lock()
-NOW = {}  # last run: briefs, meta, error, ts
+NOW = {"brain": None, "stamp": None, "ts": 0, "busy": False}
+MAX_BODY = 40_000_000
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; "
+       "img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
 
 
-def load_config():
-    cfg = yaml.safe_load(open(os.path.join(HERE, "proposer.yaml")))
-    if os.path.exists(LOCAL):
-        cfg.update(yaml.safe_load(open(LOCAL)) or {})
-    return cfg
-
-
-def decisions():
-    return json.load(open(STATE)) if os.path.exists(STATE) else {}
-
-
-def stamp():
+def now():
     return dt.datetime.now().strftime("%Y-%m-%d %H:%M")
 
 
-def run():
-    """Read the folder, judge every idea, rank. Errors are shown on the page, not raised."""
+def current():
+    """The brain, reloaded when a setting, file or saved idea changed (also when an outside agent changed it)."""
     with LOCK:
-        try:
-            cfg = load_config()
-            folder = os.path.join(HERE, os.path.expanduser(cfg["data_dir"]))
-            w = evidence.load(folder)
-            if cfg["judge"] == "llm":
-                llm.PROVIDER, llm.MODEL = cfg["provider"], cfg["model"]
-                if not os.path.abspath(folder).startswith(os.path.join(HERE, "worlds") + os.sep):
-                    # your own data: replies (which quote your tests) go to a git-ignored cache with its own budget
-                    llm.CACHE = os.path.join(HERE, ".proposer", "llm_cache.json")
-                    llm.BUDGETS = {**llm.BUDGETS, cfg["model"]: cfg.get("llm_budget_usd", 2.0)}
-                judged = proposer.judge_llm(w, live=True)  # a cached reply costs nothing; a new one calls the API
-                judge = cfg["model"]
-            else:
-                judged, judge = proposer.judge_rules(w), "rules"
-            NOW.update(briefs=proposer.briefs(w, judged), error="", ts=time.time(), cfg=cfg,
-                       meta={"source": cfg["data_dir"], "judge": judge, "run_at": stamp(), "port": int(os.environ.get("PORT", "8766"))})
-        except Exception as e:  # a broken CSV must not stop the app
-            NOW.update(error=f"{type(e).__name__}: {e}", ts=time.time())
+        s = brain.stamp()
+        if NOW["stamp"] != s:
+            try:
+                fresh = brain.Brain()
+            except Exception as e:  # keep the app and the Connections page alive, so the bad source can be removed there
+                traceback.print_exc()
+                fresh = brain.Brain(bare=True)
+                fresh.errors.append(f"Your data could not be read, so nothing is shown: {str(e)[:300]}")
+            NOW.update(brain=fresh, stamp=s)
+            if NOW["brain"].unread:  # an idea came in through the chat or an outside agent: check it against the documents
+                run_soon()
+        return NOW["brain"]
+
+
+def run():
+    """Read the connectors again and let the AI judge what is new. Slow, so it runs beside the page."""
+    if NOW["busy"]:
+        return
+    NOW["busy"] = True
+    try:
+        problems = []
+        for n in brain.load_config()["sources"]:
+            if n in sources.CONNECTORS:
+                try:
+                    brain.sync(n)
+                except ValueError as e:
+                    problems.append(f"{n}: {e}. Showing the last copy.")
+        fresh = brain.Brain(live=True)
+        fresh.errors += problems
+        with LOCK:
+            NOW.update(brain=fresh, stamp=brain.stamp(), ts=time.time())
+    except Exception:  # a broken source must not stop the app; the last good brain stays
+        traceback.print_exc()
+        NOW["ts"] = time.time()
+    finally:
+        NOW["busy"] = False
+
+
+def run_soon():
+    threading.Thread(target=run, daemon=True).start()
 
 
 def scheduler():
     while True:
         time.sleep(60)
-        days = (NOW.get("cfg") or load_config()).get("run_every_days", 7)
-        if time.time() - NOW.get("ts", 0) >= days * 86400:
-            run()
+        try:
+            if time.time() - NOW["ts"] >= brain.load_config().get("run_every_days", 7) * 86400:
+                run()
+        except Exception:  # try again in a minute
+            traceback.print_exc()
 
 
 def briefs_json():
-    d = decisions()
-    return [b | {"decision": d.get(b["id"], {"status": "waiting"}), "prompt": page.ai_prompt(b)} for b in NOW.get("briefs", [])]
+    b = current()
+    d, g = b.decisions(), b.goal()
+    return [x | {"decision": d.get(x["id"], {"status": "waiting"}), "goal": b.share(x), "documents_say": b.review.get(x["id"]), "prompt": page.ai_prompt(x, goal=g)} for x in b.briefs]
+
+
+# ---------- what the page can change ----------
+
+def decide(a):
+    b = current()
+    if not b.brief(a.get("id")) or a.get("status") not in ("approved", "rejected", "waiting"):
+        raise ValueError("unknown id or status")
+    with brain.LOCK:
+        d = b.decisions()
+        d.pop(a["id"], None)
+        if a["status"] != "waiting":
+            d[a["id"]] = {"status": a["status"], "at": now()}
+        brain.write_json(b.decisions_path(), d)
+
+
+def goal(a):
+    try:
+        g = {"metric": " ".join(str(a["metric"]).split())[:60], "by": dt.date.fromisoformat(str(a["by"])).isoformat(), "note": str(a.get("note") or "").strip()[:600]}
+        g |= {k: float(a[k]) for k in ("now", "target", "per_order")}
+    except (KeyError, ValueError, TypeError):
+        raise ValueError("Fill in every field except the last one.") from None
+    if not g["metric"] or not all(0 <= g[k] < 1e15 for k in ("now", "target", "per_order")):
+        raise ValueError("Use numbers of zero or more.")
+    if g["target"] <= g["now"]:
+        raise ValueError("The goal must be higher than today.")
+    brain.write_json(brain.home("goal.json"), g)
+    run_soon()
+
+
+def connect(a):
+    n, cfg = a.get("source"), {k: str(v).strip() for k, v in (a.get("settings") or {}).items() if str(v).strip()}
+    if n == "database":
+        if not cfg.get("target"):
+            raise ValueError("Type the address of the database.")
+        try:
+            brain.Database({}, cfg["target"])
+        except ValueError as e:
+            raise ValueError(f"Not connected: {e}") from None
+        except Exception:
+            raise ValueError("Not connected: this address does not work.") from None
+        brain.save_settings({"sources": {"database": {**brain.load_config()["sources"].get("database", {}), **cfg}}})
+    elif n in sources.CONNECTORS:
+        missing = [label for f, label, default, _ in page.FORMS[n][2] if not cfg.get(f) and f != "metric"]
+        if missing:
+            raise ValueError("Fill in: " + ", ".join(missing))
+        try:
+            brain.sync(n, cfg)  # read first, save after: a failed try never costs you a working connection
+        except ValueError as e:
+            raise ValueError(f"Not connected: {e}") from None
+        brain.save_settings({"sources": {n: cfg}})
+    else:
+        raise ValueError("unknown source")
+    run_soon()
+
+
+def drop(n):
+    with brain.LOCK:
+        s = brain.read_json(brain.home("settings.json"), {})
+        s.get("sources", {}).pop(n, None)
+        brain.write_json(brain.home("settings.json"), s)
+        if os.path.exists(brain.home("sources", f"{n}.json")):
+            os.remove(brain.home("sources", f"{n}.json"))
+
+
+def disconnect(a):
+    if a.get("source") not in ("database", *sources.CONNECTORS):
+        raise ValueError("unknown source")
+    drop(a["source"])
+
+
+def upload(a):
+    name = os.path.basename(str(a.get("name", "")).replace("\\", "/"))
+    if name.startswith(".") or os.path.splitext(name)[1].lower() not in (*sources.DOC_TYPES, ".csv"):
+        raise ValueError(f"{name or 'This file'}: use pptx, docx, pdf, md, txt or csv.")
+    data = base64.b64decode(a.get("data", ""))
+    if name.lower().endswith(".csv"):
+        try:
+            if not len(brain.pd.read_csv(sources.io.BytesIO(data)).columns) > 1:
+                raise ValueError
+        except Exception:
+            raise ValueError(f"{name} is not a table with columns separated by commas.") from None
+    else:
+        try:
+            found = sources.read_file(name, data)
+        except Exception:
+            raise ValueError(f"{name} could not be read. Is it damaged or locked?") from None
+        if not found:
+            raise ValueError(f"{name} has no text to read. Scanned pages are pictures, not text.")
+    os.makedirs(brain.home("files"), exist_ok=True)
+    with open(brain.home("files", name), "wb") as f:
+        f.write(data)
+    run_soon()
+
+
+def remove(a):
+    path = brain.home("files", os.path.basename(str(a.get("name", ""))))
+    if not os.path.isfile(path):
+        raise ValueError("no such file")
+    os.remove(path)
+
+
+def choose_ai(a):
+    if a.get("ai") not in ("auto", *agent.AIS):
+        raise ValueError("unknown AI")
+    brain.save_settings({"ai": a["ai"]})
+    run_soon()
+
+
+def rerun(a):
+    run()
+    return {"message": "; ".join(NOW["brain"].errors) or "ranked"}
+
+
+POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": choose_ai, "/api/run": rerun}
 
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, body, ctype="text/html; charset=utf-8", code=200):
         data = body.encode()
         self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
+        for k, v in (("Content-Type", ctype), ("Content-Length", str(len(data))), ("Content-Security-Policy", CSP), ("X-Content-Type-Options", "nosniff"), ("Cache-Control", "no-store")):
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
 
@@ -108,46 +238,85 @@ class Handler(BaseHTTPRequestHandler):
         if self.refused():
             return
         path = self.path.split("?")[0]
-        if path == "/api/briefs":
-            return self.json(briefs_json())
-        if path == "/":
-            if NOW.get("error"):
-                return self.reply(f"<p>Last run failed: {page.html.escape(NOW['error'])}. Ask your AI to fix proposer.local.yaml (INSTALL-WITH-AI.md).</p>")
-            return self.reply(page.render(NOW["briefs"], decisions(), NOW["meta"]))
-        return self.reply("not found", "text/plain", 404)
+        if path in ("/style.css", "/app.js"):
+            names = ("bricolage.css", "board.css", "app.css") if path == "/style.css" else ("app.js",)
+            text = "\n".join(open(os.path.join(HERE, "assets", n)).read() for n in names)
+            return self.reply(text, "text/css; charset=utf-8" if path == "/style.css" else "text/javascript; charset=utf-8")
+        if path == "/api/busy":
+            return self.json({"busy": NOW["busy"]})
+        try:
+            if path == "/api/briefs":
+                return self.json(briefs_json())
+            b = current()
+            if path == "/":
+                return self.reply(page.home(b, NOW["busy"]))
+            if path == "/connections":
+                return self.reply(page.connections(b, NOW["busy"]))
+            if path.startswith("/experiment/") and b.brief(path.split("/", 2)[2]):
+                return self.reply(page.detail(b, b.brief(path.split("/", 2)[2])))
+        except Exception as e:
+            traceback.print_exc()
+            return self.reply(f"<p>The data could not be read: {page.esc(e)}. Fix the file, or the settings in .proposer/settings.json and proposer.local.yaml, then reload.</p>", code=500)
+        return self.reply('<p>This page does not exist. <a href="/">See all experiments</a></p>', code=404)
 
     def do_POST(self):
         if self.refused(post=True):
             return
-        if self.path == "/api/run":
-            run()
-            return self.json({"ok": not NOW.get("error"), "message": NOW.get("error") or "ranked"})
-        if self.path == "/api/decide":
-            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-            ids = {b["id"] for b in NOW.get("briefs", [])}
-            if body.get("id") not in ids or body.get("status") not in ("approved", "rejected", "waiting"):
-                return self.json({"error": "unknown id or status"}, 400)
-            with LOCK:
-                d = decisions()
-                if body["status"] == "waiting":
-                    d.pop(body["id"], None)
-                else:
-                    d[body["id"]] = {"status": body["status"], "at": stamp()}
-                os.makedirs(os.path.dirname(STATE), exist_ok=True)
-                json.dump(d, open(STATE, "w"), indent=1)
-            return self.json({"ok": True})
-        return self.json({"error": "not found"}, 404)
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > MAX_BODY:
+            return self.json({"error": "Too large: files up to 28 MB."}, 413)
+        try:
+            a = json.loads(self.rfile.read(n) or b"{}")
+            assert isinstance(a, dict)
+        except (ValueError, AssertionError):
+            return self.json({"error": "send a JSON object"}, 400)
+        if self.path == "/api/chat":
+            return self.chat(a)
+        if self.path not in POSTS:
+            return self.json({"error": "not found"}, 404)
+        try:
+            return self.json({"ok": True} | (POSTS[self.path](a) or {}))
+        except ValueError as e:
+            return self.json({"error": str(e)}, 400)
+
+    def chat(self, a):
+        """One JSON event per line while the AI works."""
+        # the sizing behind an earlier answer goes along, so "yes, add it" saves the idea with the numbers that were agreed to
+        used = lambda m: f"\n\n[You sized this with size_idea {json.dumps(m['sized'])}. If they say yes, call save_idea with exactly these tests.]" if m["role"] == "assistant" and m.get("sized") else ""
+        msgs = [{"role": m["role"], "text": str(m["text"])[:20000] + used(m)} for m in a.get("messages") or [] if isinstance(m, dict) and m.get("role") in ("user", "assistant") and m.get("text")][-20:]
+        while msgs and msgs[0]["role"] != "user":
+            msgs.pop(0)
+        if not msgs or msgs[-1]["role"] != "user":
+            return self.json({"error": "ask something"}, 400)
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        events = agent.chat(current(), msgs, a.get("about"))
+        try:
+            for e in events:
+                self.wfile.write(json.dumps(e, default=str).encode() + b"\n")
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):  # the person left the page
+            events.close()
 
     def log_message(self, *a):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 64  # the default of 5 drops connections when a browser opens several at once
+    daemon_threads = True
+
+
 def main():
     port = int(os.environ.get("PORT", "8766"))
-    run()
+    NOW["ts"] = time.time()
+    if not current().demo:  # the demo has saved judgements; your own data is read and judged at start
+        run_soon()
     threading.Thread(target=scheduler, daemon=True).start()
     print(f"Experiment Proposer on http://127.0.0.1:{port}  (Ctrl+C to stop)")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    Server(("127.0.0.1", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

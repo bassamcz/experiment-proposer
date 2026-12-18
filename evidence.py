@@ -17,7 +17,13 @@ REF_LIFT, MAX_WEEKS = 0.05, 8  # an idea is "testable" if a 5% lift shows within
 
 
 def load(folder):
-    w = {n: pd.read_csv(os.path.join(folder, f"{n}.csv")) for n in COLUMNS}
+    w = prepare({n: pd.read_csv(os.path.join(folder, f"{n}.csv")) for n in COLUMNS})
+    w["name"] = os.path.basename(os.path.normpath(folder))
+    return w
+
+
+def prepare(w):
+    """Check the four tables and add lift, standard error and 95% interval to every past test."""
     for n, cols in COLUMNS.items():
         missing = [c for c in cols if c not in w[n].columns]
         if missing:
@@ -26,7 +32,6 @@ def load(folder):
     gaps = sorted({(r.surface, r.segment) for n in ("experiments", "ideas") for r in w[n].itertuples()} - have)
     if gaps:
         raise ValueError(f"reach.csv has no row for: {', '.join(f'{a} / {b}' for a, b in gaps)}.")
-    w["name"] = os.path.basename(os.path.normpath(folder))
     e = w["experiments"]
     pc, pv = e.orders_control / e.users_control, e.orders_variant / e.users_variant
     e["lift"] = pv / pc - 1  # relative change in purchase conversion

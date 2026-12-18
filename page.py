@@ -1,92 +1,100 @@
-"""The briefs page, in the Watchdog Board style. One self-contained HTML document.
+"""The web pages, in the Watchdog Board style: experiments on the left, the chat always on the right.
 
-Evidence (blue, measured) and Estimate (amber, a guess) sit side by side and never share a box.
+Measured numbers are blue, guesses are amber and dashed, and the two never share a box.
 """
 import html
+import json
 import math
 import os
+import re
+import sys
+
+import agent
+import brain
+import evidence
+import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-EXTRA_CSS = """
-.brief{cursor:default;margin-bottom:16px}.brief:hover{transform:none}
-.rk{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--muted);min-width:34px}
-.bh{display:flex;gap:14px;align-items:flex-start}.bh .grow{flex:1}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin:14px 0 12px}@media(max-width:820px){.two{grid-template-columns:1fr}}
-.side{border-radius:14px;padding:13px 15px;font-size:13px}
-.side h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
-.ev{background:var(--blue-wash);border:1px solid rgba(68,133,182,.2)}.ev h4{color:var(--blue-ink)}
-.es{background:var(--amber-wash);border:1px dashed rgba(226,160,23,.55)}.es h4{color:var(--amber-ink)}
-.kv{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:8px}.kv b{display:block;font-family:var(--mono);font-size:15px;color:var(--ink)}
-.kv span{font-size:11px;color:var(--muted)}
-table.t{width:100%;border-collapse:collapse;font-size:12px}table.t td{padding:4px 6px 4px 0;border-top:1px solid var(--line2);vertical-align:top}
-table.t td.n{font-family:var(--mono);white-space:nowrap;text-align:right}
-.why{color:var(--soft);font-style:italic;margin-top:6px}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-button.pill{font:inherit;font-size:12.5px;font-weight:600;border-radius:100px;padding:7px 15px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button.pill.go{background:var(--green);border-color:var(--green);color:#fff}button.pill.no{color:var(--coral-ink)}
-button.pill:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.row{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line2);font-size:13.5px}
-.row .grow{flex:1}.row .n{font-family:var(--mono);color:var(--soft2)}
-pre.hidden{display:none}footer{margin-top:40px;color:var(--muted);font-size:12px}
-"""
-
-JS = """
-const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());
-document.querySelectorAll('[data-decide]').forEach(b=>b.onclick=()=>post('/api/decide',{id:b.dataset.id,status:b.dataset.decide}).then(()=>location.reload()));
-const rn=document.getElementById('runnow');if(rn)rn.onclick=()=>{rn.textContent='Ranking...';post('/api/run').then(()=>location.reload())};
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;
-  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
-  b.textContent='Copied';setTimeout(()=>b.textContent='Copy for your AI',1500)});
-"""
+STARTERS = ["What should we test next, and how far does it get us to the goal?", "We need a new experiment for the cart page. What can we do?",
+            "Which traffic source turns the most visitors into buyers?"]
+GROUPS = [("unknown", "Nothing to go on yet", "No past test is like these, so there is no real guess. Testing one would teach you something new."),
+          ("not_now", "Not now", "Similar tests lost here, so the best guess is a loss."),
+          ("too_small", "Too few visitors", "The test would need more than 8 weeks to show a 5% change."),
+          ("done", "Already done", "Tested before, or already live.")]
 
 
 def esc(x):
     return html.escape(str(x)).replace("\u2014", ",").replace("\u2013", "-")
 
 
-def pc(x):
-    return "n/a" if x is None else f"{x:+.1%}"
+def pc(x, d=1):
+    return "n/a" if x is None else f"{x:+.{d}%}"
 
 
-def orders(x):
-    return "n/a" if x is None else f"{x:+,.1f}"
+def num(x, sign=False):
+    d = 0 if x == 0 or abs(x) >= 10 else 1 if abs(x) >= 1 and round(x, 1) != round(x) else 0 if abs(x) >= 1 else min(6, 2 - math.floor(math.log10(abs(x))))
+    return f"{x:{'+' if sign else ''},.{d}f}"
 
 
-def head():
-    css = open(os.path.join(HERE, "assets", "bricolage.css")).read() + open(os.path.join(HERE, "assets", "board.css")).read()
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Experiment Proposer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{css}{EXTRA_CSS}</style></head><body><div class="wrap">'''
+def weeks(b):
+    return math.ceil(b["estimate"]["weeks_to_test_5pct"])
 
 
-def set_aside(b):
-    return bool(b["duplicate_of"] or b["shipped"]) or not b["testable"]
+def who(b):
+    return f"{b['surface']} page, " + ("all visitors" if b["segment"] == "all" else f"visitors from {b['segment']}")
+
+
+def verdict(t):
+    return {"won": "won", "lost": "lost"}.get(t["verdict"], "too close to call")
+
+
+def rests_on(b):
+    tests = b["evidence"]["tests"]
+    if not tests:
+        return "No past test is like it, so the guess is wide."
+    return "Based on " + " and ".join([f"{t['id']} ({pc(t['lift'])}, {verdict(t)}{'' if t['surface'] == b['surface'] else ', on the ' + t['surface'] + ' page'})" for t in tests[:3]]) + (f" and {len(tests) - 3} more." if len(tests) > 3 else ".")
+
+
+def twins(br, b):
+    """Other suggestions with the same expected lift, because they rest on the same tests."""
+    return [x["id"] for x in br.briefs if x["id"] != b["id"] and x["group"] == b["group"] == "suggested" and b["cited"] and set(x["cited"]) == set(b["cited"])]
+
+
+def twin_note(br, b):
+    t = twins(br, b)
+    return f" {' and '.join(t)} rest{'s' * (len(t) == 1)} on the same past tests, so the expected lift is the same. Those tests cannot tell them apart." if t else ""
+
+
+def clear_chance(b):
+    """Chance that the planned test ends in a clear win if the best guess is exactly right (normal approximation)."""
+    es = b["estimate"]
+    z = (evidence.Z95 + evidence.POWER) * es["lift"][1] / evidence.REF_LIFT * math.sqrt(weeks(b) / es["weeks_to_test_5pct"])
+    return 0.5 * (1 + math.erf((z - evidence.Z95) / math.sqrt(2)))
 
 
 def reason(b):
     if b["duplicate_of"]:
-        return f"Already tested as {b['duplicate_of']}"
+        return f"Already tested as {b['duplicate_of']}."
     if b["shipped"]:
         line = b["evidence"]["release_log"]
-        return "Already live" + (f": {line[0]}" if line else "")
-    return f"Too small to test: {b['estimate']['weeks_to_test_5pct']:.0f} weeks to see a 5% lift"
+        return "Already live" + (f": {line[0]}." if line else ".")
+    return b["estimate"]["why"] or rests_on(b)
 
 
-def ai_prompt(b):
+def ai_prompt(b, goal=None):
+    """The test brief, ready to paste into any AI."""
     ev, es = b["evidence"], b["estimate"]
     tests = "\n".join(f"- {t['id']} {t['title']} ({t['surface']}, {t['segment']}): lift {pc(t['lift'])}, "
                       f"95% CI {pc(t['ci_low'])} to {pc(t['ci_high'])}, {t['verdict']}" for t in ev["tests"]) or "- none"
-    weeks = math.ceil(es["weeks_to_test_5pct"])
     eo = es["extra_orders_week"]
     est = (f"lift {pc(es['lift'][0])} to {pc(es['lift'][2])} (best guess {pc(es['lift'][1])}), "
-           f"{orders(eo[1])} orders per week (range {orders(eo[0])} to {orders(eo[2])})") if eo else "no estimate"
+           f"{num(eo[1], True)} orders per week (range {num(eo[0], True)} to {num(eo[2], True)})") if eo else "no estimate"
+    aim = f"\nGoal: {num(goal['target'])} {goal['metric']} by {goal['by']}, now {num(goal['now'])}\n" if goal else ""
     return f"""Draft an A/B test plan for this idea. Nothing runs until I approve the plan.
 
 Idea {b['id']}: {b['title']}
-Where: {b['surface']} page, traffic: {b['segment']}
-
+Where: {who(b)}
+{aim}
 Evidence (measured):
 - {ev['weekly_sessions']:,.0f} sessions a week reach this page, {ev['conversion']:.1%} of them buy
 - Related past tests:
@@ -94,69 +102,270 @@ Evidence (measured):
 
 Estimate (a guess, not a measurement): {est}
 
-Plan: describe the variant, primary metric purchase conversion, 50/50 split, run {weeks} weeks
+Plan: describe the variant, primary metric purchase conversion, 50/50 split, run {weeks(b)} weeks
 (enough to see a 5% lift with 80% power), and a stop rule. List what could break the test."""
 
 
-def side_by_side(b):
-    ev, es = b["evidence"], b["estimate"]
-    rows = "".join(f'<tr><td class="n">{esc(t["id"])}</td><td>{esc(t["title"])}</td>'
-                   f'<td class="n">{pc(t["lift"])}<br><span class="tmeta">{pc(t["ci_low"])} to {pc(t["ci_high"])}</span></td>'
-                   f'<td>{esc(t["verdict"])}</td></tr>' for t in ev["tests"][:5])
-    more = len(ev["tests"]) - 5
-    table = (f'<table class="t">{rows}</table>' + (f'<div class="tmeta">and {more} more</div>' if more > 0 else "")
-             if rows else '<div class="tmeta">No related past test. The estimate leans on the prior only.</div>')
-    eo = es["extra_orders_week"]
-    est = (f'<div class="kv"><div><b>{pc(es["lift"][1])}</b><span>lift, range {pc(es["lift"][0])} to {pc(es["lift"][2])}</span></div>'
-           f'<div><b>{orders(eo[1])}</b><span>orders a week, range {orders(eo[0])} to {orders(eo[2])}</span></div>'
-           f'<div><b>{es["weeks_to_test_5pct"]:.1f}</b><span>weeks to see a 5% lift</span></div></div>') if eo else '<div class="tmeta">No estimate.</div>'
-    n = len(ev["tests"])
-    basis = (f'<div class="tmeta">From {n} related past test{"s" if n != 1 else ""}, pulled toward zero because one test is noisy.</div>'
-             if n else '<div class="tmeta">No related past test: a wide range around zero.</div>') if eo else ""
-    why = basis + (f'<div class="why">{esc(es["why"])}</div>' if es.get("why") else "")
-    return (f'<div class="two"><div class="side ev"><h4>Evidence, measured</h4><div class="kv">'
-            f'<div><b>{ev["weekly_sessions"]:,.0f}</b><span>sessions a week</span></div>'
-            f'<div><b>{ev["conversion"]:.1%}</b><span>buy</span></div></div>{table}</div>'
-            f'<div class="side es"><h4>Estimate, a guess</h4>{est}{why}</div></div>')
+# ---------- shell and chat ----------
+
+def shell(b, title, here, body, about=None, busy=False):
+    ai, _ = agent.pick(b.cfg)
+    chat = {"starters": STARTERS if b.demo and not about else [f"What could go wrong with {about}?", f"Is there a better idea than {about}?", "Show me the past tests like this one"]
+            if about else ["What should we test next, and how far does it get us to the goal?", "Which page loses the most buyers?", "What did we learn from the tests that lost?"],
+            "about": about}
+    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{t}</a>' for u, t in (("/", "Experiments"), ("/connections", "Connections")))
+    note = '<div class="strip">Demo shop, so you can try it. The visits and orders are real public data. The past tests and documents are invented. <a href="/connections">Connect your own</a></div>' if b.demo else ""
+    wait = '<div class="strip wait" id="busy" role="status"><span class="spin"></span>Your AI is reading your ideas and documents. This list stays as it is until you reload.</div>' if busy else ""
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} | Experiment Proposer</title><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header class="top"><a class="brand" href="/">Experiment <b>Proposer</b></a><nav aria-label="Pages">{nav}</nav></header>{note}{wait}
+<div class="cols"><main>{body}</main>
+<aside id="chat" class="chat" aria-label="Ask about your experiments" data-chat="{esc(json.dumps(chat))}" data-ids="{esc(json.dumps([x["id"] for x in b.briefs]))}">
+<div class="ch"><div><h2>Ask about your experiments</h2><p>{esc("Answered by " + agent.AIS[ai][0] if ai else "Saved answers only. Connect an AI to ask anything." if b.demo else "No AI is connected yet.")}</p></div>
+<button class="link" id="newchat" hidden>New chat</button><button class="link only-small" id="closechat">Close</button></div>
+<div class="log" id="log" role="log" aria-live="polite"></div>
+<form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"></textarea>
+<button class="go" id="send">Send</button></form></aside></div>
+<button class="go openchat only-small" id="openchat">Ask the AI</button>
+<script src="/app.js"></script></body></html>'''
+
+
+# ---------- home ----------
+
+def goal_card(b):
+    g = b.goal()
+    form = goal_form(b, g)
+    if not g:
+        return f'''<section class="card goal"><h2>What is the one number you want to grow?</h2>
+<p class="soft">Every suggestion is then shown as a step towards it.</p><button class="go" data-open="goalform">Set your goal</button></section>{form}'''
+    full = max(g["target"], g["now"], 1e-9)
+    top = next((x for x in b.briefs if x["group"] == "suggested"), None)
+    sh = b.share(top) if top else None
+    step = max(0, min(sh["mid"], full - g["now"])) if sh else 0
+    note = f'<p class="note">{esc(g["note"])}</p>' if g.get("note") else ""
+    reached = g["gap"] <= 0
+    legend = (f'<span class="lg g"></span>Now <span class="lg a"></span>{esc(top["id"])} alone, best guess {num(sh["mid"], True)}' if step else "Now")
+    return f'''<section class="card goal"><div class="gh"><div><h2>Goal: {num(g["target"])} {esc(g["metric"])}<span> by {esc(nice_date(g["by"]))}</span></h2></div>
+<button class="link" data-open="goalform">Edit goal</button></div>
+<div class="bar" role="img" aria-label="{num(g["now"])} now, goal {num(g["target"])}"><i class="now" style="width:{g["now"] / full:.2%}"></i><i class="next" style="width:{step / full:.2%}"></i></div>
+<div class="gl"><span><b>{num(g["now"])}</b> now</span><span>{"Goal reached. Set the next one." if reached else f"<b>{num(g['gap'])}</b> to go"}</span></div>
+<div class="legend">{legend}</div>{note}</section>{form}'''
+
+
+def nice_date(s):
+    try:
+        return brain.dt.date.fromisoformat(s).strftime("%-d %B %Y")
+    except ValueError:
+        return s
+
+
+def goal_form(b, g):
+    g = g or {"metric": "orders a week", "now": b.orders_now() or "", "target": "", "by": "", "per_order": 1, "note": ""}
+    f = lambda n, label, typ, hint="", extra="": f'<label>{label}<input name="{n}" type="{typ}" value="{esc(g.get(n, ""))}" {extra}>{f"<small>{hint}</small>" if hint else ""}</label>'
+    return f'''<dialog id="goalform"><form method="dialog" data-goal><h2>Your goal</h2>
+{f("metric", "What do you want to grow?", "text", "A weekly number, like orders a week", "required maxlength=60")}
+<div class="pair">{f("now", "Today", "number", "", "required step=any min=0")}{f("target", "Goal", "number", "", "required step=any min=0")}</div>
+{f("by", "By when", "date", "", "required")}
+{f("per_order", "What one extra order adds to it", "number", "1 if you count orders. If you count money, the value of one order.", "required step=any min=0")}
+<label>What else should the AI know? <small>Optional. Rules, limits, how you want to get there.</small><textarea name="note" rows="3" maxlength="600">{esc(g.get("note", ""))}</textarea></label>
+<p class="err" role="alert"></p><div class="acts"><button class="go" value="save">Save goal</button><button class="plain" value="cancel" formnovalidate>Cancel</button></div></form></dialog>'''
 
 
 def chip(d):
-    s = (d or {}).get("status", "waiting")
-    cls = {"approved": "ok", "rejected": "alert"}.get(s, "watch")
-    return f'<span class="stat {cls}"><span class="dt"></span>{esc(s.capitalize())}</span>'
+    s = (d or {}).get("status")
+    return f'<span class="stat {"ok" if s == "approved" else "off"}">{"Approved" if s == "approved" else "Rejected"}</span>' if s else ""
 
 
-def buttons(b, n):
-    return (f'<div class="acts"><button class="pill go" data-decide="approved" data-id="{esc(b["id"])}">Approve</button>'
-            f'<button class="pill no" data-decide="rejected" data-id="{esc(b["id"])}">Reject</button>'
-            + (f'<button class="pill ghost" data-copy="p{n}">Copy for your AI</button><pre class="hidden" id="p{n}">{esc(ai_prompt(b))}</pre>' if n else "")
-            + "</div>")
+def decide(b, d):
+    s, i = (d or {}).get("status"), esc(b["id"])
+    if s:
+        return f'<button class="plain" data-decide="waiting" data-id="{i}">Undo {"approval" if s == "approved" else "rejection"}</button>'
+    return f'<button class="plain" data-decide="approved" data-id="{i}">Approve</button><button class="plain" data-decide="rejected" data-id="{i}">Reject</button>'
 
 
-def render(briefs, decisions, meta):
-    ok = [b for b in briefs if not set_aside(b)]
-    aside = [b for b in briefs if set_aside(b)]
-    status = [(decisions.get(b["id"]) or {}).get("status") for b in briefs]
-    counts = [(len(ok), "ranked", "ok"), (status.count("approved"), "approved", "ok"),
-              (status.count("rejected"), "rejected", "alert"), (len(aside), "set aside", "watch")]
-    top = "".join(f'''<div class="tile brief"><div class="bh"><div class="rk">{n}</div><div class="grow">
-<div class="tname">{esc(b["title"])}</div><div class="tmeta">{esc(b["id"])} &middot; {esc(b["surface"])} page &middot; traffic: {esc(b["segment"])}</div></div>
-{chip(decisions.get(b["id"]))}</div>{side_by_side(b)}{buttons(b, n)}</div>''' for n, b in enumerate(ok[:5], 1))
-    rest = "".join(f'''<div class="row"><span class="n">{n}</span><span class="grow">{esc(b["title"])} <span class="tmeta">{esc(b["surface"])}, {esc(b["segment"])}</span></span>
-<span class="n">{orders(b["estimate"]["extra_orders_week"][1] if b["estimate"]["extra_orders_week"] else None)} orders/wk</span>{chip(decisions.get(b["id"]))}{buttons(b, 0)}</div>'''
-                   for n, b in enumerate(ok[5:], 6))
-    side = "".join(f'<div class="row"><span class="grow">{esc(b["title"])} <span class="tmeta">{esc(b["id"])}</span></span>'
-                   f'<span class="tmeta">{esc(reason(b))}</span></div>' for b in aside)
-    sec = lambda t, inner: f'<div class="sec"><div class="sec-h"><span class="t">{t}</span><span class="ln"></span></div>{inner}</div>'
-    return (head() + f'''<div class="head"><div><span class="eyebrow">Experiment Proposer</span><h1>This week's briefs</h1>
-<div class="sub">Ranked from your past tests. Evidence is measured, the estimate is a guess. Nothing runs until you approve it.</div></div>
-<div class="asof">source <b>{esc(meta["source"])}</b><br>judge <b>{esc(meta["judge"])}</b><br>ranked <b>{esc(meta["run_at"])}</b><br>
-<button class="pill ghost" id="runnow">Run again</button></div></div>
-<div class="shell"><div class="summary"><div class="counts">''' + "".join(
-        f'<div class="count"><div class="n"><span class="d {c}"></span>{v}</div><div class="l">{esc(lab)}</div></div>' for v, lab, c in counts)
-        + "</div></div></div>" + sec("Top 5", top or '<div class="tile">Nothing to rank.</div>')
-        + (sec("The rest of the backlog", rest) if rest else "") + (sec("Set aside", side) if side else "")
-        + "<footer>Evidence numbers are copied from your CSVs: lift and 95% interval from each test's counts, reach and conversion "
-          "from reach.csv. The estimate pools related past tests and pulls them toward zero; how well that works is measured in "
-          "METHODOLOGY.md. Display font: Bricolage Grotesque, SIL Open Font License (assets/OFL-Bricolage-Grotesque.txt).</footer>"
-        + f"</div><script>{JS}</script></body></html>")
+def facts(br, b):
+    """The guess in three numbers."""
+    eo, sh, g = b["estimate"]["extra_orders_week"], br.share(b), br.goal()
+    out = [(num(eo[1], True), "orders a week, best guess", f"{num(eo[0], True)} to {num(eo[2], True)} in 8 of 10 cases")] if eo else []
+    if sh:
+        out.append((f"{max(0, sh['gap_share']):.0%}", "of the way to the goal", f"{num(sh['mid'], True)} of the {num(g['gap'])} to go"))
+    out.append((f"{weeks(b)} week{'s' * (weeks(b) != 1)}", "to test", "to see a change of 5% or more"))
+    return '<dl class="facts">' + "".join(f"<div><dt>{l}</dt><dd>{v}</dd><small>{s}</small></div>" for v, l, s in out) + "</dl>"
+
+
+def doc_note(br, b):
+    r = br.review.get(b["id"])
+    if not r:
+        return ""
+    return f'<div class="doc {r["fit"]}"><b>{"Your documents speak against it" if r["fit"] == "against" else "Your documents support it"}</b> {esc(r["note"])} <small>From {esc(r["title"])}</small></div>'
+
+
+def row(br, b, d, opened=False):
+    eo = b["estimate"]["extra_orders_week"]
+    warn = '<span class="stat watch">Check first</span>' if (br.review.get(b["id"]) or {}).get("fit") == "against" else ""
+    inner = f'<p class="why">{esc(reason(b))} <span class="soft">{esc(rests_on(b) + twin_note(br, b)) if not (b["duplicate_of"] or b["shipped"]) else ""}</span></p>'
+    return f'''<details class="row" id="{esc(b["id"])}"{" open" if opened else ""}><summary><span class="rk">{b["rank"]}</span>
+<span class="rt"><span class="tname">{esc(b["title"])}</span><span class="tmeta">{esc(b["id"])} · {esc(who(b))}</span></span>
+<span class="chips">{warn}{chip(d)}</span><span class="rn">{f"{num(eo[1], True)}<small>orders a week</small>" if eo and b["group"] != "done" else ""}</span><span class="cv" aria-hidden="true"></span></summary>
+<div class="in">{inner}{facts(br, b) if b["group"] != "done" else ""}{doc_note(br, b)}
+<div class="acts"><a class="go" href="/experiment/{esc(b["id"])}">More details</a>{decide(b, d) if b["group"] != "done" else ""}</div></div></details>'''
+
+
+def home(br, busy=False):
+    d = br.decisions()
+    ok = [b for b in br.briefs if b["group"] == "suggested"]
+    first = next((b["id"] for b in ok if b["id"] not in d), None)
+    lst = "".join(row(br, b, d.get(b["id"]), b["id"] == first) for b in ok)
+    if not br.briefs:
+        lst = f'''<div class="card empty"><h3>No ideas to rank yet</h3><p>Read so far: {len(br.w["experiments"])} past tests, {len(br.unplaced)} ideas, {len(br.docs)} document parts. An idea is ranked when its page has past tests or known traffic.</p>
+<a class="go" href="/connections">Connect your data</a></div>'''
+    elif not ok:
+        lst = '<div class="card empty"><h3>Nothing looks like a win right now</h3><p>Your past tests speak against every idea below. Ask the AI for a new one.</p></div>'
+    rest = "".join(f'<details class="grp"><summary>{t} <span>{len(rows)}</span><small>{s}</small><i class="cv" aria-hidden="true"></i></summary>{"".join(row(br, b, d.get(b["id"])) for b in rows)}</details>'
+                   for g, t, s in GROUPS if (rows := [b for b in br.briefs if b["group"] == g]))
+    if br.unplaced:
+        rest += (f'<details class="grp"><summary>Cannot rank yet <span>{len(br.unplaced)}</span><small>These have no page, or their page has no past tests or traffic numbers. A label like page:cart on the ticket sets the page.</small><i class="cv" aria-hidden="true"></i></summary><ul class="plainlist">'
+                 + "".join(f"<li>{esc(u['id'])} {esc(u['title'])}</li>" for u in br.unplaced[:100]) + "</ul></details>")
+    by = "simple rules" if br.judge == "rules" else "your past tests"
+    body = f'''<h1>What to test next</h1>{problems(br)}{goal_card(br)}
+<div class="lh"><h2>Suggested experiments</h2><span class="soft">Ranked by {by}. The numbers are guesses.</span><button class="link" data-run>Rank again</button></div>
+<div class="list">{lst}</div>{rest}'''
+    return shell(br, "What to test next", "/", body, busy=busy)
+
+
+def problems(br):
+    return "".join(f'<div class="problem" role="alert">{esc(e)} <a href="/connections">Open Connections</a></div>' for e in br.errors)
+
+
+# ---------- one experiment ----------
+
+def forest(b):
+    """Every related past test as a dot with its 95% range, and the guess under them."""
+    tests, es = b["evidence"]["tests"][:8], b["estimate"]
+    rows = [(t["id"], f"{t['title']} ({t['surface']} page)", t["lift"], t["ci_low"], t["ci_high"], False) for t in tests] + ([(b["id"], "The guess for this idea", es["lift"][1], es["lift"][0], es["lift"][2], True)] if es["lift"] else [])
+    lo, hi = min(min(r[3] for r in rows), -.02), max(max(r[4] for r in rows), .02)
+    pad = (hi - lo) * .06
+    lo, hi, w, top, rh = lo - pad, hi + pad, 640, 26, 46
+    x = lambda v: round(8 + (v - lo) / (hi - lo) * (w - 16), 1)
+    step = next(s for s in (.02, .05, .1, .2, .5, 1, 5) if (hi - lo) / s <= 7)
+    ticks = [k * step for k in range(math.ceil(lo / step), math.floor(hi / step) + 1)]
+    h = top + rh * len(rows) + 4
+    out = [f'<line x1="{x(t)}" y1="{top - 6}" x2="{x(t)}" y2="{h}" class="{"z" if abs(t) < 1e-9 else "tk"}"/><text x="{x(t)}" y="12" class="tx" text-anchor="{"start" if x(t) < 20 else "end" if x(t) > w - 20 else "middle"}">{"no change" if abs(t) < 1e-9 else pc(t, 0)}</text>' for t in ticks]
+    for n, (i, title, m, a, z, guess) in enumerate(rows):
+        y = top + rh * n + 32
+        out.append(f'<text x="8" y="{y - 14}" class="lb">{esc(i)} {esc(title if len(title) < 62 else title[:60] + "...")}</text><line x1="{x(a)}" y1="{y}" x2="{x(z)}" y2="{y}" class="{"gs" if guess else "ci"}"/><circle cx="{x(m)}" cy="{y}" r="5.5" class="{"gd" if guess else "cd"}"/>')
+    label = "; ".join(f"{i} {pc(m)} ({pc(a)} to {pc(z)})" for i, _, m, a, z, _ in rows)
+    return f'<svg class="forest" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">{"".join(out)}</svg>'
+
+
+def detail(br, b):
+    d, g, sh = br.decisions().get(b["id"]), br.goal(), br.share(b)
+    ev, es, i = b["evidence"], b["estimate"], esc(b["id"])
+    eo, tests = es["extra_orders_week"], ev["tests"]
+    status = {"done": f'<div class="problem">{esc(reason(b))}</div>', "too_small": '<div class="problem">Too few visitors: this test would need more than 8 weeks to show a 5% change.</div>',
+              "unknown": '<div class="problem">No past test is like this one, so there is no real guess. The range is wide in both directions.</div>',
+              "not_now": '<div class="problem">Not suggested now: similar tests lost here, so the best guess is a loss.</div>'}.get(b["group"], "")
+    table = "".join(f'<tr><td>{esc(t["id"])}</td><td>{esc(t["title"])}<small>{esc(t["surface"])} page, {"all visitors" if t["segment"] == "all" else esc(t["segment"])}</small></td>'
+                    f'<td class="n">{pc(t["lift"])}<small>{pc(t["ci_low"])} to {pc(t["ci_high"])}</small></td><td>{verdict(t).capitalize()}</td></tr>' for t in tests)
+    past = (f'{forest(b)}<p class="cap">Blue is measured: the dot is the result, the line its 95% range. Amber is the guess for this idea, with its 80% range.</p>'
+            f'<details class="more"><summary>See the numbers</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Change</th><th class="n">Lift</th><th>Result</th></tr></thead><tbody>{table}</tbody></table></div></details>'
+            if tests else "<p>No past test is like this one. The guess starts at no change, with a wide range.</p>")
+    if sh:
+        left = f"{max(0, sh['gap_share']):.0%} of the {num(g['gap'])} still missing" if sh["mid"] > 0 else "no step forward at the best guess"
+        goal = f'''<div class="steps"><div><small>Now</small><b>{num(g["now"])}</b></div><div class="gz"><small>With this change, best guess</small><b>{num(g["now"] + sh["mid"])}</b><small>between {num(g["now"] + sh["low"])} and {num(g["now"] + sh["high"])}</small></div>
+<div><small>Goal, {esc(nice_date(g["by"]))}</small><b>{num(g["target"])}</b></div></div><p>That is {left}, in {esc(g["metric"])}.
+{"The low end is below today: it could also cost orders. That is why you test before you ship." if sh["low"] < 0 else ""} Do not add up the guesses of several ideas. Ideas that work the same way overlap.</p>'''
+    elif eo:
+        goal = f'''<p>{num(eo[1], True)} orders a week at the best guess, between {num(eo[0], True)} and {num(eo[2], True)}.</p>''' + ("" if g else '<a class="plain" href="/">Set a goal to see how far this gets you</a>')
+    else:
+        goal = "<p>No guess for this one.</p>"
+    r = br.review.get(b["id"])
+    docs = (f'<div class="doc {r["fit"]}"><b>{"Speaks against it" if r["fit"] == "against" else "Supports it"}</b> {esc(r["note"])}<blockquote>{esc(r["quote"])}</blockquote><small>{esc(r["title"])}</small></div>' if r else
+            '<p class="soft">The AI found nothing in your documents for or against this idea.</p>' if br.docs and br.judge != "rules" else '<p class="soft">Not checked against documents yet. <a href="/connections">Add decks, pages or notes</a></p>')
+    against, said = bool(r and r["fit"] == "against"), f'<section class="card"><h2>What your documents say</h2>{docs}</section>'
+    visitors = round(ev["weekly_sessions"] * weeks(b))
+    small = (f'<p>The best guess is a change of {pc(es["lift"][1])}. If that is exactly right, this test has about a {clear_chance(b):.0%} chance to show a clear win. '
+             f'"Too close to call" would not mean the idea is bad.</p>' if b["group"] == "suggested" else "")
+    watch = "<li>Watch what the warning above is about too. The order count alone will not show that harm.</li>" if against else ""
+    plan = f'''<ol class="plan"><li>Show the change to half of the visitors, the old page to the other half.</li><li>Count how many buy. Now {ev["conversion"]:.1%} of visits to this page end in an order.</li>
+<li>Run it for {weeks(b)} week{"s" * (weeks(b) != 1)}, about {visitors:,} visits. That is enough to see a 5% change.</li>{watch}<li>Do not stop early because it looks good or bad.</li></ol>{small}'''
+    body = f'''<a class="back" href="/#{i}">All experiments</a><h1>{esc(b["title"])}</h1><p class="sub">{i} · {esc(who(b))} {chip(d)}</p>{status}
+<div class="acts top-acts">{(decide(b, d) if against else decide_big(b, d)) if b["group"] != "done" else ""}<button class="plain" data-copy="brief">Copy for your AI</button><pre id="brief" hidden>{esc(ai_prompt(b, g))}</pre>{'<p class="soft">Approve only notes your decision here. It starts nothing and tells nobody.</p>' if b["group"] != "done" and not d else ""}</div>
+{said if against else ""}<section class="card"><h2>Why this one</h2><p>{esc((es["why"] or rests_on(b)) + twin_note(br, b))}</p>{past}</section>
+<section class="card"><h2>What it could do for the goal</h2>{goal}</section>
+{"" if against else said}
+{f'<section class="card"><h2>How to test it</h2>{plan}</section>' if b["group"] != "done" else ""}
+<p class="foot">{ev["weekly_sessions"]:,.0f} visits reach this page in an average week. The guess averages the related tests and pulls them towards zero, because one test alone is often lucky.</p>'''
+    return shell(br, b["title"], "", body, about=b["id"])
+
+
+def decide_big(b, d):
+    s = decide(b, d)
+    return s if d else s.replace('class="plain"', 'class="go"', 1)
+
+
+# ---------- connections ----------
+
+FORMS = {
+    "growthbook": ("GrowthBook", "Past tests and their results", [("url", "Address", "https://api.growthbook.io", "Change it only if you host GrowthBook yourself"), ("metric", "Main metric", "", "Optional: name or id. Empty uses each test's first goal")],
+                   "Tag tests with page:cart (and audience:email) so the app knows where they ran."),
+    "jira": ("Jira", "Ideas waiting in your backlog", [("url", "Address", "", "https://your-team.atlassian.net"), ("email", "Your Atlassian email", "", ""), ("jql", "Which tickets", "", "JQL, for example: labels = experiment-idea AND statusCategory != Done")],
+             "Label tickets with page:cart so they can be ranked."),
+    "confluence": ("Confluence", "Strategy, research and rules", [("url", "Address", "", "https://your-team.atlassian.net"), ("email", "Your Atlassian email", "", ""), ("space", "Space key", "", "The short code in the space's address, for example GROWTH")], "Every page of that space becomes searchable."),
+}
+
+
+def connections(br, busy=False):
+    src, av = br.cfg["sources"], agent.available()
+    files = sorted(os.listdir(brain.home("files"))) if os.path.isdir(brain.home("files")) else []
+    flist = "".join(f'<li>{esc(f)} <button class="link" data-remove="{esc(f)}" aria-label="Remove {esc(f)}">Remove</button></li>' for f in files)
+    cards = f'''<div class="src" id="files"><div class="sh"><div><h3>Files</h3><p>Decks, docs, PDFs, notes, or a CSV of past tests or ideas. No setup needed</p></div>{state(bool(files), f"{len(files)} added")}</div>
+<ul class="plainlist">{flist}</ul><label class="plain file">Add files<input type="file" multiple accept=".pptx,.docx,.pdf,.md,.txt,.csv" data-upload></label><p class="err" role="alert"></p></div>'''
+    db = src.get("database", {}).get("target", "")
+    tables = [n for n, _ in br.db.schema if n not in ("ideas", "past_tests", "releases", "reach", "suggestions")]
+    cards += source_card("database", "Database", "Your AI writes SQL on it. It can only read.",
+                         f"{len(tables)} table{'s' * (len(tables) != 1)}: {', '.join(tables[:6])}" if db and br.db_ok else "", bool(db and br.db_ok),
+                         [("target", "Address", db, "postgresql://reader@host/shop, or a path to a DuckDB or SQLite file, or a folder of CSV files")],
+                         "Use a login that can only read. For Postgres, set the password as PGPASSWORD before you start the app.", None)
+    for n, (title, what, fields, tip) in FORMS.items():
+        got, cfg = br.synced.get(n), src.get(n, {})
+        count = ", ".join(f"{len(got.get(k) or [])} {w}" for k, w in (("experiments", "past tests"), ("ideas", "ideas"), ("docs", "documents")) if got.get(k)) if got else ""
+        cards += source_card(n, title, what, f"{count or 'Nothing found'}, read {got['at']}. {got.get('note', '')}" if got else "", bool(got),
+                             [(f, l, cfg.get(f, v), h) for f, l, v, h in fields], tip, sources.TOKENS[n])
+    cur = br.cfg.get("ai", "auto")
+    opts = [("auto", "Choose for me", "Claude Code if it is on this computer, else an API key from your environment", True)] + [
+        (k, AIS_LABEL[k], AIS_HINT[k], av[k]) for k in agent.AIS]
+    radios = "".join(f'<label class="opt"><input type="radio" name="ai" value="{k}"{" checked" if k == cur else ""}{"" if ok else " disabled"}><span><b>{t}</b><small>{h if ok else "Not found on this computer. " + h}</small></span></label>' for k, t, h, ok in opts)
+    cmd = f"claude mcp add experiments -- {shq(sys.executable)} {shq(os.path.join(HERE, 'mcp_server.py'))}"
+    other = json.dumps({"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}, indent=1)
+    body = f'''<h1>Connections</h1><p class="sub">Everything is read, nothing is changed. Copies stay on this computer. To answer, the AI you pick is sent your question, the idea list and whatever rows or passages it looks up.</p>{problems(br)}
+<h2 class="bandh">Your data</h2>{'<p class="soft">The demo shop steps aside as soon as you connect something of your own.</p>' if br.demo else ""}<p class="soft">The others need an address and a token once. Your developer or your AI agent can do it in a few minutes.</p><div class="srcs">{cards}</div>
+<h2 class="bandh">The AI that answers here</h2><fieldset class="card opts"><legend class="sr">The AI that answers here</legend>{radios}</fieldset>
+<h2 class="bandh">Ask from your own AI chat</h2><section class="card"><p>Your AI agent gets the same tools as the chat here: suggestions, past tests, SQL, documents, the goal. For Claude Code, run this once:</p>
+<div class="code"><code id="mcp">{esc(cmd)}</code><button class="plain" data-copy="mcp">Copy</button></div>
+<details class="more"><summary>Cursor, Claude Desktop and others</summary><div class="code"><pre id="mcpj">{esc(other)}</pre><button class="plain" data-copy="mcpj">Copy</button></div></details></section>'''
+    return shell(br, "Connections", "/connections", body, busy=busy)
+
+
+AIS_LABEL = {"claude-code": "Claude Code", "anthropic": "Anthropic API", "deepseek": "DeepSeek API"}
+AIS_HINT = {"claude-code": "Uses your own Claude plan, no API key. What it reads goes to Anthropic", "anthropic": "Needs ANTHROPIC_API_KEY. What it reads goes to Anthropic. Costs a few cents per answer, stops at $2 unless you change it",
+            "deepseek": "Needs DEEPSEEK_API_KEY. What it reads goes to DeepSeek. Billed per answer, stops at $2 unless you change it"}
+
+
+def shq(s):
+    return s if re.fullmatch(r"[\w@%+=:,./-]+", s) else "'" + s.replace("'", "'\\''") + "'"
+
+
+def state(on, text):
+    return f'<span class="stat ok">{esc(text)}</span>' if on else ""
+
+
+def source_card(n, title, what, got, on, fields, tip, tok):
+    inputs = "".join(f'<label>{l}<input name="{f}" value="{esc(v)}" placeholder="{esc(h)}" {"" if f == "metric" else "required"} autocomplete="off" spellcheck="false"></label>' for f, l, v, h in fields)
+    token = f'<p class="tok">Save your token once in the Terminal. It asks for the token and keeps it in your Mac\'s Keychain, or set {tok} yourself.</p><div class="code"><code id="t-{n}">security add-generic-password -U -s experiment-proposer -a {tok} -w</code><button type="button" class="plain" data-copy="t-{n}">Copy</button></div>' if tok else ""
+    off = f'<button type="button" class="plain" data-disconnect="{n}">Disconnect</button>' if on or fields[0][2] and n == "database" else ""
+    return f'''<div class="src"><div class="sh"><div><h3>{title}</h3><p>{what}</p></div>{state(on, "Connected")}</div>{f'<p class="got">{esc(got)}</p>' if got else ""}
+<details class="more"><summary>{"Change or read again" if on else f"Connect {title}"}</summary><form data-source="{n}">{inputs}<p class="soft">{esc(tip)}</p>{token}<p class="err" role="alert"></p>
+<div class="acts"><button class="go">{"Read again" if on else "Connect"}</button>{off}</div></form></details></div>'''

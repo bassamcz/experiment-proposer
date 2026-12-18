@@ -111,3 +111,20 @@ grid is in `results/tune-grid.txt`.
 - thelook's traffic is small (about 2,400 item-page sessions a week), so many past tests are noisy, and
   ideas for a single traffic source are mostly too small to test.
 - It ranks a backlog. It does not invent new ideas: there is no ground truth for that.
+
+## The app around the ranking (not part of the eval)
+
+- **Goal.** Share of the goal = best-guess extra orders a week x what one order adds, over what is still missing.
+  Guesses of several ideas are never added up, because ideas that pull the same lever overlap.
+- **Reach without a reach table.** A page's traffic is the average weekly users of its own past tests, and its
+  conversion is their control groups pooled. That is too low if tests ran on part of the traffic.
+- **Chance of a clear win.** Normal approximation: the planned weeks, the best-guess lift, a two-sided 5% test.
+  A test compares it with 20,000 simulated experiments.
+- **Documents.** One AI call says which passages speak for or against an idea. A note is shown only if its quote is
+  in the passage it names. That proves the quote, not the reading of it. It does not change the ranking.
+- **New ideas from the chat.** The AI picks the related past tests, `size_idea` runs the same math as the ranking.
+  Whether ideas invented by the AI are any good was not measured.
+- **Demo.** `demo/database` is thelook_ecommerce added up per week (`build_demo_db.py`). `demo/documents` and the
+  goal are invented to fit the simulated tests. "Now" in the demo goal is the mean of the last 8 full weeks, while
+  the guesses use the average week of the year, so they are on the careful side. `demo/replies.json` holds real
+  answers from Claude Sonnet through Claude Code.

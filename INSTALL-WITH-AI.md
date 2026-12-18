@@ -1,18 +1,18 @@
 # Install Experiment Proposer (instructions for your AI agent)
 
 You are a coding agent (Claude Code, Cursor, Gemini or similar) setting up Experiment Proposer for the
-person you are working with. At the end they have a local app that ranks their backlog of A/B test
-ideas every week into briefs they approve or reject. Nothing runs an experiment on its own.
+person you are working with. At the end they have a local app that ranks their A/B test ideas against
+one goal, a page per experiment, and a chat that knows their tests, documents and data.
 
 How to work:
 
 - Ask one short question at a time. Offer a sensible default so they can just say yes.
 - Do the technical work yourself. Never ask them to edit a file.
-- Their experiment data stays on this machine. With `judge: llm` the evidence pack (past test titles
-  and numbers, idea titles) is sent to the model provider: say so before you turn it on. Replies are
-  cached in `.proposer/llm_cache.json` (git ignores it), with a spend cap of `llm_budget_usd` per model.
-- API keys are secrets: read them from the environment or the OS keychain, never write them to a file,
-  never print them.
+- Copies of their data stay on this machine, in `.proposer/` (git ignores it). The AI that answers is
+  sent the idea list, past test numbers, and the rows and passages it looks up. Say so before you connect
+  anything private, and let them pick the AI.
+- Tokens and passwords are secrets. Never ask for one in the chat, never write one to a file, never print
+  one. They type it themselves into the Keychain command below, or set the environment variable.
 - Ask before you install a background job or anything outside this folder.
 
 ## 1. Install
@@ -32,20 +32,47 @@ tests and the eval. All tests must pass before you go on.
 
 ## 2. Ask these questions
 
-1. **Where are the past test results?** An experimentation tool export (GrowthBook, Optimizely,
-   Statsig, Eppo, a spreadsheet), or a warehouse table. You need per test: name, page, audience,
-   dates, users and conversions in each arm.
-2. **Where is the idea backlog?** A sheet, a ticket board export, a doc. Each idea needs a title and
-   the page it would change.
-3. **What changed on the site lately?** A changelog or release notes, so ideas already live are set aside.
-4. **What is the main conversion?** Default: a session that buys. Use the one their tests were judged on.
-5. **Rules or an LLM to judge relatedness?** Rules run offline. The LLM reads meaning (two differently
-   worded ideas that pull the same lever) and ranked about twice as well in the eval; see README,
-   "How we know the ranking is right". Default: llm, unless their data must not leave the machine.
+1. **What is the one number you want to grow, where is it now, where should it be, and by when?**
+   A weekly number. If it is money, also ask what one order is worth.
+2. **Where are the past test results?** GrowthBook, a warehouse table, or an export.
+3. **Where do ideas wait?** Jira, a sheet, a doc.
+4. **Where are strategy, rules and research written down?** Confluence, decks, PDFs, notes.
+5. **Which database may the AI read?** Ask for a login that can only read.
+6. **Which AI should answer?** Claude Code on this computer (their own plan, no key), the Anthropic API
+   or DeepSeek (needs a key, billed, stops at a budget).
 
-## 3. Shape the data
+## 3. Connect
 
-Write one folder (for example `my-data/`, outside the repo or listed in `.git/info/exclude`) with four CSV files:
+Start the app (step 5). The Connections page does all of this; you can also write `proposer.local.yaml`
+in this folder (git ignores it):
+
+```yaml
+data_dir: ""                     # or a folder with the four CSVs below
+documents_dir: /path/to/decks-and-notes
+ai: auto                         # claude-code, anthropic, deepseek
+sources:
+  growthbook: {url: "https://api.growthbook.io", metric: ""}
+  jira: {url: "https://team.atlassian.net", email: "person@example.com", jql: "labels = experiment-idea AND statusCategory != Done"}
+  confluence: {url: "https://team.atlassian.net", email: "person@example.com", space: "GROWTH"}
+  database:
+    target: "postgresql://reader@host/shop"     # or a DuckDB or SQLite file, or a folder of CSV or Parquet files
+    queries:                                     # optional: SELECTs that shape their tables into the four below
+      reach: "SELECT page AS surface, 'all' AS segment, visits AS weekly_sessions, rate AS conversion FROM db.public.weekly_pages"
+```
+
+Tokens: `GROWTHBOOK_API_KEY` and `ATLASSIAN_API_TOKEN` as environment variables, or in the macOS Keychain.
+The person runs this and types the token when asked:
+
+```bash
+security add-generic-password -U -s experiment-proposer -a GROWTHBOOK_API_KEY -w
+```
+
+Postgres: set `PGPASSWORD` in the environment, never in the address.
+
+Pages: past tests and ideas need to say which page they touch. In GrowthBook and Jira that is a tag or label
+like `page:cart`, and `audience:email` if it was not for everyone. Ideas without one are listed but not ranked.
+
+## 4. No GrowthBook or Jira? Four CSV files
 
 `experiments.csv`, one row per finished test:
 
@@ -62,44 +89,33 @@ Write one folder (for example `my-data/`, outside the repo or listed in `.git/in
 
 - `surface` is a page type in their words (for example cart, product, listing). Use the same words in all files.
 - `segment` is `all` or an audience (for example a traffic source). Every surface and segment used in
-  `experiments.csv` and `ideas.csv` needs a row in `reach.csv`.
+  `experiments.csv` and `ideas.csv` needs a row in `reach.csv`. Pages with past tests can leave it out: their own traffic is used.
 - `verdict` is `won`, `lost` or `inconclusive`, as the team called it.
-- If their data is in a warehouse, write the SQL that produces these shapes and save it next to the CSVs.
+- If their data is in a warehouse, write the SQL that produces these shapes into `queries` above.
 
-## 4. Write the config
+## 5. Start it and check it with them
 
-Write `proposer.local.yaml` in this folder (git ignores it). Each key replaces the one in `proposer.yaml`:
-
-```yaml
-data_dir: /path/to/my-data
-judge: rules            # or llm
-provider: anthropic     # for llm: anthropic (ANTHROPIC_API_KEY) or deepseek (DEEPSEEK_API_KEY)
-model: claude-sonnet-5-5
-run_every_days: 7
-```
-
-## 5. Test it and show them
-
-```bash
-.venv/bin/python proposer.py /path/to/my-data
-```
-
-It prints the ranking. An error names the missing file, column or reach row: fix the CSVs and run it
-again. Read the top 5 back to them and check the cited past tests make sense to them.
-
-Then the app. It runs until stopped, so tell them to start it in their own terminal:
+It runs until stopped, so tell them to start it in their own terminal:
 
 ```bash
 .venv/bin/python app.py        # then open http://127.0.0.1:8766
 ```
 
-Approve or reject on the page. "Copy for your AI" copies a brief as a prompt that asks for a test plan.
-`GET http://127.0.0.1:8766/api/briefs` returns the ranked briefs with decisions as JSON for any agent.
-For a weekly re-rank while the app is not running, offer a launchd job (macOS) or cron line that runs
-`proposer.py <data_dir> --out briefs.json`, and ask first.
+- Red lines at the top name what is missing: a file, a column, a token, a page label. Fix them.
+- Set the goal on the first page with them.
+- Read the first three suggestions back to them. Do the past tests each one rests on make sense?
+- Ask the chat one question whose answer they already know, and compare.
 
-## 6. Tell them what you set
+## 6. Connect their own AI chat
 
-In a few lines: where the four files come from, rules or LLM, and the command to start the app.
-Mention that the ranking was measured on simulated shops (README, "How we know the ranking is right"),
-that the estimate side is a guess with a range, and that nothing runs without their approval.
+```bash
+claude mcp add experiments -- "$PWD/.venv/bin/python" "$PWD/mcp_server.py"
+```
+
+For Cursor, Claude Desktop and others, the Connections page shows the JSON. It works without the app running.
+
+## 7. Tell them what you set
+
+In a few lines: what is connected, which AI answers and what it is sent, and the command to start the app.
+Say that the ranking was measured on simulated shops (README), that every effect shown is a guess with a
+range, and that approving only notes a decision: nothing starts on its own.

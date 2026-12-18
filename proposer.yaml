@@ -1,9 +1,12 @@
-# Experiment Proposer settings. Your own data: point data_dir at a folder with the four CSVs
-# (experiments, ideas, shipped, reach; see INSTALL-WITH-AI.md). Write overrides to proposer.local.yaml.
+# Experiment Proposer settings. The Connections page covers most of it. Your AI agent can write overrides
+# to proposer.local.yaml instead (see INSTALL-WITH-AI.md). Never put a token or password here.
 
-data_dir: worlds/holdout-101     # the demo: a simulated shop from the frozen test set
-judge: llm                       # llm (the demo reply is cached, no key needed) or rules (offline, weaker: see README)
-provider: anthropic              # for judge: llm. anthropic or deepseek
-model: claude-sonnet-5-5         # for judge: llm
-llm_budget_usd: 2.0              # for judge: llm on your own data, per model, counted from .proposer/llm_cache.json
-run_every_days: 7                # the app re-ranks on its own this often
+data_dir: worlds/holdout-101     # folder with experiments, ideas, shipped, reach CSVs. The default is the demo shop
+documents_dir: ""                # a folder of decks, docs, PDFs and notes to search
+ai: auto                         # auto, claude-code, anthropic or deepseek. auto never spends a key from your Keychain
+judge: llm                       # llm: the AI links ideas to past tests. rules: offline and weaker (see README)
+model: claude-sonnet-5-5         # only for ai: anthropic
+llm_budget_usd: 2.0              # API spend cap for judging your ideas, per model
+chat_budget_usd: 2.0             # API spend cap for the chat, per model
+run_every_days: 7                # the app reads the sources and ranks again this often
+sources: {}                      # database, growthbook, jira, confluence: set on the Connections page

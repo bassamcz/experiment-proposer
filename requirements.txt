@@ -3,3 +3,5 @@ numpy==2.5.5
 PyYAML==6.0.4
 anthropic==2.20.0
 pytest==9.0.2
+duckdb==2.0.1
+pypdf==7.4.1

@@ -14,8 +14,9 @@ CACHE = os.path.join(HERE, "results", "llm_cache.json")
 PROVIDER = os.environ.get("PROVIDER", "deepseek")
 MODEL = os.environ.get("MODEL") or {"deepseek": "deepseek-flash"}.get(PROVIDER, "claude-sonnet-5-5")
 # $ per million tokens (input, output), for the spend guard. DeepSeek is an upper bound, not its list price.
-PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "deepseek-flash": (1.0, 4.0)}
-BUDGETS = {"claude-sonnet-5-5": 0.60, "deepseek-flash": 0.30}  # eval, per model; the app sets its own (app.py)
+PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "deepseek-flash": (1.0, 4.0),
+          "claude-code": (0.0, 0.0)}  # your own Claude Code plan, no API bill
+BUDGETS = {"claude-sonnet-5-5": 0.60, "deepseek-flash": 0.30, "claude-code": 1.0}  # eval, per model; the app sets its own (app.py)
 
 PROMPT = """You help an online clothing shop pick its next A/B tests. Below is everything the shop has
 measured: past experiments with their observed lift on purchase conversion, the release log, the reach of
@@ -81,13 +82,24 @@ def judge(pack, live=os.environ.get("LIVE") == "1"):
             raise RuntimeError(f"spend guard: {MODEL} has used ${spent():.3f}, budget ${BUDGETS[MODEL]}")
         # DeepSeek without thinking (in Watchdog, thinking ran past 8000 tokens with no answer); Sonnet adaptive, low effort
         extra = {"thinking": {"type": "disabled"}} if PROVIDER == "deepseek" else {"output_config": {"effort": "low"}}
+        if PROVIDER == "claude-code":
+            import agent
+            return _parse(_save(key, agent.ask_claude_code(p), [0, 0]))
         msg = _client().messages.create(model=MODEL, max_tokens=16000, messages=[{"role": "user", "content": p}], **extra)
-        cache = _cache()  # re-read: another process may have written
-        cache[key] = {"model": MODEL, "text": "".join(b.text for b in msg.content if b.type == "text"),
-                      "usage": [msg.usage.input_tokens, msg.usage.output_tokens]}
-        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-        json.dump(cache, open(CACHE, "w"), indent=1)
-    text = cache[key]["text"]
+        return _parse(_save(key, "".join(b.text for b in msg.content if b.type == "text"),
+                            [msg.usage.input_tokens, msg.usage.output_tokens]))
+    return _parse(cache[key]["text"])
+
+
+def _save(key, text, usage):
+    cache = _cache()  # re-read: another process may have written
+    cache[key] = {"model": MODEL, "text": text, "usage": usage}
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    json.dump(cache, open(CACHE, "w"), indent=1)
+    return text
+
+
+def _parse(text):
     try:  # a reply that is not JSON counts as no answer for every idea, not as a crash
         return json.loads(text[text.index("["):text.rindex("]") + 1])
     except ValueError:
