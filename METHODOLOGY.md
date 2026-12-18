@@ -1,13 +1,14 @@
 # Methodology
 
-## What is real and what is simulated
+## What comes from public data and what we simulated
 
-Real: how many sessions reach each page and how many of them buy. `build_data.py` reads golden-mayor's
+Public data: how many sessions reach each page and how many of them buy. It is Google's sample store, a
+fictitious shop, so even this part is not a real business. `build_data.py` reads golden-mayor's
 DuckDB copy of `bigquery-public-data.thelook_ecommerce` events, 2025-12-01 to 2026-11-29 (52 weeks), and
 writes `data/reach.csv`: weekly sessions and purchase conversion per surface (category listing, item page,
 basket) and traffic source. The home page is left out: in thelook only sessions that buy reach it.
 
-Simulated: every experiment. thelook holds none, and its conversion is flat (about half of item-page
+Simulated by us: every experiment. thelook holds none, and its conversion is flat (about half of item-page
 sessions buy, whatever the source), so no effect can be measured from it. The effects below are drawn
 from a fixed random seed. The numbers in this repo say how well a proposer ranks ideas in shops built
 this way, not in a real shop.
@@ -23,7 +24,7 @@ existed. Each shop:
 - Every lever gets a true relative effect on purchase conversion, normal with sd 6%. Every idea adds its
   own normal noise, sd 1.5%. All levers share one distribution, so knowing what usually works in other
   shops does not help; only this shop's history does.
-- 22 ideas were tested: 2 to 6 weeks, users split 50/50 from the real weekly reach of the surface and
+- 22 ideas were tested: 2 to 6 weeks, users split 50/50 from the weekly thelook reach of the surface and
   traffic source, orders drawn binomially, verdict by a two-sided z test at 5%. Winners went into the
   release log.
 - The backlog holds the 18 untested ideas plus traps: up to 2 reworded duplicates of past tests that

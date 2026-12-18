@@ -58,7 +58,7 @@ def overview(b):
 def table_notes(b):
     own = "past_tests.lift, ci_low and ci_high are relative changes in conversion (0.05 = +5%). reach holds an average week. suggestions is the ranked list."
     if b.demo:
-        own += (" weekly_funnel and weekly_sales are real public data (thelook_ecommerce), weeks start on the date shown, 2025-12-01 to 2026-11-29."
+        own += (" weekly_funnel and weekly_sales are thelook_ecommerce, Google's public sample store (a fictitious shop), weeks start on the date shown, 2025-12-01 to 2026-11-29."
                 " A session is counted once per page it reached, so never add pages together; sessions with page 'product' that ordered are all orders."
                 " past_tests are simulated. The shop grew all year, so the latest weeks are above the average week in reach.")
     return own

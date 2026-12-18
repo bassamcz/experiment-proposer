@@ -114,7 +114,7 @@ def shell(b, title, here, body, about=None, busy=False):
             if about else ["What should we test next, and how far does it get us to the goal?", "Which page loses the most buyers?", "What did we learn from the tests that lost?"],
             "about": about}
     nav = "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{t}</a>' for u, t in (("/", "Experiments"), ("/connections", "Connections")))
-    note = '<div class="strip">Demo shop, so you can try it. The visits and orders are real public data. The past tests and documents are invented. <a href="/connections">Connect your own</a></div>' if b.demo else ""
+    note = '<div class="strip">Demo shop, so you can try it. Visits and orders come from a public sample store by Google. The past tests and documents are invented. <a href="/connections">Connect your own</a></div>' if b.demo else ""
     wait = '<div class="strip wait" id="busy" role="status"><span class="spin"></span>Your AI is reading your ideas and documents. This list stays as it is until you reload.</div>' if busy else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Experiment Proposer</title><link rel="icon" href="data:,">
@@ -341,7 +341,7 @@ def connections(br, busy=False):
     cmd = f"claude mcp add experiments -- {shq(sys.executable)} {shq(os.path.join(HERE, 'mcp_server.py'))}"
     other = json.dumps({"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}, indent=1)
     body = f'''<h1>Connections</h1><p class="sub">Everything is read, nothing is changed. Copies stay on this computer. To answer, the AI you pick is sent your question, the idea list and whatever rows or passages it looks up.</p>{problems(br)}
-<h2 class="bandh">Your data</h2>{'<p class="soft">The demo shop steps aside as soon as you connect something of your own.</p>' if br.demo else ""}<p class="soft">The others need an address and a token once. Your developer or your AI agent can do it in a few minutes.</p><div class="srcs">{cards}</div>
+<h2 class="bandh">Your data</h2>{'<p class="soft">The demo shop steps aside as soon as you connect something of your own.</p>' if br.demo else ""}<p class="soft">Files work right away. The others need an address and a token once. Your developer or your AI agent can do it in a few minutes.</p><div class="srcs">{cards}</div>
 <h2 class="bandh">The AI that answers here</h2><fieldset class="card opts"><legend class="sr">The AI that answers here</legend>{radios}</fieldset>
 <h2 class="bandh">Ask from your own AI chat</h2><section class="card"><p>Your AI agent gets the same tools as the chat here: suggestions, past tests, SQL, documents, the goal. For Claude Code, run this once:</p>
 <div class="code"><code id="mcp">{esc(cmd)}</code><button class="plain" data-copy="mcp">Copy</button></div>

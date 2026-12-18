@@ -2,7 +2,7 @@
 
   python build_demo_db.py /path/to/thelook.duckdb
 
-These are the tables the demo chat can query with SQL. Real public data, added up per week; nothing simulated.
+These are the tables the demo chat can query with SQL. Google's public sample store (a fictitious shop), added up per week; we changed nothing else.
 Same 52 weeks and the same definitions as build_data.py.
 """
 import os

@@ -16,7 +16,7 @@
 
 <h2 align="center">What it does</h2>
 
-<p align="center"><i>The demo shop below has real public traffic and orders. Its past tests and documents are invented.</i></p>
+<p align="center"><i>The demo shop below uses the visits and orders of Google's public sample store, which is made up too. We invented its past tests and documents.</i></p>
 
 <p align="center"><img src="docs/app/home.png" alt="The list of suggested experiments under the goal of 2,400 orders a week, with the first one open and the chat on the right" width="100%"></p>
 <p align="center"><b>What to test next.</b> Set one goal. Every idea is a step towards it, with a short reason, a guess with its range, and how long the test takes.</p>
@@ -57,7 +57,7 @@ Set up Experiment Proposer for my tests: https://github.com/bassamcz/experiment-
 
 <h2 align="center">How we know the ranking is right</h2>
 
-<p align="center">We built 16 simulated shops on the real weekly traffic of Google's public <code>thelook_ecommerce</code> store. Each has a hidden true effect for 10 levers (social proof, urgency, checkout friction and so on), 22 past tests drawn with the noise their traffic gives, and a backlog with traps: ideas already tested in other words, and one already live. The shops and the LLM prompt were frozen in the first commit, before any ranking code. The rules were tuned on 6 shops; the 10 below were run once.</p>
+<p align="center">We built 16 simulated shops on the weekly traffic of Google's public sample store, <code>thelook_ecommerce</code> (a made-up shop). Each has a hidden true effect for 10 levers (social proof, urgency, checkout friction and so on), 22 past tests drawn with the noise their traffic gives, and a backlog with traps: ideas already tested in other words, and one already live. The shops and the LLM prompt were frozen in the first commit, before any ranking code. The rules were tuned on 6 shops; the 10 below were run once.</p>
 
 <p align="center"><img src="docs/results.svg" alt="Holdout results: Claude Sonnet 5.5 picks with code estimates 69%, DeepSeek V4 Flash 68%, rules 34%, random order 31%" width="100%"></p>
 

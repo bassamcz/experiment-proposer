@@ -9,7 +9,7 @@ Grain: surface (the page type a session reached) x segment (traffic source, plus
   weekly_sessions  sessions that reached the surface, per week, over 52 weeks
   conversion       share of those sessions with a purchase event
 The home page is left out: in thelook only sessions that buy reach it (conversion 1.0).
-Only reach and conversion are real. thelook holds no experiments; effects are simulated in worlds.py.
+Only reach and conversion come from thelook, Google's fictitious sample store. It holds no experiments; effects are simulated in worlds.py.
 """
 import os
 import sys
