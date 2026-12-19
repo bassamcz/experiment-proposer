@@ -15,6 +15,7 @@ An answer is {"same": [ids], "close": [ids], "refused": [...]}. Ids are tests (E
 import json
 import os
 import random
+import re
 import sys
 
 import pandas as pd
@@ -97,11 +98,56 @@ def words(split):
     print(f"{split}: the true test comes first {sum(r == 1 for r in ranks)}/{n}, in the top 5 {sum(r <= 5 for r in ranks)}/{n}, shares no word {sum(r == 99 for r in ranks)}/{n}")
 
 
+KEPT = os.path.join(HERE, "results", "advise.json")
+
+
+def kept():
+    return json.load(open(KEPT)) if os.path.exists(KEPT) else {}
+
+
+def run(split):
+    """Ask every question that has no kept answer yet, through the same path as the app. Each shop gets its own data folder."""
+    import tempfile
+
+    import agent
+    import brain
+    brain.LOCAL = os.path.join(HERE, "none.yaml")
+    with tempfile.TemporaryDirectory() as tmp:
+        for q in questions(split):
+            saved = kept()
+            mine = saved.setdefault(split, {})
+            if q["id"] in mine:
+                continue
+            brain.HOME = os.path.join(tmp, q["world"])
+            os.makedirs(brain.HOME, exist_ok=True)
+            brain.write_json(brain.home("settings.json"), {"data_dir": os.path.join(HERE, "worlds", q["world"]), "documents_dir": "", "judge": "rules", "skip_database": True, "ai": "claude-code", "ai_tested": "claude-code"})
+            b, card, model, refused, asked, error = brain.Brain(), None, "", [], [], None
+            for e in agent.checked(agent.answer(b, [{"role": "user", "text": q["ask"]}], "claude-code", "claude-code", mode="advise"), "advise"):
+                if e["type"] == "step":
+                    asked.append({"tool": e["tool"], "input": e["input"] if e["tool"] in ("search_past", "run_sql", "search_documents") else None, "ok": e["ok"]})
+                    if not e["ok"] and e["tool"] == "advise" and re.search("No such source|Not in any document", str(e["result"])):
+                        refused.append(e["result"])
+                card = e["card"] if e["type"] == "card" else card
+                model = e.get("model", model) if e["type"] == "done" else model
+                error = e["text"] if e["type"] == "error" else None
+            if card:
+                mine[q["id"]] = {k: [r["id"] for r in card[k]] for k in ("same", "close")} | {"verdict": card["verdict"], "sure": card["sure"], "think": card["think"], "refused": refused, "asked": asked, "model": model}
+                json.dump(saved, open(KEPT, "w"), indent=1, ensure_ascii=False)
+            print(q["id"], q["kind"], q["test"], "->", mine.get(q["id"], {}).get("same"), mine.get(q["id"], {}).get("close"), error or "", flush=True)
+
+
 if __name__ == "__main__":
     what, split = (sys.argv[1:] + ["", "tune"][len(sys.argv) - 1:])[:2]
     if what == "freeze":
         freeze()
     elif what == "words":
         words(split)
+    elif what == "run":
+        run(split)
+    elif what == "score":
+        mine = kept().get(split, {})
+        for k, v in score(questions(split), mine).items():
+            print(f"{k:42} {v}")
+        print(f"{'answered by':42} {', '.join(sorted({a['model'] for a in mine.values()}))}")
     else:
         print(__doc__)

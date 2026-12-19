@@ -1,0 +1,1370 @@
+{
+ "tune": {
+  "tune-001-1": {
+   "same": [
+    "E08",
+    "R04"
+   ],
+   "close": [],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "We already ran this. The breadcrumb back to category on the item page won, and it went live on 2026-04-28. Don't test it again. Check that the live breadcrumb is what you had in mind. If you want something different, say what, such as a different look or a different level.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "breadcrumb",
+       "breadcrumbs on product page",
+       "navigation trail back to category",
+       "back to department link",
+       "go up one level",
+       "category path product page",
+       "parent category link"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "breadcrumb navigation"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-001-2": {
+   "same": [
+    "E06",
+    "R02"
+   ],
+   "close": [
+    "E05",
+    "E16"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "We ran this on the product page for all visitors. It won and is live now. Don't test it again. If you want more, look at fit notes, but those tests were unclear.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "model height and size info",
+       "what the model is wearing",
+       "model wearing details on product image",
+       "model stats",
+       "size guide fit info",
+       "product photo caption model",
+       "outfit description",
+       "model measurements"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-001-3": {
+   "same": [],
+   "close": [
+    "E06",
+    "E05",
+    "E16"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before. Related size-confidence tests on the product page gave mixed results. Model height and size worn won, but the size note and size guide link were inconclusive. A check at payment adds a step right before purchase, so it could cost orders. Test it, but watch conversion closely and use a light version, like a size line in the cart.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "confirm size before payment",
+       "size confirmation cart",
+       "are you sure size",
+       "size check at checkout",
+       "confirm selection before pay",
+       "size reminder pop-up",
+       "verify size variant",
+       "order review confirm size"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "size confirm checkout"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-001-4": {
+   "same": [],
+   "close": [
+    "E12",
+    "E13",
+    "I13"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not run before. Change it: the cart is where we lose people, and a question adds a step. The cart address test (E13) lost clearly. The jeans quiz (E12) was too small to settle anything. If you need the answers, test it on a small share of traffic, make it skippable, and watch orders.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "survey in cart",
+       "ask questions after add to basket",
+       "quick questions popup",
+       "feedback form cart",
+       "add to cart question modal",
+       "customer survey",
+       "poll visitors",
+       "preference questionnaire"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "extra step in basket",
+       "extra form field before checkout",
+       "ask visitor for information",
+       "gift or reason question",
+       "personalisation questions",
+       "quiz"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "survey questions basket cart popup"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-001-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "refurbished items",
+       "refurbished half price",
+       "used products discount",
+       "second-hand",
+       "renewed products cheaper option",
+       "outlet refurbished",
+       "open box",
+       "lower price alternative"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "refurbished"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "new product line",
+       "cheaper version of product",
+       "condition grade",
+       "budget range",
+       "pre-owned",
+       "assortment add"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-002-1": {
+   "same": [
+    "E09"
+   ],
+   "close": [
+    "E19",
+    "E22",
+    "E02",
+    "E03"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "Drop it, or change it. A buy two get 10 percent off message in the cart lost clearly for Adwords visitors. Other cart discount pushes also lost. Offers that suggest items without a discount won: matching accessories in the basket and frequently bought together. Try a no-discount second item suggestion instead.",
+   "refused": [
+    "Not in any document: \"Buy two get 10 percent off message\". Copy the exact words, at least three, or leave the quote out."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "second item discount in cart",
+       "buy two get deal basket",
+       "multi-buy offer",
+       "bundle discount cart",
+       "add another item offer",
+       "cross-sell cart upsell",
+       "free gift with second item",
+       "quantity discount"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "second item discount bundle basket"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-002-2": {
+   "same": [
+    "E08"
+   ],
+   "close": [
+    "E18"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on department pages for Adwords visitors (E08). It leaned positive but was inconclusive, and the range includes zero. It only covered Adwords and a strip at the bottom. A personalised picks row at the top won and is live (E18). I would change it: retest the recently viewed strip higher on the page, for all audiences, and with more traffic.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "recently viewed items on category page",
+       "recently viewed",
+       "remind visitors of products they viewed",
+       "browsing history",
+       "previously viewed products",
+       "recommendations based on viewed products",
+       "department page personalization",
+       "recently seen"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-002-3": {
+   "same": [],
+   "close": [
+    "I15",
+    "E22"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not run before on category pages. The nearest signal is mixed. A free delivery progress bar in the cart lost, so delivery messages can hurt. Only a delivery day on the item page is listed, not tested. Change it: test one category segment first, and watch for a drop.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "shipping speed message on category page",
+       "delivery time banner",
+       "fast shipping line top of page",
+       "free shipping banner department",
+       "delivery promise",
+       "dispatch time notice",
+       "shipping info header",
+       "USP bar shipping"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "delivery estimate",
+       "free delivery message",
+       "shipping",
+       "message above listings",
+       "trust reassurance text",
+       "returns policy line"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-002-4": {
+   "same": [
+    "I01"
+   ],
+   "close": [
+    "I09",
+    "E04",
+    "E16",
+    "I18"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested before. I01 is the same idea and still untested. Nearby tests point the right way: a size reminder in the basket won (E04), and zoom on item images won (E16). Both help people judge fit and look. Worth a go on the product page. Use I01 as the plan.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "model height and size info",
+       "what the model is wearing",
+       "model photo details",
+       "product image caption model wearing",
+       "size guide fit information",
+       "model stats on product page",
+       "outfit details near image",
+       "model measurements"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "model height wearing"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-002-5": {
+   "same": [],
+   "close": [
+    "I19"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "We found no test or idea for store pickup. The nearest item is I19, which shows courier options and costs early. It is untested, so it tells us nothing yet. Store pickup is new. It needs stores and stock, and a test would only show demand. A cheap first step is a pickup option shown at checkout, then measure clicks.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "store pickup",
+       "click and collect",
+       "pick up in store",
+       "collect order in store",
+       "local store delivery option",
+       "find a store",
+       "in-store collection",
+       "delivery options at checkout"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "store pickup collect"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-003-1": {
+   "same": [
+    "E03",
+    "R03"
+   ],
+   "close": [
+    "E19",
+    "R07"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "We already ran this on product pages for all visitors, and it won clearly. It is live now. Don't rerun it. If you want more, try the same social proof on other pages or audiences. The best seller badge also won in department listings for Email.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "social proof sold today",
+       "popularity indicator",
+       "units sold since this morning",
+       "bestseller badge",
+       "live sales counter",
+       "people viewing now",
+       "recently purchased notification",
+       "urgency scarcity message"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-003-2": {
+   "same": [
+    "E08"
+   ],
+   "close": [
+    "E13",
+    "I21"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on the cart page for Adwords visitors in March 2026. It came out flat, but the range was wide, so it did not settle the question. Change it: rerun with more traffic or all audiences, so a smaller effect can show. Express pay on the product page also showed no clear gain.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "guest checkout",
+       "buy without account",
+       "skip registration",
+       "no sign up required",
+       "account creation at checkout",
+       "login wall checkout",
+       "optional registration",
+       "express checkout"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-003-3": {
+   "same": [],
+   "close": [
+    "E20",
+    "I06",
+    "E02",
+    "E18"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before. The closest test showed courier options and costs early in the cart for Facebook. It was inconclusive and wide, so it settles nothing. Urgency messages (E02, E18) lost, so keep the wording a plain fact about delivery, not pressure. Worth a test on product page, all audiences.",
+   "refused": [
+    "No such source: E02, E18 is in your text but not among the sources you handed in."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "delivery date on product page",
+       "at your door by Thursday",
+       "estimated delivery message",
+       "shipping speed promise",
+       "arrives by date",
+       "fast delivery badge",
+       "delivery estimate",
+       "free shipping delivery time"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "delivery date"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "shipping cost",
+       "delivery time",
+       "returns policy reassurance",
+       "trust message near buy button",
+       "countdown order by",
+       "stock low message",
+       "free shipping banner"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-003-4": {
+   "same": [
+    "I18"
+   ],
+   "close": [
+    "I10"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested yet. I18 is the same idea, an app banner on item pages, and it is only on the list. Nothing measured says it lifts orders. Express pay buttons on the same page showed no clear gain, so item page add-ons are not a sure win. Run it as a small test with a banner that is easy to close, and watch orders.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "mobile app promotion",
+       "app download banner",
+       "install our app",
+       "app push on product page",
+       "smart banner app",
+       "app prompt product view",
+       "download app popup",
+       "app install CTA"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-003-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "wish list",
+       "wishlist share with friends",
+       "save for later",
+       "favorites",
+       "share product link",
+       "social sharing",
+       "gift list",
+       "registry"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "wish list wishlist share favorites save for later"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "email reminder to return",
+       "save item",
+       "share with friend",
+       "referral",
+       "heart icon",
+       "remind me later",
+       "back in stock notify"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-004-1": {
+   "same": [
+    "E08"
+   ],
+   "close": [
+    "E18"
+   ],
+   "verdict": "tested",
+   "sure": "low",
+   "think": "We ran this on department pages for Facebook visitors only. It was inconclusive and leaned negative, and the range was wide. It does not settle the question for other audiences. Retest on all visitors only if you think the Facebook result was a quirk. The size in stock filter won, so filter content may matter more than filter position.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "sticky filters",
+       "filters stay on screen when scrolling",
+       "fixed filter bar",
+       "floating filters",
+       "sticky sort and filter",
+       "persistent filter on scroll",
+       "filter bar department page",
+       "sticky navigation scroll"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-004-2": {
+   "same": [
+    "E05"
+   ],
+   "close": [
+    "E18"
+   ],
+   "verdict": "tested",
+   "sure": "low",
+   "think": "We tested this on product pages for Facebook visitors only. The result was flat, but the range was wide, so it settled nothing. I would change it: rerun on all audiences with more traffic, or run it longer. The size in stock filter on department pages won, so stock-aware size help seems to matter.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "out of stock size show similar item",
+       "size sold out alternative",
+       "similar size suggestion",
+       "unavailable size recommend alternative product",
+       "size not available nearby size",
+       "out of stock recommendations",
+       "sold out size notify",
+       "size selector unavailable sizes"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-004-3": {
+   "same": [],
+   "close": [
+    "E13",
+    "E19"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not run before on the cart. Two social proof tests on the product page did not help. Review snippets lost, and \"bought today\" was flat to slightly negative. I would change it or drop it. If you test it, use a small cart test and watch for a drop.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "social proof near pay button",
+       "people like you love these",
+       "similar customers also bought",
+       "recommendations at checkout",
+       "customers like you",
+       "popular with shoppers like you",
+       "trust message checkout button",
+       "personalized recommendation cart"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "social proof similar customers checkout"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-004-4": {
+   "same": [],
+   "close": [
+    "I18",
+    "E13",
+    "E19",
+    "E14"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested as such. The nearest idea, I18 (star rating under each name in the grid), is still untested, so fold the review count into it and run them as one test. Past social proof tests give no support. Review snippets on the product page lost, and the best seller badge on listings was inconclusive. Be careful and test it small.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "number of reviews on category page",
+       "review count on listing",
+       "show how many reviews per product",
+       "ratings count department page",
+       "social proof reviews category",
+       "product reviews count badge",
+       "customer reviews shown on product tiles",
+       "star rating and review count"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-004-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "founder story home page",
+       "about us story homepage",
+       "brand story hero",
+       "founder video",
+       "our story banner",
+       "company history storytelling",
+       "meet the founder",
+       "homepage hero storytelling"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "founder story home page"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "home page",
+       "landing page hero image",
+       "trust social proof about",
+       "brand message top of page",
+       "editorial content",
+       "welcome banner",
+       "mission values"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-005-1": {
+   "same": [
+    "E09"
+   ],
+   "close": [
+    "E14",
+    "E11",
+    "E03"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "Drop it or rethink it. We ran a close version, a buy two get 10 percent off message in the cart, and it lost clearly. Two other cart nudges to spend more also lost. A bundle on the product page was inconclusive. Test a different angle only if there is a new reason.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "second item discount in cart",
+       "buy two get deal basket",
+       "multi-buy offer",
+       "bundle discount cart",
+       "add second product incentive",
+       "free gift with second item",
+       "cross-sell in basket",
+       "quantity discount"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-005-2": {
+   "same": [
+    "E16"
+   ],
+   "close": [
+    "I13"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on the department grid for Email visitors and it lost clearly. Don't repeat it as is. Only retest if you have a reason it would differ for other audiences, such as Organic. Drop the Email version. Treat the review snippets idea (I13) with care too.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "star ratings on category pages",
+       "average rating on listing",
+       "reviews stars product tiles",
+       "ratings in product grid",
+       "social proof category page",
+       "review score department page",
+       "customer reviews summary",
+       "star rating badge"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-005-3": {
+   "same": [
+    "I19"
+   ],
+   "close": [
+    "E03",
+    "I11"
+   ],
+   "verdict": "listed",
+   "sure": "medium",
+   "think": "Not tested yet. It is on the list as I19 for product page Facebook visitors. The closest result is E03, where a \"discount ends tonight\" reminder in the cart lost clearly. That is a warning for deadline pressure. Test it with care, on the product page, and watch for a drop. Do not roll it out without a test.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "countdown timer on promotion",
+       "urgency timer",
+       "ticking clock sale products",
+       "limited time offer countdown",
+       "scarcity urgency messaging",
+       "promo deadline banner",
+       "sale badge product page",
+       "time-limited discount"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "countdown timer urgency promotion"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-005-4": {
+   "same": [],
+   "close": [
+    "E14",
+    "E09",
+    "I04"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before on category pages. Nearby cart messages about delivery and discounts lost (E14, E09), so extra text can hurt. Change it: test it as a small, quiet line on category pages, and watch for a drop. Run it as a test, not a full rollout.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "shipping speed message on category page",
+       "delivery time banner",
+       "fast shipping line top of page",
+       "delivery promise department page",
+       "free shipping banner",
+       "estimated delivery date",
+       "shipping info header",
+       "dispatch time usp bar"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "trust badges",
+       "returns policy message",
+       "reassurance message",
+       "delivery",
+       "banner top of category",
+       "urgency message"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-005-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "new logo",
+       "brand colours",
+       "rebrand",
+       "brand colors color scheme",
+       "header logo change",
+       "site redesign visual identity",
+       "color palette",
+       "button color"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "logo brand colours"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "visual refresh",
+       "look and feel",
+       "theme",
+       "banner image style",
+       "trust badges",
+       "typography font",
+       "header redesign",
+       "homepage hero"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-006-1": {
+   "same": [
+    "E02"
+   ],
+   "close": [
+    "E07",
+    "E04"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "Go, but check first whether it is already live. We tested a flash sale banner with hours left on department pages and it won clearly. Two similar urgency tests on cart and item pages also won. Your wording is \"ends tonight\", so test that exact copy against the current banner.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "urgency banner",
+       "promotion ends tonight",
+       "countdown timer",
+       "category page banner",
+       "sale ending strip",
+       "deadline promo message",
+       "department page promotion banner",
+       "limited time offer"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-006-2": {
+   "same": [
+    "E22"
+   ],
+   "close": [
+    "E11"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this as E22 on the department page for all shoppers, over four weeks. It did not show a win, and the range includes both a small loss and a small gain. I would not repeat it as is. Retest only with a clear new twist, like a size picker, and a bigger sample.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "quick add to cart from category page",
+       "add to cart on listing page",
+       "skip product page",
+       "quick buy button department page",
+       "quick view product listing",
+       "buy from department page",
+       "add to basket from category",
+       "one-click add to cart listing"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "add to cart button on category tiles",
+       "skip the item page",
+       "shortcut straight to cart",
+       "size picker on listing",
+       "quick shop overlay",
+       "fewer clicks to purchase"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "run_sql",
+     "input": {
+      "sql": "select * from past_tests where id='E22'"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-006-3": {
+   "same": [
+    "I01"
+   ],
+   "close": [
+    "E09",
+    "E17",
+    "E19"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested yet. I01 is the same idea and is still on the list. Related tests point to caution. Removing a newsletter opt in at payment won, so email asks may cost orders. The exit intent modal won, but it shows at the cart when people leave. Test it, but watch orders, not signups. Consider a later or exit trigger.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "email capture on category page",
+       "email signup popup",
+       "newsletter signup department page",
+       "ask for email address",
+       "email popup after landing",
+       "lead capture modal",
+       "subscribe overlay",
+       "discount for email"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "email signup popup"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-006-4": {
+   "same": [
+    "I08"
+   ],
+   "close": [
+    "E07",
+    "E05",
+    "E04"
+   ],
+   "verdict": "listed",
+   "sure": "medium",
+   "think": "Go. This idea is already on the list as I08 (reserved items expire in 15 minutes, cart, Facebook) and was never tested. Three urgency tests won on other pages: the discount-ends-tonight reminder in the cart, the low stock warning and the sale countdown on product pages. Run it on the cart for all traffic, not only Facebook.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "basket held for limited time",
+       "cart reservation timer",
+       "urgency message cart",
+       "items reserved countdown",
+       "scarcity low stock message",
+       "cart expires notice",
+       "hurry basket saved only for short time"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "cart urgency reserved timer"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "tune-006-5": {
+   "same": [],
+   "close": [
+    "I18"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before, and no notes on it. The nearest item is I18, express pay buttons, which is an untested idea about easier payment. Worth a test, but start with a small one on the cart page. Past cart tests give mixed signals: removing steps won, but guest checkout lost.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "pay in three parts",
+       "installments",
+       "buy now pay later",
+       "split payment",
+       "pay later",
+       "financing option",
+       "Klarna",
+       "payment options checkout"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "installments pay later split payment"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "monthly payments",
+       "spread the cost",
+       "instalment price per month",
+       "payment methods",
+       "lower upfront cost",
+       "pay with",
+       "wallet",
+       "price shown per month"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ }
+}

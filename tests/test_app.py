@@ -100,7 +100,7 @@ def test_a_fresh_start_asks_for_three_things_and_ranks_nothing(fresh, server, mo
     assert home() == 302 and ask(server, "GET", "/experiment/I09")[0] == 404 and agent.overview(app.current())["suggestions"] == []
     app.connect({"source": "database", "settings": {"target": "samples/database"}})
     assert home() == 302 and ask(server, "GET", "/connections")[1].count(">Connected<") == 2
-    monkeypatch.setattr(agent, "claude_code", lambda b, m: pretend_test(b, m))
+    monkeypatch.setattr(agent, "claude_code", lambda b, m, mode=None: pretend_test(b, m))
     app.connect_ai({"ai": "claude-code"})
     assert home() == 200 and "connected" in page.ai_state(brain.load_config()) and app.briefs_json()
     app.disconnect({"source": "database"})
@@ -117,7 +117,7 @@ def pretend_test(b, m, off=0):
 def test_an_ai_counts_as_connected_only_after_it_read_the_data(fresh, monkeypatch):
     b = brain.Brain()
     monkeypatch.setattr(agent.shutil, "which", lambda n: "/bin/claude")
-    for talk in (lambda b, m: iter([{"type": "text", "text": "Connected!"}]), lambda b, m: pretend_test(b, m, off=1), lambda b, m: (_ for _ in ()).throw(RuntimeError("Please run /login"))):
+    for talk in (lambda b, m, mode=None: iter([{"type": "text", "text": "Connected!"}]), lambda b, m: pretend_test(b, m, off=1), lambda b, m: (_ for _ in ()).throw(RuntimeError("Please run /login"))):
         monkeypatch.setattr(agent, "claude_code", talk)
         with pytest.raises(ValueError, match="could not read|/login"):
             agent.connect(b, "claude-code")
@@ -125,11 +125,11 @@ def test_an_ai_counts_as_connected_only_after_it_read_the_data(fresh, monkeypatc
     monkeypatch.setattr(agent, "claude_code", pretend_test)
     agent.connect(b, "claude-code")
     assert "connected" in page.ai_state(brain.load_config()) and "Not connected" not in page.ai_state(brain.load_config())
-    monkeypatch.setattr(agent, "claude_code", lambda b, m: (_ for _ in ()).throw(RuntimeError("Please run /login")))
+    monkeypatch.setattr(agent, "claude_code", lambda b, m, mode=None: (_ for _ in ()).throw(RuntimeError("Please run /login")))
     b = brain.Brain()
     assert "/login" in list(agent.chat(b, [{"role": "user", "text": "hi"}]))[0]["text"]  # it broke later: say so, and recover
     assert "is not answering" in page.ai_state(b.cfg) and "/login" in page.connections(b)
-    monkeypatch.setattr(agent, "claude_code", lambda b, m: iter([{"type": "text", "text": "hi"}]))
+    monkeypatch.setattr(agent, "claude_code", lambda b, m, mode=None: iter([{"type": "text", "text": "hi"}]))
     list(agent.chat(b, [{"role": "user", "text": "hi"}]))
     assert "not answering" not in page.ai_state(b.cfg)
 
