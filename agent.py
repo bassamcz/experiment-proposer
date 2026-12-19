@@ -5,6 +5,7 @@ The tools read. The only one that writes adds an idea to the list, and approving
 """
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -46,22 +47,16 @@ def short(b, x):
 
 
 def overview(b):
-    return {"goal": b.goal(), "demo_data": b.demo,
-            "suggestions": [short(b, x) for x in b.briefs],
+    return {"goal": b.goal(), "setup_finished": b.ready, "ranked_by": b.judge,
+            "suggestions": [short(b, x) for x in b.briefs] if b.ready else [],
             "status_means": {"suggested": "worth testing next", "unknown": "no past test is like it, so there is no real guess", "not_now": "past tests point to a loss", "too_small": "too little traffic to test in 8 weeks", "done": "already tested or already live"},
             "numbers": "guess_extra_orders_week is [low, best guess, high], an 80% range. It is a guess, not a measurement.",
             "ideas_without_a_page": [u["title"] for u in b.unplaced][:20],
             "tables": {n: c for n, c in b.db.schema},
-            "table_notes": table_notes(b), "documents": sorted({d["title"].split(", ")[0] for d in b.docs})[:60], "problems": b.errors}
+            "table_notes": TABLE_NOTES, "documents": sorted({d["title"].split(", ")[0] for d in b.docs})[:60], "problems": b.errors}
 
 
-def table_notes(b):
-    own = "past_tests.lift, ci_low and ci_high are relative changes in conversion (0.05 = +5%). reach holds an average week. suggestions is the ranked list."
-    if b.demo:
-        own += (" weekly_funnel and weekly_sales are thelook_ecommerce, Google's public sample store (a fictitious shop), weeks start on the date shown, 2025-12-01 to 2026-11-29."
-                " A session is counted once per page it reached, so never add pages together; sessions with page 'product' that ordered are all orders."
-                " past_tests are simulated. The shop grew all year, so the latest weeks are above the average week in reach.")
-    return own
+TABLE_NOTES = "past_tests.lift, ci_low and ci_high are relative changes in conversion (0.05 = +5%). reach holds an average week. suggestions is the ranked list."
 
 
 def call(b, name, a):
@@ -131,29 +126,66 @@ def pick(cfg):
 
 # ---------- chat ----------
 
-def saved_reply(b, messages):
-    """The demo's starter questions have a saved real answer, so the demo talks without any AI connected."""
-    if b.demo and len(messages) == 1:
-        return brain.read_json(os.path.join(HERE, "demo", "replies.json"), {}).get("chat", {}).get(messages[0]["text"])
+def remember(ai, error=None):
+    """Keep what the last real call to this AI did, so the page can show it."""
+    with brain.LOCK:
+        old = brain.read_json(brain.home("ai.json"), {})
+        last = old.get("ok") if old.get("ai") == ai else None
+        brain.write_json(brain.home("ai.json"), {"ai": ai, "ok": last if error else brain.dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "error": error and " ".join(error.split())[:300]})
+
+
+def status(cfg):
+    """The real state of the AI: it counts as connected only after it answered from this app."""
+    ai, _ = pick(cfg)
+    seen = brain.read_json(brain.home("ai.json"), {})
+    seen = seen if ai and seen.get("ai") == ai else {}
+    return {"ai": ai, "ok": seen.get("ok"), "error": seen.get("error"), "connected": bool(seen.get("ok") and not seen.get("error"))}
+
+
+def connect(b, ai):
+    """Ask the AI one question it can only answer by running SQL here, the same way the chat does. Saved only if that works."""
+    provider, model = pick(b.cfg | {"ai": ai})
+    if not provider:
+        raise ValueError("No AI was found on this computer. Install Claude Code and sign in, or set an API key, then start the app again.")
+    start = random.randint(1000, 9000)
+    want, ran, text = start + len(b.w["experiments"]), False, ""
+    ask = f"This is a connection test. Call run_sql once with: SELECT {start} + count(*) AS n FROM past_tests. Then answer with only that number."
+    try:
+        for e in answer(b, [{"role": "user", "text": ask}], provider, model):
+            if e["type"] == "error":
+                raise RuntimeError(e["text"])
+            ran = ran or e["type"] == "step" and e["tool"] == "run_sql" and e["ok"] and isinstance(e["result"], dict) and e["result"].get("rows") == [[want]]
+            text = e["text"] if e["type"] == "text" else text
+    except Exception as e:
+        raise ValueError(f"{AIS[provider][0]} did not answer: {str(e)[:300]}") from None
+    if not ran or str(want) not in text.replace(",", ""):
+        raise ValueError(f"{AIS[provider][0]} answered, but could not read your data. It said: {text[:200]}")
+    remember(provider)
+    brain.save_settings({"ai": provider, "ai_tested": provider})
 
 
 def chat(b, messages, about=None):
     """Answer the last message. Yields events: step (a tool ran), text, done, error."""
     provider, model = pick(b.cfg)
-    if not provider and (saved := saved_reply(b, messages)):
-        yield from saved
-        yield {"type": "done", "by": "a saved answer. Connect an AI to ask anything"}
+    if not status(b.cfg)["ok"]:
+        yield {"type": "error", "text": "No AI is connected yet. Connect one first."}
         return
     x = b.brief(about) if about else None
     if x:
         messages = messages[:-1] + [messages[-1] | {"text": f"(I am looking at the page of {x['id']}, {x['title']}.)\n{messages[-1]['text']}"}]
-    if not provider:
-        yield {"type": "error", "text": "No AI is connected yet. Open Connections and pick one."}
-        return
     try:
-        yield from (claude_code(b, messages) if provider == "claude-code" else api(b, messages, provider, model))
+        problem = None
+        for e in answer(b, messages, provider, model):
+            problem = e["text"] if e["type"] == "error" else None
+            yield e
+        remember(provider, problem)
     except Exception as e:  # shown in the chat; the app keeps running
+        remember(provider, str(e))
         yield {"type": "error", "text": f"The AI did not answer: {str(e)[:300]}"}
+
+
+def answer(b, messages, provider, model):
+    return claude_code(b, messages) if provider == "claude-code" else api(b, messages, provider, model)
 
 
 def step(name, args, result, ok=True):
@@ -206,6 +238,8 @@ def claude_env():
 
 
 def claude_code(b, messages):
+    if not shutil.which("claude"):
+        raise RuntimeError("Claude Code was not found on this computer")
     server = {"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}
     talk = "\n\n".join(f"{'Person' if m['role'] == 'user' else 'You'}: {m['text']}" for m in messages[:-1])
     ask = (f"The conversation so far:\n{talk}\n\nAnswer this new message:\n" if talk else "") + messages[-1]["text"]
@@ -280,7 +314,7 @@ def review(b, live=False):
         return {}
     digest = llm.hashlib.sha256(json.dumps([REVIEW, b.goal(), [(d["id"], d["text"]) for d in b.docs]], default=str).encode()).hexdigest()[:16]
     mine = brain.read_json(brain.home("reviews.json"), {})
-    known = brain.read_json(os.path.join(HERE, "demo", "replies.json"), {}).get("reviews", {}).get(digest, {}) | mine.get(digest, {})
+    known = dict(mine.get(digest, {}))
     name = lambda x: f"{x['id']} {x['title']}"
     new = [x for x in ideas if name(x) not in known]
     provider, model = pick(b.cfg)

@@ -1,8 +1,8 @@
-"""Build demo/database/*.csv from a DuckDB copy of bigquery-public-data.thelook_ecommerce.
+"""Build samples/database/*.csv from a DuckDB copy of bigquery-public-data.thelook_ecommerce.
 
-  python build_demo_db.py /path/to/thelook.duckdb
+  python build_sample_db.py /path/to/thelook.duckdb
 
-These are the tables the demo chat can query with SQL. Google's public sample store (a fictitious shop), added up per week; we changed nothing else.
+These tables come with the sample files, from Google's public sample store (a fictitious shop), added up per week; we changed nothing else.
 Same 52 weeks and the same definitions as build_data.py.
 """
 import os
@@ -10,7 +10,7 @@ import sys
 
 import duckdb
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo", "database")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "samples", "database")
 START, END = "2025-12-01", "2026-11-30"
 os.makedirs(OUT, exist_ok=True)
 con = duckdb.connect(sys.argv[1], read_only=True)

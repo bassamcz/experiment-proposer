@@ -24,7 +24,8 @@ $$('[data-source]').forEach(f => f.onsubmit = e => {
 });
 $$('[data-disconnect]').forEach(b => b.onclick = () => act(b, 'Disconnecting', () => post('/api/disconnect', {source: b.dataset.disconnect}), $('.err', b.form)));
 $$('[data-remove]').forEach(b => b.onclick = () => act(b, 'Removing', () => post('/api/remove', {name: b.dataset.remove})));
-$$('[name=ai]').forEach(r => r.onchange = () => post('/api/ai', {ai: r.value}).then(() => location.reload()));
+$$('[data-ai]').forEach(f => f.onsubmit = e => { e.preventDefault(); act($('button', f), 'Asking it a question', () => post('/api/ai', Object.fromEntries(new FormData(f))), $('.err', f)); });
+$$('[data-skip]').forEach(b => b.onclick = () => act(b, 'Saving', () => post('/api/skip-database'), $('.err', b.form)));
 $$('[data-upload]').forEach(i => i.onchange = async () => {
   const err = $('.err', i.closest('.src')), label = i.parentNode.firstChild; let bad = [];
   label.textContent = 'Reading';
@@ -41,7 +42,7 @@ $$('[data-copy]').forEach(b => b.onclick = async () => {
 });
 const openHash = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === 'DETAILS') { const g = d.closest('.grp'); if (g) g.open = true; d.open = true; d.scrollIntoView({block: 'center'}); } };
 openHash(); addEventListener('hashchange', openHash);
-if ($('#busy')) { const t = setInterval(() => fetch('/api/busy').then(r => r.json()).then(j => { if (!j.busy) { clearInterval(t); $('#busy').innerHTML = 'Your AI is done reading. <a href="">Show the new list</a>'; } }).catch(() => {}), 2000); }
+if ($('#busy')) { const t = setInterval(() => fetch('/api/busy').then(r => r.json()).then(j => { if (!j.busy) { clearInterval(t); if ($('#ranking')) location.reload(); else $('#busy').innerHTML = 'Your AI is done reading. <a href="/">Show the new list</a>'; } }).catch(() => {}), 2000); }
 
 // ---- chat ----
 const box = $('#chat'), log = $('#log'), q = $('#q'), conf = JSON.parse(box.dataset.chat);
@@ -87,7 +88,8 @@ function draw(live) {
   const open = $$('.did', log).map(d => d.open);
   log.innerHTML = talk.map(m => m.role === 'user' ? `<div class="me">${esc(m.text)}</div>` : `<div class="ai">${steps(m.steps || [])}${m.text ? md(m.text) : ''}${m.error ? `<div class="problem">${esc(m.error)}</div>` : ''}${m.by ? `<p class="by">${esc(m.by)}</p>` : ''}</div>`).join('');
   if (live) log.insertAdjacentHTML('beforeend', '<div class="thinking"><span class="spin"></span>Looking at your data</div>');
-  if (!talk.length) log.innerHTML = `<div class="starters"><p>Try one of these</p>${conf.starters.map(s => `<button type="button">${esc(s)}</button>`).join('')}</div>`;
+  if (conf.off) log.innerHTML = '<div class="starters"><p>You can ask about your tests, ideas and numbers here once an AI is connected.</p></div>';
+  else if (!talk.length) log.innerHTML = `<div class="starters"><p>Try one of these</p>${conf.starters.map(s => `<button type="button">${esc(s)}</button>`).join('')}</div>`;
   else if (!live && talk.at(-1).role === 'user') log.insertAdjacentHTML('beforeend', '<div class="starters"><p>You left before the answer came.</p><button type="button" data-again>Ask again</button></div>');
   $$('.did', log).forEach((d, n) => { if (open[n]) d.open = true; });
   $$('.starters button', log).forEach(b => b.onclick = () => 'again' in b.dataset ? send(talk.pop().text) : send(b.textContent));
@@ -111,6 +113,7 @@ async function send(text) {
   } catch (e) { if (!a.text) a.error = 'The connection to the app was lost. Is it still running?'; }
   if (!a.text && !a.error) a.error = 'No answer came back. Ask again.';
   talk.push(a); save(); chatting = false; $('#send').disabled = false; draw();
+  fetch('/api/ai').then(r => r.json()).then(j => $('#aistate').innerHTML = j.html).catch(() => {});
   if (saved) { log.insertAdjacentHTML('beforeend', `<a class="plain" href="/?new=${saved}#${saved}">See it in the list</a>`); log.scrollTop = log.scrollHeight; }
 }
 $('#ask').onsubmit = e => { e.preventDefault(); send(q.value); };
@@ -118,5 +121,6 @@ q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e
 $('#newchat').onclick = () => { talk = []; save(); draw(); q.focus(); };
 const sheet = on => { box.classList.toggle('open', on); document.body.classList.toggle('chatting', on); (on ? q : $('#openchat')).focus(); };
 $('#openchat').onclick = () => sheet(true); $('#closechat').onclick = () => sheet(false);
+$$('[data-ask]').forEach(b => b.onclick = () => { if (getComputedStyle(box).display === 'none') sheet(true); send(b.dataset.ask); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) sheet(false); });
 draw();

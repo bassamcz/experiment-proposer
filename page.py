@@ -15,8 +15,6 @@ import evidence
 import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STARTERS = ["What should we test next, and how far does it get us to the goal?", "We need a new experiment for the cart page. What can we do?",
-            "Which traffic source turns the most visitors into buyers?"]
 GROUPS = [("unknown", "Nothing to go on yet", "No past test is like these, so there is no real guess. Testing one would teach you something new."),
           ("not_now", "Not now", "Similar tests lost here, so the best guess is a loss."),
           ("too_small", "Too few visitors", "The test would need more than 8 weeks to show a 5% change."),
@@ -109,25 +107,24 @@ Plan: describe the variant, primary metric purchase conversion, 50/50 split, run
 # ---------- shell and chat ----------
 
 def shell(b, title, here, body, about=None, busy=False):
-    ai, _ = agent.pick(b.cfg)
-    chat = {"starters": STARTERS if b.demo and not about else [f"What could go wrong with {about}?", f"Is there a better idea than {about}?", "Show me the past tests like this one"]
-            if about else ["What should we test next, and how far does it get us to the goal?", "Which page loses the most buyers?", "What did we learn from the tests that lost?"],
-            "about": about}
-    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{t}</a>' for u, t in (("/", "Experiments"), ("/connections", "Connections")))
-    note = '<div class="strip">Demo shop, so you can try it. Visits and orders come from a public sample store by Google. The past tests and documents are invented. <a href="/connections">Connect your own</a></div>' if b.demo else ""
-    wait = '<div class="strip wait" id="busy" role="status"><span class="spin"></span>Your AI is reading your ideas and documents. This list stays as it is until you reload.</div>' if busy else ""
+    st = agent.status(b.cfg)
+    chat = {"starters": [f"What could go wrong with {about}?", f"Is there a better idea than {about}?", "Show me the past tests like this one"]
+            if about else ["What should we test next, and how far does it get us to the goal?", "We need a new experiment. What can we do?", "What did we learn from the tests that lost?"] if b.ready else ["What can you see so far?"],
+            "about": about, "off": not st["ok"]}
+    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{t}</a>' for u, t in ((("/", "Experiments"), ("/connections", "Connections")) if b.ready else (("/connections", "Set up"),)))
+    wait = '<div class="strip wait" id="busy" role="status"><span class="spin"></span>Your AI is reading your ideas and documents.</div>' if busy and b.ready else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Experiment Proposer</title><link rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css"></head><body>
-<header class="top"><a class="brand" href="/">Experiment <b>Proposer</b></a><nav aria-label="Pages">{nav}</nav></header>{note}{wait}
+<header class="top"><a class="brand" href="/">Experiment <b>Proposer</b></a><nav aria-label="Pages">{nav}</nav></header>{wait}
 <div class="cols"><main>{body}</main>
 <aside id="chat" class="chat" aria-label="Ask about your experiments" data-chat="{esc(json.dumps(chat))}" data-ids="{esc(json.dumps([x["id"] for x in b.briefs]))}">
-<div class="ch"><div><h2>Ask about your experiments</h2><p>{esc("Answered by " + agent.AIS[ai][0] if ai else "Saved answers only. Connect an AI to ask anything." if b.demo else "No AI is connected yet.")}</p></div>
+<div class="ch"><div><h2>Ask about your experiments</h2><p id="aistate">{ai_state(b.cfg)}</p></div>
 <button class="link" id="newchat" hidden>New chat</button><button class="link only-small" id="closechat">Close</button></div>
 <div class="log" id="log" role="log" aria-live="polite"></div>
-<form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"></textarea>
-<button class="go" id="send">Send</button></form></aside></div>
+<form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"{"" if st["ok"] else " disabled"}></textarea>
+<button class="go" id="send"{"" if st["ok"] else " disabled"}>Send</button></form></aside></div>
 <button class="go openchat only-small" id="openchat">Ask the AI</button>
 <script src="/app.js"></script></body></html>'''
 
@@ -218,19 +215,22 @@ def home(br, busy=False):
     ok = [b for b in br.briefs if b["group"] == "suggested"]
     first = next((b["id"] for b in ok if b["id"] not in d), None)
     lst = "".join(row(br, b, d.get(b["id"]), b["id"] == first) for b in ok)
-    if not br.briefs:
-        lst = f'''<div class="card empty"><h3>No ideas to rank yet</h3><p>Read so far: {len(br.w["experiments"])} past tests, {len(br.unplaced)} ideas, {len(br.docs)} document parts. An idea is ranked when its page has past tests or known traffic.</p>
-<a class="go" href="/connections">Connect your data</a></div>'''
+    waiting = busy and br.judge == "rules" and br.cfg["judge"] == "llm" and not br.w["ideas"].empty  # never show an order the AI has not seen
+    if waiting:
+        lst = f'<div class="card empty" id="ranking"><h3>Your AI is ranking {len(br.w["ideas"])} ideas</h3><p>It looks for the past tests behind each one. This takes about a minute, and the list opens by itself.</p></div>'
+    elif not br.briefs:
+        lst = f'''<div class="card empty"><h3>No ideas to rank yet</h3><p>Read so far: {found(br)}. Ask the AI for a first idea, or add your own list. An idea is ranked when its page has past tests or known traffic.</p>
+<button class="go" data-ask="We need a new experiment. What can we do?">Ask the AI for an idea</button> <a class="plain" href="/connections#tests">Add ideas</a></div>'''
     elif not ok:
         lst = '<div class="card empty"><h3>Nothing looks like a win right now</h3><p>Your past tests speak against every idea below. Ask the AI for a new one.</p></div>'
     rest = "".join(f'<details class="grp"><summary>{t} <span>{len(rows)}</span><small>{s}</small><i class="cv" aria-hidden="true"></i></summary>{"".join(row(br, b, d.get(b["id"])) for b in rows)}</details>'
-                   for g, t, s in GROUPS if (rows := [b for b in br.briefs if b["group"] == g]))
+                   for g, t, s in GROUPS if not waiting and (rows := [b for b in br.briefs if b["group"] == g]))
     if br.unplaced:
         rest += (f'<details class="grp"><summary>Cannot rank yet <span>{len(br.unplaced)}</span><small>These have no page, or their page has no past tests or traffic numbers. A label like page:cart on the ticket sets the page.</small><i class="cv" aria-hidden="true"></i></summary><ul class="plainlist">'
                  + "".join(f"<li>{esc(u['id'])} {esc(u['title'])}</li>" for u in br.unplaced[:100]) + "</ul></details>")
     by = "simple rules" if br.judge == "rules" else "your past tests"
     body = f'''<h1>What to test next</h1>{problems(br)}{goal_card(br)}
-<div class="lh"><h2>Suggested experiments</h2><span class="soft">Ranked by {by}. The numbers are guesses.</span><button class="link" data-run>Rank again</button></div>
+<div class="lh"><h2>Suggested experiments</h2>{"" if waiting else f'<span class="soft">Ranked by {by}. The numbers are guesses.</span><button class="link" data-run>Rank again</button>'}</div>
 <div class="list">{lst}</div>{rest}'''
     return shell(br, "What to test next", "/", body, busy=busy)
 
@@ -319,58 +319,107 @@ FORMS = {
 }
 
 
-def connections(br, busy=False):
-    src, av = br.cfg["sources"], agent.available()
+def tests_step(br):
+    """Files and GrowthBook: where past tests come from. Ideas and documents can come along."""
     files = sorted(os.listdir(brain.home("files"))) if os.path.isdir(brain.home("files")) else []
     flist = "".join(f'<li>{esc(f)} <button class="link" data-remove="{esc(f)}" aria-label="Remove {esc(f)}">Remove</button></li>' for f in files)
-    cards = f'''<div class="src" id="files"><div class="sh"><div><h3>Files</h3><p>Decks, docs, PDFs, notes, or CSVs. No setup needed. One CSV of past tests and one of ideas is enough for a real ranking</p></div>{state(bool(files), f"{len(files)} added")}</div>
-<ul class="plainlist">{flist}</ul><label class="plain file">Add files<input type="file" multiple accept=".pptx,.docx,.pdf,.md,.txt,.csv" data-upload></label><p class="err" role="alert"></p>
-<details class="more"><summary>What goes in the CSVs</summary><p class="soft"><b>Past tests:</b> {", ".join(evidence.COLUMNS["experiments"])}</p><p class="soft"><b>Ideas:</b> {", ".join(evidence.COLUMNS["ideas"])}</p><p class="soft">Surface is the page, such as cart. Segment is all, or an audience such as email. Your AI agent can make these from any export.</p></details></div>'''
-    db = src.get("database", {}).get("target", "")
+    need, miss = evidence.COLUMNS["experiments"], ""
+    if not len(br.w["experiments"]):
+        near = [(sum(c not in df.columns for c in need), n, df) for n, dfs in br.extra.items() for df in dfs]
+        if near and (best := min(near, key=lambda x: x[0]))[0] < len(need):
+            miss = f"{best[1]}.csv is not a list of past tests yet. Missing columns: {', '.join(c for c in need if c not in best[2].columns)}."
+        elif files:
+            miss = "No past tests found in these files yet. They belong in a CSV with the columns below."
+    return f'''<p>One row per finished test. Your ideas, strategy and research can go in too, and make the answers better.</p><ul class="plainlist">{flist}</ul>{f'<div class="problem">{esc(miss)}</div>' if miss else ""}
+<div class="src plainsrc"><label class="{"plain" if len(br.w["experiments"]) else "go"} file">Add files<input type="file" multiple accept=".pptx,.docx,.pdf,.md,.txt,.csv" data-upload></label><p class="err" role="alert"></p></div>
+<details class="more"><summary>Which columns the CSVs need</summary><p class="soft"><b>Past tests:</b> {", ".join(need)}</p><p class="soft"><b>Ideas:</b> {", ".join(evidence.COLUMNS["ideas"])}</p><p class="soft">Surface is the page, such as cart. Segment is all, or an audience such as email. Your AI agent can make these from any export.</p></details>
+{connector(br, "growthbook")}'''
+
+
+def database_step(br):
+    db = br.cfg["sources"].get("database", {}).get("target", "")
     db = "" if brain.has_password(db) else db  # refused anyway; never show it
+    skip = "" if br.db_ok or br.cfg.get("skip_database") else '<button type="button" class="link" data-skip>Go on without a database</button>'
+    off = '<button type="button" class="plain" data-disconnect="database">Disconnect</button>' if br.cfg["sources"].get("database") else ""
+    return f'''<p>Your AI writes SQL on it to answer questions about your numbers. It can only read.</p><form data-source="database"><label>Address<input name="target" value="{esc(db)}" placeholder="postgresql://reader@host/shop, or a path to a DuckDB or SQLite file, or a folder of CSV files" required autocomplete="off" spellcheck="false"></label>
+<p class="soft">Use a login that can only read. For Postgres, set the password as PGPASSWORD before you start the app.</p><p class="err" role="alert"></p><div class="acts"><button class="{"plain" if br.db_ok else "go"}">{"Read again" if br.db_ok else "Connect"}</button>{off}{skip}</div></form>'''
+
+
+def ai_step(br):
+    av, st = agent.available(), agent.status(br.cfg)
+    cur = st["ai"] if av.get(st["ai"]) else next((k for k in agent.AIS if av[k]), None)
+    radios = "".join(f'<label class="opt"><input type="radio" name="ai" value="{k}" required{" checked" if k == cur else ""}{"" if av[k] else " disabled"}><span><b>{AIS_LABEL[k]}</b><small>{AIS_HINT[k] if av[k] else AIS_MISSING[k]}</small></span></label>' for k in agent.AIS)
+    bad = f'<div class="problem">It did not answer the last time: {esc(st["error"])}</div>' if st["error"] else ""
+    return f'''<p>It links your ideas to your past tests and answers in the chat. To do that it is sent your questions, the idea list and the rows or passages it looks up.</p>{bad}
+<form data-ai><fieldset class="opts bare"><legend class="sr">The AI that answers here</legend>{radios}</fieldset><p class="err" role="alert"></p>
+<div class="acts"><button class="{"plain" if st["connected"] else "go"}"{"" if cur else " disabled"}>{"Test again" if st["connected"] else "Connect and test"}</button></div><p class="soft">The test asks it one real question that it can only answer from your data. It takes up to a minute.</p></form>'''
+
+
+def found(br):
+    """What was read so far, in a few words."""
+    n = [(len(br.w["experiments"]), "past test"), (len(br.w["ideas"]) + len(br.unplaced), "idea"), (len(br.docs), "document part")]
+    return ", ".join(f"{k} {w}{'s' * (k != 1)}" for k, w in n if k)
+
+
+def connections(br, busy=False):
+    """Setup on the first day, the same three steps as settings later."""
     tables = [n for n, _ in br.db.schema if n not in ("ideas", "past_tests", "releases", "reach", "suggestions")]
-    cards += source_card("database", "Database", "Your AI writes SQL on it. It can only read.",
-                         f"{len(tables)} table{'s' * (len(tables) != 1)}: {', '.join(tables[:6])}" if db and br.db_ok else "", bool(db and br.db_ok),
-                         [("target", "Address", db, "postgresql://reader@host/shop, or a path to a DuckDB or SQLite file, or a folder of CSV files")],
-                         "Use a login that can only read. For Postgres, set the password as PGPASSWORD before you start the app.", None)
-    for n, (title, what, fields, tip) in FORMS.items():
-        got, cfg = br.synced.get(n), src.get(n, {})
-        count = ", ".join(f"{len(got.get(k) or [])} {w}" for k, w in (("experiments", "past tests"), ("ideas", "ideas"), ("docs", "documents")) if got.get(k)) if got else ""
-        cards += source_card(n, title, what, f"{count or 'Nothing found'}, read {got['at']}. {got.get('note', '')}" if got else "", bool(got),
-                             [(f, l, cfg.get(f, v), h) for f, l, v, h in fields], tip, sources.TOKENS[n])
-    cur = br.cfg.get("ai", "auto")
-    opts = [("auto", "Choose for me", "Claude Code if it is on this computer, else an API key from your environment", True)] + [
-        (k, AIS_LABEL[k], AIS_HINT[k], av[k]) for k in agent.AIS]
-    radios = "".join(f'<label class="opt"><input type="radio" name="ai" value="{k}"{" checked" if k == cur else ""}{"" if ok else " disabled"}><span><b>{t}</b><small>{h if ok else "Not found on this computer. " + h}</small></span></label>' for k, t, h, ok in opts)
+    db_set, st = br.cfg["sources"].get("database"), agent.status(br.cfg)
+    db_text = (f"{len(tables)} table{'s' * (len(tables) != 1)}: {', '.join(tables[:4])}" if br.db_ok else "It does not open right now" if db_set else
+               "Skipped. The AI cannot look up numbers for you" if br.cfg.get("skip_database") else "So the AI can look up your numbers")
+    steps = [("tests", "Past experiments", found(br) or "What you tested before and how it ended", bool(len(br.w["experiments"])), None, tests_step(br)),
+             ("database", "Database", db_text, br.db_ok or bool(br.cfg.get("skip_database")) and not db_set, None if br.db_ok else "Skipped", database_step(br)),
+             ("ai", "Your AI", f"{agent.AIS[st['ai']][0]}, last answered {st['ok']}" if st["ok"] else "It ranks your ideas and answers in the chat", st["connected"], None, ai_step(br))]
+    todo = next((s[0] for s in steps if not s[3]), None)
+    rows = "".join(f'''<details class="row" id="{i}"{" open" if i == todo else ""}><summary><span class="rk">{n}</span><span class="rt"><span class="tname">{t}</span><span class="tmeta">{esc(sub)}</span></span>
+<span class="chips"><span class="stat {"off" if word or not ok else "ok"}">{(word or "Connected") if ok else "Not connected"}</span></span><span class="cv" aria-hidden="true"></span></summary><div class="in">{inner}</div></details>''' for n, (i, t, sub, ok, word, inner) in enumerate(steps, 1))
+    if not br.ready:
+        ask = f"Set up Experiment Proposer for me. It is in {HERE}. Follow INSTALL-WITH-AI.md from step 2."
+        body = f'''<h1>Connect three things to start</h1><p class="sub">Nothing is ranked until they are here. Everything is only read, and copies stay on this computer.</p>{problems(br)}<div class="list steps3">{rows}</div>
+<details class="more"><summary>Let your AI agent do this for you</summary><p class="soft">Paste this into Claude Code, Cursor or any coding agent. It asks you for the same three things and connects them.</p><div class="code"><code id="agentask">{esc(ask)}</code><button class="plain" data-copy="agentask">Copy</button></div></details>'''
+        return shell(br, "Set up", "/connections", body, busy=busy)
     cmd = f"claude mcp add experiments -- {shq(sys.executable)} {shq(os.path.join(HERE, 'mcp_server.py'))}"
     other = json.dumps({"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}, indent=1)
-    body = f'''<h1>Connections</h1><p class="sub">Everything is read, nothing is changed. Copies stay on this computer. To answer, the AI you pick is sent your question, the idea list and whatever rows or passages it looks up.</p>{problems(br)}
-<h2 class="bandh">Your data</h2>{'<p class="soft">The demo shop steps aside as soon as you connect something of your own.</p>' if br.demo else ""}<p class="soft">Files work right away. The others need an address and a token from that tool, once.</p><div class="srcs">{cards}</div>
-<h2 class="bandh">The AI that answers here</h2><fieldset class="card opts"><legend class="sr">The AI that answers here</legend>{radios}</fieldset>
+    more = "".join(connector(br, n) for n in FORMS if n != "growthbook")
+    body = f'''<h1>Connections</h1><p class="sub">Everything is only read, and copies stay on this computer.</p>{problems(br)}<div class="list steps3">{rows}</div>
+<div class="acts top-acts"><a class="go" href="/">See what to test next</a></div>
+<h2 class="bandh">Read more of what your team wrote</h2><p class="soft">Each needs an address and a token from that tool, once.</p><div class="srcs">{more}</div>
 <h2 class="bandh">Ask from your own AI chat</h2><section class="card"><p>Your AI agent gets the same tools as the chat here: suggestions, past tests, SQL, documents, the goal. For Claude Code, run this once:</p>
 <div class="code"><code id="mcp">{esc(cmd)}</code><button class="plain" data-copy="mcp">Copy</button></div>
 <details class="more"><summary>Cursor, Claude Desktop and others</summary><div class="code"><pre id="mcpj">{esc(other)}</pre><button class="plain" data-copy="mcpj">Copy</button></div></details></section>'''
     return shell(br, "Connections", "/connections", body, busy=busy)
 
 
+def ai_state(cfg):
+    """The line on top of the chat: what really happened the last time this AI was asked."""
+    st = agent.status(cfg)
+    if not st["ok"]:
+        return '<i class="dot off"></i>Not connected. <a href="/connections#ai">Connect your AI</a>'
+    name = agent.AIS[st["ai"]][0]
+    if st["error"]:
+        return f'<i class="dot bad"></i>{name} is not answering. <a href="/connections#ai">Fix it</a>'
+    return f'<i class="dot"></i>{name}, connected'
+
+
 AIS_LABEL = {"claude-code": "Claude Code", "anthropic": "Anthropic API", "deepseek": "DeepSeek API"}
-AIS_HINT = {"claude-code": "Uses your own Claude plan, no API key. What it reads goes to Anthropic", "anthropic": "Needs ANTHROPIC_API_KEY. What it reads goes to Anthropic. Costs a few cents per answer, stops at $2 unless you change it",
-            "deepseek": "Needs DEEPSEEK_API_KEY. What it reads goes to DeepSeek. Billed per answer, stops at $2 unless you change it"}
+AIS_MISSING = {"claude-code": 'Not found on this computer. <a href="https://claude.com/claude-code">Install it</a>, sign in, then start this app again',
+               "anthropic": "No key found. Set ANTHROPIC_API_KEY before you start this app", "deepseek": "No key found. Set DEEPSEEK_API_KEY before you start this app"}
+AIS_HINT = {"claude-code": "Uses your own Claude plan, no API key. What it reads goes to Anthropic", "anthropic": "Your key was found. What it reads goes to Anthropic. Costs a few cents per answer, the test too, and stops at $2 unless you change it",
+            "deepseek": "Your key was found. What it reads goes to DeepSeek. Billed per answer, the test too, and stops at $2 unless you change it"}
 
 
 def shq(s):
     return s if re.fullmatch(r"[\w@%+=:,./-]+", s) else "'" + s.replace("'", "'\\''") + "'"
 
 
-def state(on, text):
-    return f'<span class="stat ok">{esc(text)}</span>' if on else ""
-
-
-def source_card(n, title, what, got, on, fields, tip, tok):
-    inputs = "".join(f'<label>{l}<input name="{f}" value="{esc(v)}" placeholder="{esc(h)}" {"" if f == "metric" else "required"} autocomplete="off" spellcheck="false"></label>' for f, l, v, h in fields)
-    token = (f'<label>Token<input type="password" name="token" placeholder="{"Leave empty to keep the saved one" if on else "Paste it here once"}" autocomplete="off" spellcheck="false"></label>'
-             f'<p class="tok">It goes into your Mac\'s Keychain, not into a file. Not on a Mac? Set {tok} before you start the app and leave this empty.</p>') if tok else ""
-    off = f'<button type="button" class="plain" data-disconnect="{n}">Disconnect</button>' if on or fields[0][2] and n == "database" else ""
-    return f'''<div class="src"><div class="sh"><div><h3>{title}</h3><p>{what}</p></div>{state(on, "Connected")}</div>{f'<p class="got">{esc(got)}</p>' if got else ""}
-<details class="more"><summary>{"Change or read again" if on else f"Connect {title}"}</summary><form data-source="{n}">{inputs}<p class="soft">{esc(tip)}</p>{token}<p class="err" role="alert"></p>
-<div class="acts"><button class="go">{"Read again" if on else "Connect"}</button>{off}</div></form></details></div>'''
+def connector(br, n):
+    title, what, fields, tip = FORMS[n]
+    got, cfg, tok = br.synced.get(n), br.cfg["sources"].get(n, {}), sources.TOKENS[n]
+    count = ", ".join(f"{len(got.get(k) or [])} {w}" for k, w in (("experiments", "past tests"), ("ideas", "ideas"), ("docs", "documents")) if got.get(k)) if got else ""
+    inputs = "".join(f'<label>{l}<input name="{f}" value="{esc(cfg.get(f, v))}" placeholder="{esc(h)}" {"" if f == "metric" else "required"} autocomplete="off" spellcheck="false"></label>' for f, l, v, h in fields)
+    off = f'<button type="button" class="plain" data-disconnect="{n}">Disconnect</button>' if got else ""
+    return f'''<div class="src"><div class="sh"><div><h3>{title}</h3><p>{what}</p></div>{'<span class="stat ok">Connected</span>' if got else ""}</div>{f'<p class="got">{esc(count or "Nothing found")}, read {esc(got["at"])}. {esc(got.get("note", ""))}</p>' if got else ""}
+<details class="more"><summary>{"Change or read again" if got else f"Connect {title}"}</summary><form data-source="{n}">{inputs}<p class="soft">{esc(tip)}</p>
+<label>Token<input type="password" name="token" placeholder="{"Leave empty to keep the saved one" if got else "Paste it here once"}" autocomplete="off" spellcheck="false"></label>
+<p class="tok">It goes into your Mac's Keychain, not into a file. Not on a Mac? Set {tok} before you start the app and leave this empty.</p><p class="err" role="alert"></p>
+<div class="acts"><button class="go">{"Read again" if got else "Connect"}</button>{off}</div></form></details></div>'''

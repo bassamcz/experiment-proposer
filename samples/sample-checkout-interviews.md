@@ -1,4 +1,4 @@
-# Checkout interviews, March 2026 (Confluence export, demo)
+# Checkout interviews, March 2026 (simulated sample)
 
 Eight shoppers bought a jacket while we watched.
 

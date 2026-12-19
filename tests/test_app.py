@@ -13,7 +13,7 @@ import llm
 import page
 
 
-def test_pages_render_and_escape_data():
+def test_pages_render_and_escape_data(home):
     b = brain.Brain()
     b.briefs[0] = b.briefs[0] | {"title": "<script>x</script>"}
     for html in (page.home(b), page.detail(b, b.briefs[0]), page.connections(b)):
@@ -85,12 +85,70 @@ def test_only_this_machine_can_use_it(server):
         assert ask(server, "GET", path)[0] == 200
 
 
-def test_demo_chat_works_without_an_ai_and_says_it_is_saved(server):
-    say = lambda t: [json.loads(x) for x in ask(server, "POST", "/api/chat", json.dumps({"messages": [{"role": "user", "text": t}]}))[1].splitlines()]
-    for q in page.STARTERS:
-        ev = say(q)
-        assert ev[-2]["type"] == "text" and "saved answer" in ev[-1]["by"]
-    assert say("something else")[0]["type"] == "error"
+def test_a_fresh_start_asks_for_three_things_and_ranks_nothing(fresh, server, monkeypatch):
+    monkeypatch.setattr(agent, "key_for", lambda n: False)
+    monkeypatch.setattr(agent, "claude_code", lambda *a: pytest.fail("no AI may be asked before it is connected"))
+    monkeypatch.setattr(agent, "ask_claude_code", lambda *a: pytest.fail("no AI may be asked before it is connected"))
+    monkeypatch.setattr(agent.shutil, "which", lambda n: "/bin/claude")  # on this computer, but never tested
+    home = lambda: ask(server, "GET", "/")[0]
+    say = lambda: json.loads(ask(server, "POST", "/api/chat", json.dumps({"messages": [{"role": "user", "text": "hi"}]}))[1].splitlines()[0])
+    html = ask(server, "GET", "/connections")[1]
+    assert home() == 302 and html.count(">Not connected<") == 3 and "Not connected. <a" in html and json.loads(ask(server, "GET", "/api/briefs")[1]) == []
+    assert "No AI is connected" in say()["text"]
+    for n in ("past-tests", "ideas"):
+        app.upload({"name": f"{n}.csv", "data": base64.b64encode(open(f"samples/sample-{n}.csv", "rb").read()).decode()})
+    brain.Brain(live=True)  # past tests alone: still not ready, so still nothing is sent
+    assert home() == 302 and ask(server, "GET", "/experiment/I09")[0] == 404 and agent.overview(app.current())["suggestions"] == []
+    app.connect({"source": "database", "settings": {"target": "samples/database"}})
+    assert home() == 302 and ask(server, "GET", "/connections")[1].count(">Connected<") == 2
+    monkeypatch.setattr(agent, "claude_code", lambda b, m: pretend_test(b, m))
+    app.connect_ai({"ai": "claude-code"})
+    assert home() == 200 and "connected" in page.ai_state(brain.load_config()) and app.briefs_json()
+    app.disconnect({"source": "database"})
+    assert home() == 200  # leaving the database out later does not send anyone back
+
+
+def pretend_test(b, m, off=0):
+    sql = m[0]["text"].split("once with: ")[1].split(". Then")[0]
+    r = b.db.query(sql)
+    yield {"type": "step", "tool": "run_sql", "ok": True, "input": {}, "result": r}
+    yield {"type": "text", "text": str(r["rows"][0][0] + off)}
+
+
+def test_an_ai_counts_as_connected_only_after_it_read_the_data(fresh, monkeypatch):
+    b = brain.Brain()
+    monkeypatch.setattr(agent.shutil, "which", lambda n: "/bin/claude")
+    for talk in (lambda b, m: iter([{"type": "text", "text": "Connected!"}]), lambda b, m: pretend_test(b, m, off=1), lambda b, m: (_ for _ in ()).throw(RuntimeError("Please run /login"))):
+        monkeypatch.setattr(agent, "claude_code", talk)
+        with pytest.raises(ValueError, match="could not read|/login"):
+            agent.connect(b, "claude-code")
+        assert "Not connected" in page.ai_state(brain.load_config())
+    monkeypatch.setattr(agent, "claude_code", pretend_test)
+    agent.connect(b, "claude-code")
+    assert "connected" in page.ai_state(brain.load_config()) and "Not connected" not in page.ai_state(brain.load_config())
+    monkeypatch.setattr(agent, "claude_code", lambda b, m: (_ for _ in ()).throw(RuntimeError("Please run /login")))
+    b = brain.Brain()
+    assert "/login" in list(agent.chat(b, [{"role": "user", "text": "hi"}]))[0]["text"]  # it broke later: say so, and recover
+    assert "is not answering" in page.ai_state(b.cfg) and "/login" in page.connections(b)
+    monkeypatch.setattr(agent, "claude_code", lambda b, m: iter([{"type": "text", "text": "hi"}]))
+    list(agent.chat(b, [{"role": "user", "text": "hi"}]))
+    assert "not answering" not in page.ai_state(b.cfg)
+
+
+def test_check_says_what_is_missing_and_finishes_the_setup(fresh, monkeypatch, capsys):
+    monkeypatch.setattr(agent, "key_for", lambda n: False)
+    assert app.check() == 1 and capsys.readouterr().out.count("MISSING") == 3
+    (fresh / "none.yaml").write_text("data_dir: worlds/holdout-101\nskip_database: true\nai: claude-code\njudge: rules\n")
+    monkeypatch.setattr(agent, "claude_code", pretend_test)
+    assert app.check() == 0 and "Ready" in capsys.readouterr().out and brain.Brain().ready
+
+
+def test_a_csv_without_the_right_columns_is_explained(fresh):
+    os_dir = brain.home("files")
+    brain.os.makedirs(os_dir)
+    open(brain.home("files", "export.csv"), "w").write("id,title,start,end,winner\n1,Red,2026-01-01,2026-01-09,yes\n")
+    html = page.connections(brain.Brain())
+    assert "export.csv is not a list of past tests yet" in html and "users_control" in html
 
 
 # ---------- the API chat loop, with a pretend model ----------
@@ -127,10 +185,11 @@ def test_chat_runs_tools_returns_errors_to_the_model_and_counts_spend(monkeypatc
 def test_own_data_is_judged_once_cached_outside_the_repo_and_survives_no_ai(home, monkeypatch):
     import shutil
     shutil.copytree("worlds/holdout-101", home / "mine")
-    (home / "none.yaml").write_text(f"data_dir: {home / 'mine'}\n")
+    (home / "none.yaml").write_text(f"data_dir: {home / 'mine'}\nai_tested: anthropic\nskip_database: true\n")
+    (home / "home" / "llm_cache.json").unlink()
     before = open("results/llm_cache.json").read()
     b = brain.Brain(live=True)  # no AI connected: rules, not a crash
-    assert b.judge == "rules" and not b.demo and b.briefs
+    assert b.judge == "rules" and b.briefs
     reply = json.dumps([{"id": "I01", "related": ["E02"], "duplicate_of": "", "shipped": False, "lift_low": 0.0, "lift_mid": 0.02, "lift_high": 0.04, "why": "a \u2014 b"}])
     seen = pretend(monkeypatch, [block(type="text", text=reply)])
     assert brain.Brain(live=True).judge == "claude-sonnet-5-5" and len(seen) == 1
@@ -141,7 +200,7 @@ def test_own_data_is_judged_once_cached_outside_the_repo_and_survives_no_ai(home
 
 def test_a_document_note_needs_a_real_quote(monkeypatch):
     b = brain.Brain()
-    doc = next(d for d in b.docs if "Rules" in d["title"])
+    doc = next(d for d in b.docs if "Rules for the site" in d["title"])
     rows = [{"id": "I09", "fit": "for", "note": "n", "doc": doc["id"], "quote": "this was never written there"},
             {"id": "I08", "fit": "for", "note": "n", "doc": doc["id"], "quote": "Email is our cheapest channel"}, {"id": "I15", "fit": "for", "note": "n", "doc": "gone", "quote": "x"}]
     monkeypatch.setattr(agent, "pick", lambda c: ("claude-code", "claude-code"))

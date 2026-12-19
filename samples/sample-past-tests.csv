@@ -1,0 +1,23 @@
+id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict
+E01,Remind basket holders the discount ends tonight,cart,Facebook,2026-01-05,2026-01-26,271,271,181,177,inconclusive
+E02,Photos of models wearing the garment,product,all,2026-01-17,2026-02-14,4859,4859,2483,2403,inconclusive
+E03,Guest checkout without account creation,cart,all,2026-01-25,2026-02-22,3658,3658,2428,2493,inconclusive
+E04,Breadcrumb back to category from item page,product,Email,2026-02-06,2026-03-13,2737,2737,1347,1457,won
+E05,App download banner at the top of item pages,product,all,2026-02-14,2026-03-28,7289,7289,3621,3802,won
+E06,Filter by size in stock,department,Facebook,2026-02-26,2026-04-02,451,451,321,319,inconclusive
+E07,Low stock warning when fewer than five remain,product,all,2026-03-10,2026-03-31,3644,3644,1838,1589,lost
+E08,Customer review snippets beside the photo,product,all,2026-03-18,2026-04-08,3644,3644,1819,1704,lost
+E09,Number of reviews on product tiles,department,all,2026-03-26,2026-04-30,4564,4564,3070,2943,lost
+E10,Chat widget that opens by itself,product,all,2026-04-06,2026-04-27,3644,3644,1804,1936,won
+E11,Filter listings by your saved size,department,all,2026-04-18,2026-05-02,1825,1825,1212,1250,inconclusive
+E12,Short video clip of the fabric in motion,product,Email,2026-04-29,2026-06-03,2737,2737,1385,1351,inconclusive
+E13,Autofill address from postcode,cart,all,2026-05-10,2026-05-24,1829,1829,1173,1281,won
+E14,Flash sale banner with hours remaining,department,all,2026-05-20,2026-07-01,5476,5476,3659,3257,lost
+E15,Complete the look carousel,product,all,2026-05-28,2026-07-09,7289,7289,3716,3678,inconclusive
+E16,Popular with shoppers like you note by the checkout button,cart,Facebook,2026-06-04,2026-06-25,271,271,185,173,inconclusive
+E17,Estimated arrival date under the price,product,Facebook,2026-06-11,2026-07-23,722,722,320,362,won
+E18,Survey prompt after adding to bag,cart,all,2026-06-18,2026-07-16,3658,3658,2507,2444,inconclusive
+E19,Recently viewed strip at the bottom of listings,department,Facebook,2026-06-30,2026-07-14,180,180,118,114,inconclusive
+E20,Delivery promise ribbon across category headers,department,Facebook,2026-07-07,2026-07-28,271,271,193,189,inconclusive
+E21,Personalised picks row at the top of the category,department,all,2026-07-16,2026-08-06,2738,2738,1833,1896,inconclusive
+E22,Sort by newest arrivals by default,department,all,2026-07-28,2026-09-08,5476,5476,3563,3876,won

@@ -187,12 +187,9 @@ class Brain:
         files_docs, files_tables, extra, errs = sources.read_folder("" if bare else home("files"))
         self.errors += errs
         folder = os.path.join(HERE, os.path.expanduser(cfg["data_dir"])) if cfg.get("data_dir") and not bare else ""
-        demo_folder = folder.startswith(os.path.join(HERE, "worlds") + os.sep)
-        # the demo steps aside as soon as any real source is connected, so made-up and real tests never mix
-        self.demo = demo_folder and not any(synced.values()) and not src.get("database") and not (files_tables or files_docs or extra)
         self.synced = {n: s for n, s in synced.items() if s}
         tables = {n: list(files_tables.get(n, [])) for n in evidence.COLUMNS}
-        if folder and (self.demo or not demo_folder):
+        if folder:
             for n in evidence.COLUMNS:
                 p = os.path.join(folder, f"{n}.csv")
                 if os.path.exists(p):
@@ -202,17 +199,19 @@ class Brain:
                 if s.get(n):
                     tables[n].append(pd.DataFrame(s[n]))
         docs = files_docs + [d for s in self.synced.values() for d in s.get("docs", [])]
-        doc_dir = os.path.join(HERE, "demo", "documents") if self.demo else "" if bare else os.path.expanduser(cfg.get("documents_dir") or "")
+        doc_dir = "" if bare else os.path.expanduser(cfg.get("documents_dir") or "")
         more, _, _, errs = sources.read_folder(doc_dir) if doc_dir else ([], {}, {}, [])
         self.docs, self.errors = docs + more, self.errors + errs
 
-        target = "demo/database" if self.demo else src.get("database", {}).get("target")
+        target, self.extra = src.get("database", {}).get("target"), extra
         self._from_database(tables, target, src.get("database", {}).get("queries") or {})
         frames = {n: pd.concat(t, ignore_index=True) if t else pd.DataFrame(columns=c) for (n, c), t in zip(evidence.COLUMNS.items(), tables.values())}
         self.w, self.unplaced = self._place(frames)
-        self._judge(live)
+        # nothing is ranked or sent to an AI before all three parts of the setup are there
+        self.ready = bool(len(self.w["experiments"]) and (target or cfg.get("skip_database")) and cfg.get("ai_tested"))
+        self._judge(live and self.ready)
         self._open(target, extra)
-        self._review(live)
+        self._review(live and self.ready)
 
     def _from_database(self, tables, target, queries):
         """`queries` (in proposer.local.yaml) are SELECTs that shape your own tables into the four this app needs."""
@@ -279,28 +278,32 @@ class Brain:
 
     def _judge(self, live):
         cfg, w = self.cfg, self.w
-        added = [a for a in read_json(home("added.json"), []) if a.get("demo", False) == self.demo and (a["surface"], a["segment"]) in set(zip(w["reach"].surface, w["reach"].segment))]
+        added = [a for a in read_json(home("added.json"), []) if not a.get("demo") and (a["surface"], a["segment"]) in set(zip(w["reach"].surface, w["reach"].segment))]
         judged, self.judge = [], "rules"
         if not w["ideas"].empty:
             judged = None
             if cfg["judge"] == "llm":
                 import agent
-                provider, model = ("anthropic", "claude-sonnet-5-5") if self.demo else agent.pick(cfg)
+                provider, model = agent.pick(cfg)
                 if provider:
                     def setup():
                         llm.PROVIDER, llm.MODEL = provider, model
-                        llm.CACHE = os.path.join(HERE, "results", "llm_cache.json") if self.demo else home("llm_cache.json")
-                        if not self.demo:
-                            llm.BUDGETS = {**llm.BUDGETS, model: cfg.get("llm_budget_usd", 2.0)}
+                        llm.CACHE = home("llm_cache.json")
+                        llm.BUDGETS = {**llm.BUDGETS, model: cfg.get("llm_budget_usd", 2.0)}
                     try:
                         with LOCK:
                             setup()
                             judged = proposer.judge_llm(w, live=False)
-                            if judged is None and live and not self.demo:
+                            if judged is None and live:
                                 llm.check_budget()
-                        if judged is None and live and not self.demo:
+                        if judged is None and live:
                             p = llm.prompt(evidence.pack_text(w))
-                            answer = llm.fetch(p, provider, model)  # can take a minute: no lock, or every page would wait for it
+                            try:
+                                answer = llm.fetch(p, provider, model)  # can take a minute: no lock, or every page would wait for it
+                            except Exception as e:
+                                agent.remember(provider, str(e))
+                                raise
+                            agent.remember(provider)
                             with LOCK:
                                 setup()
                                 llm._save(llm._key(p), *answer)
@@ -348,13 +351,10 @@ class Brain:
     # ---------- what the page, the chat and MCP ask for ----------
 
     def decisions(self):
-        return read_json(self.decisions_path(), {})
-
-    def decisions_path(self):
-        return home("demo-decisions.json" if self.demo else "decisions.json")  # demo ids must not mark your own ideas
+        return read_json(home("decisions.json"), {})
 
     def goal(self):
-        g = read_json(home("goal.json"), None) or (read_json(os.path.join(HERE, "demo", "goal.json"), None) if self.demo else None)
+        g = read_json(home("goal.json"), None)
         if g:
             g["gap"] = round(g["target"] - g["now"], 10)
         return g
@@ -408,7 +408,7 @@ class Brain:
         with LOCK:
             rows = read_json(home("added.json"), [])
             new = {"id": f"N{max([int(r['id'][1:]) for r in rows], default=0) + 1:02}", "title": title, "surface": surface, "segment": segment,
-                   "related": related, "why": " ".join(str(why).split())[:400], "demo": self.demo, "at": self.loaded_at}
+                   "related": related, "why": " ".join(str(why).split())[:400], "at": self.loaded_at}
             write_json(home("added.json"), rows + [new])
         return new | {"estimate": sized}
 
@@ -425,7 +425,7 @@ def group(b):
 
 def stamp():
     """Changes when anything the brain reads has changed, so long-running programs know when to reload."""
-    files = [LOCAL, os.path.join(HERE, "proposer.yaml")] + [p for p in glob.glob(os.path.join(HOME, "**", "*"), recursive=True) if not p.endswith(("decisions.json", "chat_spend.json", ".tmp"))]
+    files = [LOCAL, os.path.join(HERE, "proposer.yaml")] + [p for p in glob.glob(os.path.join(HOME, "**", "*"), recursive=True) if not p.endswith(("decisions.json", "chat_spend.json", "ai.json", ".tmp"))]
     return tuple(sorted((p, os.path.getmtime(p)) for p in files if os.path.exists(p)))
 
 

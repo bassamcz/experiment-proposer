@@ -1,4 +1,4 @@
-# Strategy 2027 (Confluence export, demo)
+# Strategy 2027 (simulated sample)
 
 ## Goal
 2,400 orders a week by the end of June 2027. We get there by turning more visitors into buyers, not by discounting.

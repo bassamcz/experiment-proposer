@@ -3,7 +3,9 @@
   .venv/bin/python app.py            then open http://127.0.0.1:8766
   PORT=9000 .venv/bin/python app.py
 
-Setup is on the Connections page, or done by your AI agent with INSTALL-WITH-AI.md.
+  .venv/bin/python app.py check      is everything connected? Asks your AI one real question
+
+The app asks for three things first: past experiments, a database, an AI. Your AI agent can do that with INSTALL-WITH-AI.md.
 Plain JSON for scripts (an AI agent should use mcp_server.py instead):
   GET  /api/briefs     ranked briefs with evidence, estimate, decision and a ready prompt
   POST /api/decide     {"id": "I12", "status": "approved" | "rejected" | "waiting"}
@@ -14,6 +16,7 @@ import base64
 import datetime as dt
 import json
 import os
+import sys
 import threading
 import time
 import traceback
@@ -103,7 +106,7 @@ def scheduler():
 def briefs_json():
     b = current()
     d, g = b.decisions(), b.goal()
-    return [x | {"decision": d.get(x["id"], {"status": "waiting"}), "goal": b.share(x), "documents_say": b.review.get(x["id"]), "prompt": page.ai_prompt(x, goal=g)} for x in b.briefs]
+    return [] if not b.ready else [x | {"decision": d.get(x["id"], {"status": "waiting"}), "goal": b.share(x), "documents_say": b.review.get(x["id"]), "prompt": page.ai_prompt(x, goal=g)} for x in b.briefs]
 
 
 # ---------- what the page can change ----------
@@ -117,7 +120,7 @@ def decide(a):
         d.pop(a["id"], None)
         if a["status"] != "waiting":
             d[a["id"]] = {"status": a["status"], "at": now()}
-        brain.write_json(b.decisions_path(), d)
+        brain.write_json(brain.home("decisions.json"), d)
 
 
 def goal(a):
@@ -141,7 +144,8 @@ def connect(a):
         if not cfg.get("target"):
             raise ValueError("Type the address of the database.")
         try:
-            brain.Database({}, cfg["target"])
+            if not brain.Database({}, cfg["target"]).schema:
+                raise ValueError("it opened, but there are no tables in it")
         except ValueError as e:
             raise ValueError(f"Not connected: {e}") from None
         except Exception:
@@ -176,6 +180,13 @@ def disconnect(a):
     if a.get("source") not in ("database", *sources.CONNECTORS):
         raise ValueError("unknown source")
     drop(a["source"])
+    if a["source"] == "database":
+        brain.save_settings({"skip_database": True})  # leaving it out later must not send anyone back to the setup
+
+
+def skip_database(a):
+    brain.save_settings({"skip_database": True})
+    run_soon()
 
 
 def upload(a):
@@ -209,10 +220,10 @@ def remove(a):
     os.remove(path)
 
 
-def choose_ai(a):
-    if a.get("ai") not in ("auto", *agent.AIS):
-        raise ValueError("unknown AI")
-    brain.save_settings({"ai": a["ai"]})
+def connect_ai(a):
+    if a.get("ai") not in agent.AIS:
+        raise ValueError("Pick one first.")
+    agent.connect(current(), a["ai"])
     run_soon()
 
 
@@ -221,7 +232,7 @@ def rerun(a):
     return {"message": "; ".join(NOW["brain"].errors) or "ranked"}
 
 
-POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": choose_ai, "/api/run": rerun}
+POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": connect_ai, "/api/skip-database": skip_database, "/api/run": rerun}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -256,15 +267,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(text, "text/css; charset=utf-8" if path == "/style.css" else "text/javascript; charset=utf-8")
         if path == "/api/busy":
             return self.json({"busy": NOW["busy"]})
+        if path == "/api/ai":
+            return self.json({"html": page.ai_state(brain.load_config())})
         try:
             if path == "/api/briefs":
                 return self.json(briefs_json())
             b = current()
+            if path == "/" and not b.ready:
+                self.send_response(302)
+                self.send_header("Location", "/connections")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
             if path == "/":
                 return self.reply(page.home(b, NOW["busy"]))
             if path == "/connections":
                 return self.reply(page.connections(b, NOW["busy"]))
-            if path.startswith("/experiment/") and b.brief(path.split("/", 2)[2]):
+            if b.ready and path.startswith("/experiment/") and b.brief(path.split("/", 2)[2]):
                 return self.reply(page.detail(b, b.brief(path.split("/", 2)[2])))
         except Exception as e:
             traceback.print_exc()
@@ -321,11 +339,41 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
 
+def check():
+    """For an AI agent that sets this up: read every source, ask the AI a real question, rank once. Exit code 0 when all is ready."""
+    for n in brain.load_config()["sources"]:
+        if n in sources.CONNECTORS:
+            try:
+                brain.sync(n)
+                print(f"ok       {n}: read")
+            except ValueError as e:
+                print(f"PROBLEM  {n}: {e}")
+    b = brain.Brain()
+    tests, skip = len(b.w["experiments"]), b.cfg.get("skip_database") and not b.cfg["sources"].get("database")
+    print(f"{'ok      ' if tests else 'MISSING '} past tests: {tests}, ideas: {len(b.w['ideas'])}, document parts: {len(b.docs)}")
+    print(f"{'ok      ' if b.db_ok or skip else 'MISSING '} database: {'connected' if b.db_ok else 'skipped' if skip else 'not connected. Connect one, or set skip_database: true'}")
+    try:
+        agent.connect(b, b.cfg.get("ai", "auto"))
+        ai = True
+        print(f"ok       AI: {agent.AIS[brain.load_config()['ai']][0]} answered a test question from your data")
+    except ValueError as e:
+        ai = False
+        print(f"MISSING  AI: {e}")
+    if tests and (b.db_ok or skip) and ai:
+        b = brain.Brain(live=True)
+        print(f"ok       ranked {len(b.briefs)} ideas, related tests picked by {'simple rules' if b.judge == 'rules' else b.judge}")
+    for e in b.errors:
+        print(f"PROBLEM  {e}")
+    print("Ready. Start the app." if b.ready else "Not ready yet.")
+    return 0 if b.ready and (b.db_ok or skip) and ai else 1
+
+
 def main():
+    if sys.argv[1:] == ["check"]:
+        sys.exit(check())
     port = int(os.environ.get("PORT", "8766"))
     NOW["ts"] = time.time()
-    if not current().demo:  # the demo has saved judgements; your own data is read and judged at start
-        run_soon()
+    run_soon()
     threading.Thread(target=scheduler, daemon=True).start()
     print(f"Experiment Proposer on http://127.0.0.1:{port}  (Ctrl+C to stop)")
     Server(("127.0.0.1", port), Handler).serve_forever()

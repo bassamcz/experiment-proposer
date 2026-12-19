@@ -1,0 +1,22 @@
+id,title,surface,segment
+I01,Larger product photos,product,all
+I02,Only a few left label on listing tiles,department,all
+I03,Newsletter signup popup after 10 seconds,department,all
+I04,Sticky filter bar on category pages,department,all
+I05,Price per wear calculator for outerwear,product,Email
+I06,Frequently bought together bundle,product,all
+I07,Push notification permission request on first visit,department,all
+I08,Free returns message on item pages,product,all
+I09,Add to bag straight from the listing grid,department,all
+I10,Show how many people bought this item today,product,all
+I11,Zoom on hover for item images,product,Facebook
+I12,Suggest matching accessories in the basket,cart,all
+I13,Size guide link next to the size selector,product,all
+I14,Let people pay without registering,cart,all
+I15,One page checkout form,cart,Email
+I16,Looping clip showing how the cloth moves,product,Email
+I17,Size reminder in the basket before paying,cart,all
+I18,Best seller badge in category listings,department,all
+I19,Drop the newsletter opt in step at payment,cart,all
+I20,Similar styles when a size is sold out,product,all
+I21,Second picture on tile hover in the catalogue,department,Facebook

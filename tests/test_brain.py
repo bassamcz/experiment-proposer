@@ -51,11 +51,11 @@ def test_your_database_is_attached_read_only(tmp_path):
             brain.Database({}, bad)
 
 
-def test_own_tables_are_shaped_by_queries_and_never_mix_with_the_demo(home, tmp_path):
+def test_own_tables_are_shaped_by_queries(fresh, tmp_path):
     folder = tmp_path / "db"
     folder.mkdir()
     (folder / "ab.csv").write_text("k,n,p,d1,d2,uc,uv,oc,ov\nT1,Bigger button,cart,2026-01-01,2026-01-15,1000,1000,100,120\nT2,No users,cart,2026-01-01,2026-01-15,0,10,0,1\n")
-    (home / "none.yaml").write_text(f"""sources:
+    (fresh / "none.yaml").write_text(f"""sources:
   database:
     target: {folder}
     queries:
@@ -63,7 +63,7 @@ def test_own_tables_are_shaped_by_queries_and_never_mix_with_the_demo(home, tmp_
       ideas: select 'J1' as id, 'Even bigger button' as title, 'cart' as surface, 'all' as segment
 """)
     b = brain.Brain()
-    assert not b.demo and list(b.w["experiments"].id) == ["T1"] and [x["id"] for x in b.briefs] == ["J1"] and "left out" in b.errors[0]
+    assert list(b.w["experiments"].id) == ["T1"] and [x["id"] for x in b.briefs] == ["J1"] and "left out" in b.errors[0]
     r = b.w["reach"].iloc[0]  # no reach table: the test's own traffic, 2,000 users over 2 weeks
     assert r.weekly_sessions == 1000 and r.conversion == 0.1
     assert b.goal() is None
@@ -121,7 +121,7 @@ def fake(monkeypatch):
     s.shutdown()
 
 
-def test_connectors_read_every_page_and_join_into_one_ranked_list(fake):
+def test_connectors_read_every_page_and_join_into_one_ranked_list(fresh, fake):
     at = {"url": fake, "email": "a@example.com"}
     brain.save_settings({"sources": {"growthbook": {"url": fake}, "jira": at | {"jql": "x"}, "confluence": at | {"space": "GROW"}}})
     gb = brain.sync("growthbook")
@@ -129,7 +129,7 @@ def test_connectors_read_every_page_and_join_into_one_ranked_list(fake):
     assert [i["id"] for i in brain.sync("jira")["ideas"]] == ["AB-1", "AB-2"]
     assert "No pop-ups & no timers" in brain.sync("confluence")["docs"][0]["text"]
     b = brain.Brain()
-    assert not b.demo and [x["id"] for x in b.briefs] == ["AB-1"] and [u["id"] for u in b.unplaced] == ["AB-2"]
+    assert [x["id"] for x in b.briefs] == ["AB-1"] and [u["id"] for u in b.unplaced] == ["AB-2"]
     assert b.search("customer call")[0]["source"] == "Jira"
 
 
@@ -150,8 +150,8 @@ def test_files():
     with zipfile.ZipFile(z, "w") as f:
         f.writestr("word/document.xml", '<w:document xmlns:w="u"><w:body><w:p><w:r><w:t>Hello </w:t></w:r><w:r><w:t>there</w:t></w:r></w:p></w:body></w:document>')
     assert sources.read_file("a.docx", z.getvalue())[0]["text"] == "Hello there"
-    docs, _, _, errors = sources.read_folder("demo/documents")
-    assert not errors and any(d["title"] == "test-review-2026.pptx, slide 3" and "Low stock warning" in d["text"] for d in docs)
+    docs, _, _, errors = sources.read_folder("samples")
+    assert not errors and any(d["title"] == "sample-test-review-2026.pptx, slide 3" and "Low stock warning" in d["text"] for d in docs)
 
 
 # ---------- new ideas and MCP ----------
@@ -186,7 +186,7 @@ def put(name, text):
     open(brain.home("files", name), "w").write(text)
 
 
-def test_bad_rows_are_left_out_and_named():
+def test_bad_rows_are_left_out_and_named(fresh):
     good = open("worlds/holdout-101/experiments.csv").read()
     put("tests.csv", good + "B1,Bad date,cart,all,garbage,2026-01-02,10,10,1,1,won\nB2,No orders,cart,all,2026-01-01,2026-01-20,10,10,1,,won\n"
         "B3,Too many,cart,all,2026-01-01,2026-01-20,10,10,1,99,won\nE03,Twice,cart,all,2026-01-01,2026-01-20,10,10,1,1,won\n")
@@ -194,12 +194,12 @@ def test_bad_rows_are_left_out_and_named():
     put("reach.csv", open("data/reach.csv").read() + "dead,all,0,0\nflat,all,100,0\n")
     b = brain.Brain()
     text = " ".join(b.errors)
-    assert len(b.w["experiments"]) == 22 and all(x in text for x in ("B1, B2, B3", "E03", "2 pages")) and not b.demo
+    assert len(b.w["experiments"]) == 22 and all(x in text for x in ("B1, B2, B3", "E03", "2 pages"))
     json.dumps([x["estimate"] for x in b.briefs], allow_nan=False)
     assert [u["id"] for u in b.unplaced] == ["I30", "I31"]
 
 
-def test_the_app_stays_up_when_the_data_is_hopeless():
+def test_the_app_stays_up_when_the_data_is_hopeless(fresh):
     import app
     import page
     put("experiments.csv", "id,title,surface,segment,start,end,users_control,users_variant,orders_control,orders_variant,verdict\nX,x,cart,all,garbage,g,1,1,1,1,won\n")
@@ -210,14 +210,6 @@ def test_the_app_stays_up_when_the_data_is_hopeless():
     with open(brain.LOCAL, "w") as f:
         f.write("a: [1\n")
     assert "proposer.local.yaml" in page.home(app.current())
-
-
-def test_own_documents_end_the_demo_and_decisions_stay_apart():
-    import app
-    app.decide({"id": "I09", "status": "approved"})
-    put("plan.md", "# Plan\nGrow abroad")
-    b = app.current()
-    assert not b.demo and not b.decisions() and {d["source"] for d in b.docs} == {"File"} and len(b.docs) == 1
 
 
 def test_an_idea_without_related_tests_is_not_called_a_loser():
@@ -245,7 +237,7 @@ def test_confluence_cannot_send_the_token_elsewhere(monkeypatch):
     assert not any("evil" in u for u in seen)
 
 
-def test_a_page_load_never_waits_for_the_ai_and_a_late_file_is_read(monkeypatch):
+def test_a_page_load_never_waits_for_the_ai_and_a_late_file_is_read(fresh, monkeypatch):
     import threading
     import app
     import llm
@@ -257,6 +249,7 @@ def test_a_page_load_never_waits_for_the_ai_and_a_late_file_is_read(monkeypatch)
         return "[]", [0, 0]
     monkeypatch.setattr(llm, "fetch", slow)
     monkeypatch.setattr(agent, "pick", lambda cfg: ("claude-code", "claude-code"))
+    brain.save_settings({"skip_database": True, "ai_tested": "claude-code"})
     for n in ("experiments", "ideas"):
         put(f"{n}.csv", open(f"worlds/holdout-101/{n}.csv").read())
     app.current()
@@ -273,7 +266,7 @@ def test_a_page_load_never_waits_for_the_ai_and_a_late_file_is_read(monkeypatch)
     assert not waited and app.NOW["brain"].judge == "claude-code" and app.NOW["brain"].brief("L1")
 
 
-def test_asana_with_a_token_typed_on_the_page(fake, monkeypatch):
+def test_asana_with_a_token_typed_on_the_page(fresh, fake, monkeypatch):
     import app
     import page
     kept = []

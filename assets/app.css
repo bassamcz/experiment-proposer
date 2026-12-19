@@ -87,6 +87,9 @@ form .soft,.tok{font-size:13.5px;margin-top:10px}.tok{color:var(--soft)}form .ac
 .opts{border:1px solid var(--line);padding:8px 22px}.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;margin:0!important;cursor:pointer}.opt+.opt{border-top:1px solid var(--line2)}.opt input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--green-ink)}.opt b{display:block}.opt:has(:disabled){cursor:default}.opt:has(:disabled) b{color:var(--soft2)}
 dialog{border:0;border-radius:18px;padding:26px;width:min(480px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(8,22,12,.35);color:var(--ink)}dialog::backdrop{background:rgba(20,33,22,.45)}dialog h2{margin-bottom:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair label{margin:0}
 
+.steps3{margin-top:22px}.steps3 .in>p:first-child{max-width:66ch;margin-bottom:12px}.steps3 .in .src{padding:14px 0 0}.steps3 .in>.src:last-child{margin-top:12px;border-top:1px solid var(--line)}.opts.bare{border:0;padding:0;margin:0}.plainsrc .file{margin-top:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}.dot.off{background:rgba(20,33,22,.3)}.dot.bad{background:var(--coral-ink)}
+
 /* chat */
 .chat{min-height:0;display:flex;flex-direction:column;background:var(--card);border-left:1px solid var(--line)}
 .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:18px 14px 14px 20px;border-bottom:1px solid var(--line2)}.ch>div{flex:1}.ch h2{font-size:17px}.ch p{font-size:12.5px;color:var(--soft2)}.ch .link{margin:-6px 0}
