@@ -26,7 +26,7 @@ It needs [uv](https://docs.astral.sh/uv/) (install it if it is missing). All tes
 
 1. **Where are your past test results?** A spreadsheet or export, GrowthBook, or tables in a database. Ask for ideas they
    have not tested yet too (a list, Asana or Jira), and where strategy and research are written down (files or Confluence).
-2. **Which database may the AI read?** Ask for a login that can only read. If they have none, the app works without it,
+2. **Which database may the AI read?** Ask for a login that can only read (a file is always opened read-only). If they have none, the app works without it,
    but the AI cannot look up numbers.
 3. **Which AI should answer?** Claude Code on this computer (their own plan, no key), or the Anthropic or DeepSeek API
    (needs a key, billed, stops at $2 unless changed). Do not pick a paid one without their yes.
@@ -67,6 +67,10 @@ Connections page. Not on a Mac: set them as environment variables. Postgres: `PG
 
 ## 5. The CSV files
 
+Their export will have other column names and words. Write new files with the columns below and leave their originals alone.
+Only `experiments.csv` is a must. No ids: number the rows (`E01`, `I01`). If you do not know which side was the old version
+("A" or "B"), ask. Getting that wrong turns every win into a loss.
+
 `experiments.csv`, one row per finished test:
 
 | id | title | surface | segment | start | end | users_control | users_variant | orders_control | orders_variant | verdict |
@@ -75,15 +79,16 @@ Connections page. Not on a Mac: set them as environment variables. Postgres: `PG
 
 `ideas.csv`, the backlog: `id, title, surface, segment`.
 
-`shipped.csv`, the release log: `date, change` (free text).
+`shipped.csv`, the release log, optional: `date, change` (free text).
 
-`reach.csv`, one row per surface and segment the ideas use: `surface, segment, weekly_sessions, conversion`
+`reach.csv`, optional, one row per surface and segment: `surface, segment, weekly_sessions, conversion`
 (sessions that reach that page in a normal week, and the share of them that convert).
 
 - `surface` is a page type in their words (for example cart, product, listing). Use the same words in all files.
-- `segment` is `all` or an audience (for example a traffic source). Every surface and segment used in
-  `experiments.csv` and `ideas.csv` needs a row in `reach.csv`. Pages with past tests can leave it out: their own traffic is used.
-- `verdict` is `won`, `lost` or `inconclusive`, as the team called it.
+- `segment` is `all` (everyone) or an audience (for example a traffic source).
+- An idea needs visits and conversion for its surface and segment. They come from the past tests there, else from
+  `reach.csv`: average weekly sessions over a recent normal period, and orders divided by sessions. Without either, the idea is set aside.
+- `verdict` is `won` (the new version was better), `lost` or `inconclusive`, as the team called it.
 - If their data is in a warehouse, write the SQL that produces these shapes into `queries` in step 3.
 
 File names do not matter, the columns do. `samples/` holds simulated examples. Never load them as the person's own data.
