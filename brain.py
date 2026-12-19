@@ -310,7 +310,9 @@ class Brain:
                             agent.remember(provider)
                             with LOCK:
                                 setup()
-                                llm._save(llm._key(p), *answer)
+                                llm._save(llm._key(p) + ("" if answer[0] else " empty"), *answer)  # an empty answer still cost money
+                                if not answer[0]:
+                                    raise RuntimeError("it gave no complete answer. Try again, or connect another AI")
                                 judged = proposer.judge_llm(w, live=False)
                         self.judge = model if judged is not None else "rules"
                     except Exception as e:  # no key, no network, budget used up: rank with the rules and say so

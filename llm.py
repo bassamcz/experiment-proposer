@@ -5,17 +5,22 @@ offline with no API key. LIVE=1 calls the API for prompts not in the cache.
 The prompt was frozen in the same commit as the worlds, before any estimator was tuned.
 """
 import hashlib
+import http.client
 import json
 import os
 import re
 import subprocess
+import types
+import urllib.error
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "results", "llm_cache.json")
 PROVIDER = os.environ.get("PROVIDER", "deepseek")
 MODEL = os.environ.get("MODEL") or {"deepseek": "deepseek-flash"}.get(PROVIDER, "claude-sonnet-5-5")
-# $ per million tokens (input, output), for the spend guard. DeepSeek is an upper bound, not its list price.
-PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "deepseek-flash": (1.0, 4.0),
+# $ per million tokens (input, output), for the spend guard. Read from the providers' price pages on 2026-12-19.
+# OpenAI input is its cache write price and DeepSeek its peak price: the highest a normal call can cost.
+PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "gpt-6.2-sol": (2.5, 10.0), "gemini-helium": (1.5, 7.5), "deepseek-flash": (0.3, 1.2),
           "claude-code": (0.0, 0.0), "own-agent": (0.0, 0.0)}  # your own plan, no API bill
 BUDGETS = {"claude-sonnet-5-5": 0.60, "deepseek-flash": 0.30, "claude-code": 1.0, "own-agent": 1.0}  # eval, per model; the app sets its own (app.py)
 
@@ -42,9 +47,11 @@ Reply with a JSON array only, one object per backlog idea, in backlog order:
 {pack}"""
 
 
-# Fixed on purpose: a key typed for one provider must never follow ANTHROPIC_BASE_URL to another host.
-URLS = {"anthropic": "https://api.anthropic.com", "deepseek": "https://api.deepseek.com/anthropic"}
-NAMES = {"anthropic": "Anthropic", "deepseek": "DeepSeek"}
+# The API providers. People pick a provider, the app picks the model: this is the one place it is set (`models` in proposer.yaml changes it).
+NAMES = {"anthropic": "Claude", "openai": "OpenAI", "gemini": "Gemini", "deepseek": "DeepSeek"}
+MODELS = {"anthropic": "claude-sonnet-5-5", "openai": "gpt-6.2-sol", "gemini": "gemini-helium", "deepseek": "deepseek-flash"}
+# Fixed on purpose: a key typed for one provider must never follow ANTHROPIC_BASE_URL or OPENAI_BASE_URL to another host.
+URLS = {"anthropic": "https://api.anthropic.com", "openai": "https://api.openai.com", "gemini": "https://generativelanguage.googleapis.com", "deepseek": "https://api.deepseek.com/anthropic"}
 
 
 def _cache():
@@ -64,27 +71,107 @@ def _client(provider, key=None):
 
 
 def send(provider, key=None, **k):
-    """One API call. A failure becomes one plain sentence with the real reason, and never holds the key."""
+    """One API call in the shape of Anthropic's Messages API, whoever answers. A failure becomes one plain sentence with the real reason, and never holds the key."""
+    if provider in ("openai", "gemini"):
+        try:
+            return (_openai if provider == "openai" else _gemini)(key, **k)
+        except (KeyError, TypeError, IndexError):
+            raise RuntimeError(f"{NAMES[provider]} sent an answer this app cannot read. Try again.") from None
     import anthropic
+    k |= {"thinking": {"type": "disabled"}} if provider == "deepseek" else {"output_config": {"effort": "low"}}  # DeepSeek's thinking once ran past 8000 tokens with no answer
     try:
         return _client(provider, key).messages.create(**k)
+    except anthropic.APIConnectionError as e:
+        raise RuntimeError(reason(provider, "timeout" if isinstance(e, anthropic.APITimeoutError) else "offline")) from None
     except anthropic.AnthropicError as e:
-        raise RuntimeError(reason(e, provider, key)) from None
+        raise RuntimeError(reason(provider, getattr(e, "status_code", None), getattr(e, "body", None) or str(e), key)) from None
 
 
-def reason(e, provider, key=None):
-    import anthropic
-    name, code, body = NAMES[provider], getattr(e, "status_code", None), getattr(e, "body", None)
-    inner = body.get("error", body) if isinstance(body, dict) else body
-    said = " ".join(str(inner.get("message") if isinstance(inner, dict) and inner.get("message") else e).split())
-    said = (said.replace(key, "[key]") if key else said)[:200]  # scrub first: a cut could leave half a key
-    if isinstance(e, anthropic.APITimeoutError):
+def _post(provider, key, path, body):
+    """OpenAI and Gemini over plain HTTP. A redirect is an error, because it could carry the key to another host."""
+    import sources
+    req = urllib.request.Request(URLS[provider] + path, json.dumps(body).encode(), {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.build_opener(sources._NoRedirect).open(req, timeout=240) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        text = e.read().decode(errors="replace")
+        try:
+            said = json.loads(text)
+        except ValueError:
+            said = text
+        raise RuntimeError(reason(provider, e.code, said, key)) from None
+    except ValueError:
+        raise RuntimeError(f"{NAMES[provider]} sent an answer this app cannot read. Try again.") from None
+    except (OSError, http.client.HTTPException) as e:
+        raise RuntimeError(reason(provider, "timeout" if isinstance(getattr(e, "reason", e), TimeoutError) else "offline")) from None
+
+
+class Turn(list):
+    """The blocks of one answer, plus what the provider sent, which has to go back unchanged in the next call."""
+    raw = None
+
+
+def _reply(blocks, raw, used, cut):
+    content = Turn(types.SimpleNamespace(**b) for b in blocks)
+    content.raw = raw
+    return types.SimpleNamespace(content=content, usage=types.SimpleNamespace(input_tokens=used[0], output_tokens=used[1]), stop_reason="max_tokens" if cut else "end_turn")
+
+
+def _tool_use(id, name, arguments):
+    try:
+        args = json.loads(arguments or "{}")
+    except ValueError:
+        args = {}  # the tool then says what is missing, and the model tries again
+    return {"type": "tool_use", "id": id, "name": name, "input": args if isinstance(args, dict) else {}}
+
+
+def _openai(key, model, max_tokens, messages, system="", tools=()):
+    """The Responses API: OpenAI's newer models take no tools over Chat Completions unless reasoning is off, and this one cannot turn it off."""
+    items = []
+    for m in messages:
+        c = m["content"]
+        items += [{"role": m["role"], "content": c}] if isinstance(c, str) else c.raw if m["role"] == "assistant" else [{"type": "function_call_output", "call_id": r["tool_use_id"], "output": r["content"]} for r in c]
+    r = _post("openai", key, "/v1/responses", {"model": model, "input": items, "store": False, "max_output_tokens": max_tokens, "reasoning": {"effort": "low"}}
+              | ({"instructions": system} if system else {})
+              | ({"tools": [{"type": "function", "name": t["name"], "description": t["description"], "parameters": t["input_schema"], "strict": False} for t in tools]} if tools else {}))
+    blocks = []
+    for i in r["output"]:
+        if i["type"] == "message":
+            blocks += [{"type": "text", "text": c["text"]} for c in i["content"] if c["type"] == "output_text"]
+        elif i["type"] == "function_call":
+            blocks.append(_tool_use(i["call_id"], i["name"], i["arguments"]))
+    return _reply(blocks, r["output"], (r["usage"]["input_tokens"], r["usage"]["output_tokens"]), r.get("status") == "incomplete")
+
+
+def _gemini(key, model, max_tokens, messages, system="", tools=()):
+    """Gemini through its OpenAI-compatible Chat Completions. Its answer carries a thought signature that has to come back."""
+    talk = [{"role": "system", "content": system}] if system else []
+    for m in messages:
+        c = m["content"]
+        talk += [{"role": m["role"], "content": c}] if isinstance(c, str) else [c.raw] if m["role"] == "assistant" else [{"role": "tool", "tool_call_id": r["tool_use_id"], "content": r["content"]} for r in c]
+    r = _post("gemini", key, "/v1beta/openai/chat/completions", {"model": model, "messages": talk, "max_completion_tokens": max_tokens, "reasoning_effort": "low"}
+              | ({"tools": [{"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["input_schema"]}} for t in tools]} if tools else {}))
+    msg, u = r["choices"][0]["message"], r["usage"]
+    blocks = ([{"type": "text", "text": msg["content"]}] if msg.get("content") else []) + [_tool_use(c["id"], c["function"]["name"], c["function"]["arguments"]) for c in msg.get("tool_calls") or []]
+    # total minus prompt, so thinking tokens are counted as output like the bill does
+    return _reply(blocks, msg, (u["prompt_tokens"], max(u["completion_tokens"], u.get("total_tokens", 0) - u["prompt_tokens"])), r["choices"][0].get("finish_reason") == "length")
+
+
+def reason(provider, code, body=None, key=None):
+    name = NAMES[provider]
+    if code == "timeout":
         return f"{name} took too long to answer. Try again."
-    if isinstance(e, anthropic.APIConnectionError):
+    if code == "offline":
         return f"{name} could not be reached. Is this computer online?"
-    if code == 401:
-        return f"{name} refused this key (401). Copy it again, or make a new one."
-    if code == 402 or re.search(r"credit|balance|billing", said, re.I):
+    body = body[0] if isinstance(body, list) and body else body  # Gemini wraps its error in a list
+    inner = body.get("error", body) if isinstance(body, dict) else body
+    kind = str(inner.get("code")) if isinstance(inner, dict) else ""
+    said = " ".join(str(inner.get("message") if isinstance(inner, dict) and inner.get("message") else inner).split())
+    said = (said.replace(key, "[key]") if key else said)[:200]  # scrub first: a cut could leave half a key
+    if code == 401 or code == 400 and re.search(r"valid api key|api key not valid", said, re.I):  # Gemini answers 400 to a wrong key
+        return f"{name} refused this key ({code}). Copy it again, or make a new one."
+    if code == 402 or kind in ("insufficient_quota", "credit_balance_exhausted") or code != 429 and re.search(r"credit|balance|billing", said, re.I):
         return f"This {name} account has no credit to use. Add some on its billing page. {name} said: {said}"
     if code == 429:
         return f"{name} says this key has reached a limit (429). It said: {said}"
@@ -95,7 +182,7 @@ def reason(e, provider, key=None):
 
 def cost(model, used):
     """Dollars for [input tokens, output tokens], at PRICES."""
-    pin, pout = PRICES.get(model, (5.0, 25.0))
+    pin, pout = PRICES.get(model, (10.0, 50.0))  # an unknown model counts as an expensive one
     return (used[0] * pin + used[1] * pout) / 1e6
 
 
@@ -131,10 +218,9 @@ def fetch(p, provider, model, key=None):
     if provider == "claude-code":
         import agent
         return agent.ask_claude_code(p), [0, 0]
-    # DeepSeek without thinking (in Watchdog, thinking ran past 8000 tokens with no answer); Sonnet adaptive, low effort
-    extra = {"thinking": {"type": "disabled"}} if provider == "deepseek" else {"output_config": {"effort": "low"}}
-    msg = send(provider, key, model=model, max_tokens=16000, messages=[{"role": "user", "content": p}], **extra)
-    return "".join(b.text for b in msg.content if b.type == "text"), [msg.usage.input_tokens, msg.usage.output_tokens]
+    msg = send(provider, key, model=model, max_tokens=16000, messages=[{"role": "user", "content": p}])
+    text = "" if msg.stop_reason == "max_tokens" else "".join(b.text for b in msg.content if b.type == "text")  # half a list would look like a finished one
+    return text, [msg.usage.input_tokens, msg.usage.output_tokens]
 
 
 def _save(key, text, usage):

@@ -348,39 +348,44 @@ def database_step(br):
 <p class="soft">Use a login that can only read. For Postgres, set the password as PGPASSWORD before you start the app.</p><p class="err" role="alert"></p><div class="acts"><button class="{"plain" if br.db_ok else "go"}">{"Read again" if br.db_ok else "Connect"}</button>{off}{skip}</div></form>'''
 
 
-def ai_step(br):
-    """Two routes of equal weight: the person's own AI, or an API key typed here."""
-    st, keys = agent.status(br.cfg), {k: agent.key_for(k) for k in agent.APIS}
-    claude, on = agent.available()["claude-code"], lambda k: st["connected"] and st["ai"] == k
-    off = lambda k, text: f'<button type="button" class="plain" data-ai-off="{k}">{text}</button>'
-    tag = lambda k: '<span class="stat ok">Connected</span>' if on(k) else ""
-    bad = f'<div class="problem">{esc(agent.AIS[st["ai"]][0])} did not answer the last time: {esc(st["error"])}</div>' if st["error"] else ""
-    api_first = st["ai"] in agent.APIS or not claude  # which of the two buttons is the filled one
-    look = lambda first, k: "plain" if on(k) or not first else "go"
-    cur = st["ai"] if st["ai"] in agent.APIS else next((k for k in agent.APIS if keys[k]), "anthropic")
-    cap = [br.cfg.get("chat_budget_usd", 2.0), br.cfg.get("llm_budget_usd", 2.0)]
+def agent_line(id):
+    """The one line that has the person's own AI agent do the whole setup, or what is left of it."""
+    return f'''<div class="code"><code id="{id}">Set up Experiment Proposer for me: follow {esc(SHOWN)}/INSTALL-WITH-AI.md</code><button type="button" class="plain" data-copy="{id}">Copy</button></div>'''
 
-    def provider(k):
-        test, rank = agent.costs(br, k)
-        have = {"env": f"Uses the key from {sources.TOKENS[k]}. ", "saved": "Its key is saved in your Keychain. ", "": ""}[keys[k]]
-        then = f", ranking your ideas right after it about {usd(rank)}" if rank else ""
-        return f'''<label class="opt"><input type="radio" name="ai" value="{k}" required{" checked" if k == cur else ""}><span><b>{AIS_LABEL[k]}</b> {tag(k)}<small>{have}What it reads goes to {llm.NAMES[k]}. The test costs about {usd(test)}{then}. Used so far: ${sum(agent.spent(br, k)):.2f}</small></span></label>'''
-    mine = (f'''<form data-ai><input type="hidden" name="ai" value="claude-code"><p class="soft">Found on this computer. It runs on your own Claude plan. What it reads goes to Anthropic.</p><p class="err" role="alert"></p>
-<div class="acts"><button class="{look(not api_first, "claude-code")}">{"Test again" if on("claude-code") else "Connect and test"}</button>{off("claude-code", "Disconnect") if st["ok"] and st["ai"] == "claude-code" else ""}</div></form>''' if claude else
-            '<p class="soft">Not found on this computer. <a href="https://claude.com/claude-code">Install it</a>, sign in, then start this app again.</p>')
-    ask = f"Be the AI for Experiment Proposer. It is in {SHOWN}. Follow the part \"Be the AI yourself\" in INSTALL-WITH-AI.md."
-    return f'''<p>It links your ideas to your past tests and answers in the chat. To do that it is sent your questions, the idea list and the rows or passages it looks up.</p>{bad}
-<div class="routes"><section class="route"><h3>Use your own AI</h3><p class="soft">No key, no API bill.</p>
-<h4>Claude Code {tag("claude-code")}</h4>{mine}
-<h4>Cursor, Codex, Gemini or another agent {tag("own-agent")}</h4><p class="soft">It ranks your ideas itself, and you ask it in its own chat instead of this page. Paste this into it, then reload this page:</p>
-<div class="code"><code id="ownask">{esc(ask)}</code><button type="button" class="plain" data-copy="ownask">Copy</button></div>{f'<div class="acts" data-own><p class="err" role="alert"></p>{off("own-agent", "Disconnect")}</div>' if st["ok"] and st["ai"] == "own-agent" else ""}</section>
-<section class="route"><h3>Use an API key</h3><p class="soft">Paid per use, on your own account.</p>
-<form data-ai><fieldset class="opts bare"><legend class="sr">Whose key is it</legend>{"".join(provider(k) for k in agent.APIS)}</fieldset>
-<label>Key<input type="password" name="key" placeholder="{"Leave empty to use the saved one" if any(keys.values()) else "Paste it here once"}" autocomplete="off" spellcheck="false"></label>
-<p class="tok">Get one from <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">Anthropic</a> or <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">DeepSeek</a>. {KEEP}</p>
-<p class="cap"><b>Spending cap:</b> the app makes no new calls after ${cap[0]:.2f} for the chat and ${cap[1]:.2f} for ranking, in total, per provider. Change it in proposer.yaml.</p><p class="err" role="alert"></p>
-<div class="acts"><button class="{look(api_first, st["ai"])}">{"Test again" if st["connected"] and st["ai"] in agent.APIS else "Connect and test"}</button>{"".join(off(k, f"Remove the {llm.NAMES[k]} key") for k in agent.APIS if keys[k] == "saved")}{off(st["ai"], "Disconnect") if st["ok"] and keys.get(st["ai"]) == "env" else ""}</div></form></section></div>
-<p class="soft">The test asks one real question that can only be answered from your data. It takes up to a minute.</p>'''
+
+def ai_step(br):
+    """Pick who answers: a tool that is already signed in here, or a provider and its key. People never pick a model."""
+    st, keys = agent.status(br.cfg), {k: agent.key_for(k) for k in agent.APIS}
+    claude, cur = agent.available()["claude-code"], st["ai"] if st["ok"] else None
+    off = lambda k, text: f'<button type="button" class="plain" data-ai-off="{k}">{text}</button>'
+    bad = f'<div class="problem">{esc(agent.AIS[st["ai"]])} did not answer the last time: {esc(st["error"])}</div>' if st["error"] else ""
+    now = ""
+    if cur:
+        again = "" if cur == "own-agent" else f'<button class="{"go" if st["error"] else "plain"}">Test again</button>'
+        used = f" Used so far: ${sum(agent.spent(br, cur)):.2f}." if cur in agent.APIS else ""
+        what = "Your AI agent ranks your ideas. Ask it in its own chat." if cur == "own-agent" else f"{agent.AIS[cur]} ranks your ideas and answers in the chat.{used}"
+        now = f'''<form data-ai><input type="hidden" name="ai" value="{cur}"><p>{what}</p><p class="err" role="alert"></p><div class="acts">{again}{off(cur, f"Remove the {llm.NAMES[cur]} key" if keys.get(cur) == "saved" else "Disconnect")}</div></form>'''
+    click = ""
+    if claude and cur != "claude-code":
+        click = ('''<form data-ai class="oneclick"><input type="hidden" name="ai" value="claude-code"><div><h3>Claude Code</h3><p class="soft">Signed in on this computer. No key, no API bill.</p></div><button class="go">Connect</button><p class="err" role="alert"></p></form>''' if agent.claude_signed_in() else
+                 '''<div class="oneclick"><div><h3>Claude Code</h3><p class="soft">Found on this computer, but not signed in. Run claude in a terminal, sign in, then reload this page.</p></div></div>''')
+    most = max(sum(agent.costs(br, k)) for k in agent.APIS)
+    cap = [br.cfg.get("chat_budget_usd", 2.0), br.cfg.get("llm_budget_usd", 2.0)]
+    names = "".join(f'''<label><input type="radio" name="ai" value="{k}" required{" checked" if k == st["ai"] else ""}><span>{n}{f"<small>key {'saved' if keys[k] == 'saved' else 'found'}</small>" if keys[k] else ""}</span></label>''' for k, n in llm.NAMES.items())
+    fold = bool(click) and not cur and st["ai"] not in agent.APIS  # one choice at a time
+    key = f'''<form data-ai>{"" if fold else "<h3>Use an API key</h3>"}<fieldset class="provs"><legend class="sr">Provider</legend>{names}</fieldset>
+<label>Key<input type="password" name="key" placeholder="{"Leave empty to use the saved one" if any(keys.values()) else "Paste it here"}" autocomplete="off" spellcheck="false"></label>
+<p class="soft cap">Connecting costs up to about {usd(most)}. The app makes no new calls after ${cap[0]:.2f} for the chat and ${cap[1]:.2f} for ranking. Keys were only tested with a pretend provider so far, not a real account.</p><p class="err" role="alert"></p>
+<div class="acts"><button class="{"plain" if click or cur else "go"}">Connect</button>{"".join(off(k, f"Remove the {llm.NAMES[k]} key") for k in agent.APIS if keys[k] == "saved" and k != cur)}</div></form>'''
+    links = ", ".join(f'<a href="{u}" target="_blank" rel="noreferrer">{llm.NAMES[k]}</a>' for k, u in KEYS.items())
+    more = f'''<details class="more"><summary>Where to get a key, and what is sent</summary><p class="soft">Get a key from {links}. {KEEP}</p>
+<p class="soft">The AI is sent your questions, the idea list, and the rows and passages it looks up. Google may use what is sent with a free Gemini key to improve its products.</p>
+<p class="soft">Connecting asks one real question about your data. Only Claude Code has done that with a real account.</p></details>'''
+    if cur:
+        return f'''{bad}{now}<details class="more"><summary>Use another AI</summary>{click}{key}<h3>Or your own AI agent</h3><p class="soft">Disconnect the AI above, then give your agent this line.</p>{agent_line("ownask")}{more}</details>'''
+    if fold:
+        return f'{bad}{click}<details class="more"><summary>Use an API key instead</summary>{key}{more}</details>'
+    return f"{bad}{click}{key}{more}"
 
 
 def usd(x):
@@ -402,14 +407,13 @@ def connections(br, busy=False):
                "Skipped. The AI cannot look up numbers for you" if br.cfg.get("skip_database") else "So the AI can look up your numbers")
     steps = [("tests", "Past experiments", found(br) or "What you tested before and how it ended", bool(len(br.w["experiments"])), None, tests_step(br)),
              ("database", "Database", db_text, br.db_ok or bool(br.cfg.get("skip_database")) and not db_set, None if br.db_ok else "Skipped", database_step(br)),
-             ("ai", "Your AI", f"{agent.AIS[st['ai']][0]}, last answered {st['ok']}" if st["ok"] else "It ranks your ideas and answers in the chat", st["connected"], None, ai_step(br))]
+             ("ai", "Your AI", f"{agent.AIS[st['ai']]}, last answered {st['ok']}" if st["ok"] else "It ranks your ideas and answers in the chat", st["connected"], None, ai_step(br))]
     todo = next((s[0] for s in steps if not s[3]), None)
     rows = "".join(f'''<details class="row" id="{i}"{" open" if i == todo else ""}><summary><span class="rk">{n}</span><span class="rt"><span class="tname">{t}</span><span class="tmeta">{esc(sub)}</span></span>
 <span class="chips"><span class="stat {"off" if word or not ok else "ok"}">{(word or "Connected") if ok else "Not connected"}</span></span><span class="cv" aria-hidden="true"></span></summary><div class="in">{inner}</div></details>''' for n, (i, t, sub, ok, word, inner) in enumerate(steps, 1))
     if not br.ready:
-        ask = f"Set up Experiment Proposer for me. It is in {SHOWN}. Follow INSTALL-WITH-AI.md from step 2."
-        body = f'''<h1>Connect three things to start</h1><p class="sub">Nothing is ranked until they are here. Everything is only read, and copies stay on this computer.</p>{problems(br)}
-<section class="card selfdo"><h2>Your own AI can do this for you</h2><p>Paste this into Claude Code, Cursor or any coding agent. It asks you for the three things and connects them.</p><div class="code"><code id="agentask">{esc(ask)}</code><button class="plain" data-copy="agentask">Copy</button></div></section>
+        body = f'''<h1>Connect three things to start</h1><p class="sub">Past experiments, a database and an AI. Copies stay on this computer.</p>{problems(br)}
+<section class="card selfdo"><h2>Give this line to your AI agent</h2><p>Claude Code, Codex, Cursor, Antigravity or another one. It sets up everything and asks you what it needs.</p>{agent_line("agentask")}</section>
 <h2 class="bandh">Or do it here</h2><div class="list steps3">{rows}</div>'''
         return shell(br, "Set up", "/connections", body, busy=busy)
     cmd = f"claude mcp add experiments -- {shq(sys.executable)} {shq(os.path.join(HERE, 'mcp_server.py'))}"
@@ -429,7 +433,7 @@ def ai_state(cfg):
     st = agent.status(cfg)
     if not st["ok"]:
         return '<i class="dot off"></i>Not connected. <a href="/connections#ai">Connect your AI</a>'
-    name = agent.AIS[st["ai"]][0]
+    name = agent.AIS[st["ai"]]
     if st["ai"] == "own-agent":
         return f'<i class="dot"></i>{name} ranks here. Ask it in its own chat'
     if st["error"]:
@@ -437,9 +441,9 @@ def ai_state(cfg):
     return f'<i class="dot"></i>{name}, connected'
 
 
-KEEP = ("It is saved in your Mac's Keychain once the test passes, never in a file." if sys.platform == "darwin" else
-        "Only a Mac can save it for you. Here, set ANTHROPIC_API_KEY or DEEPSEEK_API_KEY before you start the app and leave this empty.")
-AIS_LABEL = {"anthropic": "Anthropic, Claude Sonnet 5.5", "deepseek": "DeepSeek, V4 Flash"}
+KEEP = ("It is saved in your Mac's Keychain once it works, never in a file." if sys.platform == "darwin" else
+        f"Only a Mac can save it for you. Here, set {', '.join(sources.TOKENS[k] for k in llm.NAMES)} before you start the app and leave the key empty.")
+KEYS = {"anthropic": "https://platform.claude.com/settings/keys", "openai": "https://platform.openai.com/api-keys", "gemini": "https://aistudio.google.com/apikey", "deepseek": "https://platform.deepseek.com/api_keys"}
 
 
 def shq(s):

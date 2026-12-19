@@ -84,8 +84,8 @@ grid is in `results/tune-grid.txt`.
 | Random order | 31% (25%) | | | | | | |
 | Biggest page first | 35% (4%) | 7 | 0/30 | 0 | | | |
 | Rules | 34% (0%) | 9 | 0/30 | 0 | 150/1535 | 104/355 | 112/180 |
-| DeepSeek V4 Flash, code estimates | 68% (15%) | 2 | 17/30 | 0 | 249/342 | 216/355 | 144/180 |
-| DeepSeek V4 Flash, own estimates | 60% (19%) | 2 | 17/30 | 0 | 249/342 | 216/355 | 116/180 |
+| DeepSeek V4.1 Flash, code estimates | 68% (15%) | 2 | 17/30 | 0 | 249/342 | 216/355 | 144/180 |
+| DeepSeek V4.1 Flash, own estimates | 60% (19%) | 2 | 17/30 | 0 | 249/342 | 216/355 | 116/180 |
 | Claude Sonnet 5.5, code estimates | 69% (20%) | 0 | 27/30 | 4 | 280/377 | 244/355 | 146/180 |
 | Claude Sonnet 5.5, own estimates | 66% (20%) | 0 | 27/30 | 4 | 280/377 | 244/355 | 117/180 |
 
@@ -95,8 +95,8 @@ grid is in `results/tune-grid.txt`.
 - Cross-check: the value of the top 5 recomputed from `results/holdout.json` top-5 ids and `worlds/truth.json`
   alone, without `scoring.py`, gives the same 34%, 68% and 69%.
 - Median signal to noise (spread of true lever effects over the noise of one past test): 2.8 on holdout.
-- Spend, 2026-12-17: Claude Sonnet 5.5 $0.43, DeepSeek V4 Flash $0.15 (prices in `llm.py`: Sonnet at its
-  list price of $2 and $10 per million input and output tokens; DeepSeek at an assumed upper bound). 16 calls each, one per shop, none discarded. Every reply is in `results/llm_cache.json` with its token counts.
+- Spend, 2026-12-17: Claude Sonnet 5.5 $0.43, DeepSeek V4.1 Flash $0.05 (prices in `llm.py`: Sonnet at its
+  list price of $2 and $10 per million input and output tokens; DeepSeek at its peak price of $0.30 and $1.20). 16 calls each, one per shop, none discarded. Every reply is in `results/llm_cache.json` with its token counts.
 
 ## Limits
 
@@ -112,7 +112,8 @@ grid is in `results/tune-grid.txt`.
 - thelook's traffic is small (about 2,400 item-page sessions a week), so many past tests are noisy, and
   ideas for a single traffic source are mostly too small to test.
 - The eval covers ranking a backlog. New ideas from the chat are not part of it: there is no ground truth for that.
-- The scored replies came from the Anthropic and DeepSeek APIs. Claude Code gets the same prompt, but its replies were not scored.
+- The scores belong to Claude Sonnet 5.5 and DeepSeek V4.1 Flash, called through their APIs. Claude Code, OpenAI and Gemini get the same
+  prompt, but their replies were not scored. A provider can also change the model behind a name.
 
 ## The app around the ranking (not part of the eval)
 
@@ -130,7 +131,8 @@ grid is in `results/tune-grid.txt`.
   go on without one) and an AI that passed the connection test. The test asks for `SELECT <random number> + count(*) FROM
   past_tests` through the same path as the chat. It passes only if the query ran and the answer holds the right number.
 - **API keys.** A typed key is tested first and saved in the Mac's Keychain only if it works, under this app's own name. A key
-  is sent to its provider's fixed address, also when `ANTHROPIC_BASE_URL` points elsewhere. Costs shown before a test
+  is sent to its provider's fixed address, also when `ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL` points elsewhere. The default model of each
+  provider is set in `llm.py` and can be changed with `models` in `proposer.yaml`. Costs shown before a test
   are estimates (3 characters counted as one token, rounded up). What was used is counted from the tokens the provider reports.
 - **Your own agent as the AI.** It gets the same prompt as the API and returns the same JSON. The app checks that every
   idea has a judgement and every cited test exists. How well a given agent does this was not scored.
@@ -145,7 +147,8 @@ grid is in `results/tune-grid.txt`.
 | Part | State |
 |---|---|
 | Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
-| Anthropic API and DeepSeek in the app | Only against a pretend provider on this computer: a good key, a wrong key, no credit, no network. Never with a real key. DeepSeek with tools was never tried |
+| Claude, OpenAI, Gemini and DeepSeek keys in the app | Only against pretend providers on this computer, built from the official docs: a good key, a wrong key, no credit, no network. Never with a real key. The scores above used real Claude and DeepSeek keys, but only for the ranking prompt, without tools |
+| Codex, Antigravity and other agents | No button for them. They use the line for AI agents. Not tried one by one |
 | Another agent as the AI (`app.py rank`) | Followed once by an agent from a fresh clone, with the sample files. Two unclear lines in the guide were fixed after that |
 | Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
 | GrowthBook, Asana, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |

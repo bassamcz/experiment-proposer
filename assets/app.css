@@ -89,8 +89,10 @@ dialog{border:0;border-radius:18px;padding:26px;width:min(480px,calc(100vw - 32p
 
 .steps3{margin-top:22px}.steps3 .in>p:first-child{max-width:66ch;margin-bottom:12px}.steps3 .in .src{padding:14px 0 0}.steps3 .in>.src:last-child{margin-top:12px;border-top:1px solid var(--line)}.opts.bare{border:0;padding:0;margin:0}.plainsrc .file{margin-top:0}
 .selfdo{margin-top:20px}.selfdo .code{margin-top:14px}
-.routes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 4px}.route{border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.route h4{margin:18px 0 0;font-size:15px}.route .soft{margin-top:4px}.route .code{flex-direction:column;align-items:stretch;padding:12px 14px}.route .code .plain{align-self:flex-start}.route .opt{padding:10px 0}.route form>label{margin-top:8px}.route .acts{flex-wrap:wrap}.route .cap{font-size:13.5px}
-@media(max-width:760px){.routes{grid-template-columns:1fr}}
+.selfdo code{font-size:13.5px}
+.oneclick{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.oneclick>div{flex:1 1 220px}.oneclick .soft{margin-top:2px}.oneclick .err{flex-basis:100%;margin:0}
+.provs{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:12px 0 0}.provs label{margin:0!important;cursor:pointer;position:relative}.provs input{position:absolute;inset:0;opacity:0;cursor:pointer}.provs span{display:flex;gap:6px;align-items:baseline;min-height:42px;padding:9px 16px;border:1px solid rgba(20,33,22,.28);border-radius:10px;background:#fff}.provs small{margin:0;color:var(--soft)}
+.provs :checked+span{border-color:var(--green-ink);box-shadow:inset 0 0 0 1px var(--green-ink);background:#F1F7EC}.provs :focus-visible+span{outline:2px solid var(--blue-ink);outline-offset:2px}.provs+label{margin-top:14px}#ai .more{margin-top:16px}#ai .more h3{margin-top:20px}#ai .acts{flex-wrap:wrap}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}.dot.off{background:rgba(20,33,22,.3)}.dot.bad{background:var(--coral-ink)}
 
 /* chat */

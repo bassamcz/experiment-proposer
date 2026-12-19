@@ -1,6 +1,6 @@
 # Install Experiment Proposer (instructions for your AI agent)
 
-You are a coding agent (Claude Code, Cursor, Gemini or similar) setting this up for the person you work with. The app
+You are a coding agent (Claude Code, Codex, Cursor, Antigravity or similar) setting this up for the person you work with. The app
 needs three things before it ranks anything: **past experiments, a database, an AI**. You ask for them, connect them,
 check each one, and open the app ready to use.
 
@@ -14,6 +14,8 @@ How to work:
 - Never ask for a token or password in the chat, never write one to a file, never print one. See step 4.
 
 ## 1. Install
+
+If this file is already on their computer, the app is too: go to its folder, skip the clone and run `./run.sh`.
 
 ```bash
 git clone https://github.com/bassamcz/experiment-proposer.git && cd experiment-proposer
@@ -29,9 +31,9 @@ It needs [uv](https://docs.astral.sh/uv/) (install it if it is missing). All tes
 2. **Which database may the AI read?** Ask for a login that can only read (a file is always opened read-only). If they have none, the app works without it,
    but the AI cannot look up numbers.
 3. **Which AI should rank the ideas and answer?** Do not pick a paid one without their yes.
-   - Claude Code on this computer: their own plan, no key.
-   - You, or another agent they already use: no key. You rank the ideas, and they ask you instead of the chat on the page. See "Be the AI yourself" in step 4.
-   - The Anthropic or DeepSeek API: needs a key and is billed. A test and the first ranking cost a few cents. The app stops
+   - Claude Code, if it is signed in on this computer: their own plan, no key. Suggest this first.
+   - You, or another agent they already use: no key. Suggest this if there is no Claude Code. You rank the ideas, and they ask you instead of the chat on the page. See "Be the AI yourself" in step 4.
+   - An API key for Claude, OpenAI, Gemini or DeepSeek: billed by that provider. They pick the provider, the app picks the model. A test and the first ranking usually cost under 20 cents. The app stops
      at $2 for the chat and $2 for ranking, unless changed.
 
 ## 3. Connect them
@@ -41,7 +43,7 @@ Files: turn their export into the CSVs of step 5 and put them, with any decks, P
 Everything else goes into `proposer.local.yaml` in this folder (git ignores it). Keep only the lines they need:
 
 ```yaml
-ai: claude-code                  # or anthropic, deepseek, or own-agent if you are the AI
+ai: claude-code                  # or own-agent if you are the AI, or an API: anthropic (Claude), openai, gemini, deepseek
 skip_database: false             # true only if they have no database
 documents_dir: /path/to/decks-and-notes
 sources:
@@ -65,8 +67,8 @@ The person types them, not you. On a Mac they run this and paste the token when 
 security add-generic-password -U -s experiment-proposer -a GROWTHBOOK_API_KEY -w
 ```
 
-The other names are `ASANA_ACCESS_TOKEN`, `ATLASSIAN_API_TOKEN` (Jira and Confluence), `ANTHROPIC_API_KEY` and
-`DEEPSEEK_API_KEY`. They can also paste them on the Connections page. An AI key is tested there first, and saved only if it
+The other names are `ASANA_ACCESS_TOKEN`, `ATLASSIAN_API_TOKEN` (Jira and Confluence), `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
+`GEMINI_API_KEY` and `DEEPSEEK_API_KEY`. They can also paste them on the Connections page. An AI key is tested there first, and saved only if it
 works. It can be removed there too. Not on a Mac: set them as environment variables. Postgres: `PGPASSWORD` in the environment, never in the address.
 
 ### Be the AI yourself

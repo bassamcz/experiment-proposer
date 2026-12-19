@@ -27,7 +27,7 @@ import pandas as pd
 import evidence
 
 TOKENS = {"growthbook": "GROWTHBOOK_API_KEY", "asana": "ASANA_ACCESS_TOKEN", "jira": "ATLASSIAN_API_TOKEN", "confluence": "ATLASSIAN_API_TOKEN",
-          "anthropic": "ANTHROPIC_API_KEY", "deepseek": "DEEPSEEK_API_KEY"}
+          "anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY", "deepseek": "DEEPSEEK_API_KEY"}
 DOC_TYPES = (".pptx", ".docx", ".pdf", ".md", ".txt")
 MAX_PAGES = 20  # shortcut: at most 20 pages of 100 items per connector, raise it if a team has more
 

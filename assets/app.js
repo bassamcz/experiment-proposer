@@ -24,7 +24,7 @@ $$('[data-source]').forEach(f => f.onsubmit = e => {
 });
 $$('[data-disconnect]').forEach(b => b.onclick = () => act(b, 'Disconnecting', () => post('/api/disconnect', {source: b.dataset.disconnect}), $('.err', b.form)));
 $$('[data-remove]').forEach(b => b.onclick = () => act(b, 'Removing', () => post('/api/remove', {name: b.dataset.remove})));
-$$('[data-ai]').forEach(f => f.onsubmit = e => { e.preventDefault(); act($('button', f), 'Asking it a question', () => post('/api/ai', Object.fromEntries(new FormData(f))), $('.err', f)); });
+$$('[data-ai]').forEach(f => f.onsubmit = e => { e.preventDefault(); act($('button:not([data-ai-off])', f), 'Connecting, up to a minute', () => post('/api/ai', Object.fromEntries(new FormData(f))), $('.err', f)); });
 $$('[data-ai-off]').forEach(b => b.onclick = () => act(b, 'Removing', () => post('/api/ai-off', {ai: b.dataset.aiOff}), $('.err', b.closest('form, [data-own]'))));
 $$('[data-skip]').forEach(b => b.onclick = () => act(b, 'Saving', () => post('/api/skip-database'), $('.err', b.form)));
 $$('[data-upload]').forEach(i => i.onchange = async () => {

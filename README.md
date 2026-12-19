@@ -16,11 +16,11 @@
 
 <h2 align="center">How it works</h2>
 
-<p align="center"><img src="docs/app/setup.png" alt="The first start: three steps, past experiments, database and your AI, none of them connected yet" width="100%"></p>
-<p align="center"><b>1. Connect three things.</b> Your past experiments, your database and your AI. Nothing is ranked before they are there, and the AI counts as connected only after it answered a test question from your data.</p>
+<p align="center"><img src="docs/app/setup.png" alt="The first start: one line to give to your AI agent, and below it the three steps to do it by hand" width="100%"></p>
+<p align="center"><b>1. Connect three things.</b> Your past experiments, your database and your AI. Give one line to your AI agent and it does all of it, or do it on the page. The AI counts as connected only after it answered a test question from your data.</p>
 
-<p align="center"><img src="docs/app/ai.png" alt="The AI step with two routes side by side: use your own AI, or use an API key, with the cost of a test and the spending cap" width="80%"></p>
-<p align="center"><b>Your own AI, or a key.</b> Claude Code or another agent you already use, with no API bill. Or an Anthropic or DeepSeek key, with the cost shown before you press and a spending cap.</p>
+<p align="center"><img src="docs/app/ai.png" alt="The AI step: Claude Code was found on this computer, with one Connect button, and a link to use an API key instead" width="80%"></p>
+<p align="center"><b>Pick a provider, never a model.</b> Claude Code connects with one click if you are signed in. Any other agent can rank for you. Or paste a key for Claude, OpenAI, Gemini or DeepSeek: you see the cost first, and there is a spending cap.</p>
 
 <p align="center"><img src="docs/app/home.png" alt="The list of suggested experiments under the goal, with the first one open and the chat on the right" width="100%"></p>
 <p align="center"><b>2. See what to test next.</b> Your ideas, ranked by what your own tests taught you. Each has a reason, a guess with its range, and how long the test takes.</p>
@@ -35,7 +35,7 @@
 
 <h2 align="center">Install it with your AI</h2>
 
-<p align="center">Paste this into Claude Code, Cursor, Gemini or any coding agent. It asks you for the three things, connects and checks each one, and opens the app.</p>
+<p align="center">Paste this into Claude Code, Codex, Cursor, Antigravity or any coding agent. It asks you for the three things, connects and checks each one, and opens the app.</p>
 
 ```text
 Set up Experiment Proposer for my tests: https://github.com/bassamcz/experiment-proposer (follow INSTALL-WITH-AI.md)
@@ -57,9 +57,9 @@ A key is saved in your Mac's Keychain, never in a file.</p>
 
 <h2 align="center">Is the ranking any good?</h2>
 
-<p align="center"><img src="docs/results.svg" alt="Results on 10 simulated shops: Claude Sonnet 5.5 picks with code estimates 69%, DeepSeek V4 Flash 68%, rules 34%, random order 31%" width="100%"></p>
-<p align="center">We built simulated shops where the true effect of every idea is known. With an AI picking the related tests, the top 5 held 69% of the best possible value. Random order got 31%. The worst shop got 20%.</p>
+<p align="center"><img src="docs/results.svg" alt="Results on 10 simulated shops: Claude Sonnet 5.5 picks with code estimates 69%, DeepSeek V4.1 Flash 68%, rules 34%, random order 31%" width="100%"></p>
+<p align="center">We built simulated shops where the true effect of every idea is known. With Claude Sonnet 5.5 picking the related tests, the top 5 held 69% of the best possible value. Random order got 31%. The worst shop got 20%. The 69% belongs to that model only. OpenAI, Gemini and Claude Code were not scored.</p>
 
-<p align="center"><b>Not tested:</b> a real team's experiments, live GrowthBook, Asana, Jira, Confluence or Postgres accounts, and a real API key (only a pretend provider). Claude Code was not part of the scores above. The full list and the method are in <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>
+<p align="center"><b>Tested in the app with a real account:</b> Claude Code. The keys for Claude, OpenAI, Gemini and DeepSeek only ran against pretend providers.<br><b>Not tested:</b> a real team's experiments, and live GrowthBook, Asana, Jira, Confluence or Postgres accounts. The full list and the method are in <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>
 
 <p align="center">Built by <a href="https://bassam.cz">Bassam</a>. MIT licensed, see <a href="LICENSE">LICENSE</a>.</p>

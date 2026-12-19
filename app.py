@@ -363,7 +363,7 @@ def check():
         agent.connect(b, b.cfg.get("ai", "auto"))
         ai = True
         used = brain.load_config()["ai"]
-        print(f"ok       AI: {agent.AIS[used][0]} {'sent in a ranking' if used == 'own-agent' else 'answered a test question from your data'}")
+        print(f"ok       AI: {agent.AIS[used]} {'sent in a ranking' if used == 'own-agent' else 'answered a test question from your data'}")
     except ValueError as e:
         ai = False
         print(f"MISSING  AI: {e}")

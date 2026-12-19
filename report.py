@@ -8,8 +8,8 @@ import statistics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = {"reach only": "Biggest page first", "rules": "Rules (same page, pooled)",
-         "deepseek-flash + code math": "DeepSeek V4 Flash picks, code estimates",
-         "deepseek-flash direct": "DeepSeek V4 Flash estimates itself",
+         "deepseek-flash + code math": "DeepSeek V4.1 Flash picks, code estimates",
+         "deepseek-flash direct": "DeepSeek V4.1 Flash estimates itself",
          "claude-sonnet-5-5 + code math": "Claude Sonnet 5.5 picks, code estimates",
          "claude-sonnet-5-5 direct": "Claude Sonnet 5.5 estimates itself"}
 

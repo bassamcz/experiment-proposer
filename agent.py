@@ -1,6 +1,6 @@
 """The AI side: one set of tools, used by the chat on the page and by any outside agent (mcp_server.py).
 
-The chat can run on your own Claude Code (no API key), or on the Anthropic or DeepSeek API.
+The chat can run on your own Claude Code (no API key), or on an API key for Claude, OpenAI, Gemini or DeepSeek.
 The tools read. The only one that writes adds an idea to the list, and approving stays with a person.
 """
 import json
@@ -16,9 +16,8 @@ import llm
 import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AIS = {"claude-code": ("Claude Code on this computer", "claude-code"), "anthropic": ("Anthropic API", "claude-sonnet-5-5"), "deepseek": ("DeepSeek API", "deepseek-flash"),
-       "own-agent": ("Your own AI agent", "own-agent")}
-APIS = ("anthropic", "deepseek")
+APIS = tuple(llm.NAMES)
+AIS = {"claude-code": "Claude Code", **llm.NAMES, "own-agent": "Your own AI agent"}
 ROUNDS, TIMEOUT = 10, 240
 
 S = {"type": "string"}
@@ -122,7 +121,16 @@ def api_key(ai):
 
 def available():
     """What this computer can use right now. A saved key is only looked up, not read."""
-    return {"claude-code": bool(shutil.which("claude")), "anthropic": key_for("anthropic"), "deepseek": key_for("deepseek")}
+    return {"claude-code": bool(shutil.which("claude"))} | {k: key_for(k) for k in APIS}
+
+
+def claude_signed_in():
+    """Claude Code's own answer. Only yes or no is kept: the rest names the person's account."""
+    try:
+        r = subprocess.run([shutil.which("claude") or "claude", "auth", "status", "--json"], capture_output=True, text=True, timeout=10, env=claude_env())
+        return bool(json.loads(r.stdout).get("loggedIn"))
+    except (OSError, ValueError, AttributeError, subprocess.TimeoutExpired):
+        return True  # it cannot say (an older version): the connection test will
 
 
 def pick(cfg):
@@ -130,7 +138,9 @@ def pick(cfg):
     ai = cfg.get("ai", "auto")
     if ai == "auto":
         ai = "claude-code" if shutil.which("claude") else next((n for n in APIS if os.environ.get(sources.TOKENS[n])), None)
-    return (ai, cfg.get("model") if ai == "anthropic" and cfg.get("model") else AIS[ai][1]) if ai in AIS else (None, None)
+    if ai not in AIS:
+        return None, None
+    return ai, (cfg.get("models") or {}).get(ai) or (cfg.get("model") if ai == "anthropic" else "") or llm.MODELS.get(ai, ai)
 
 
 # ---------- chat ----------
@@ -153,11 +163,11 @@ def status(cfg):
 
 def costs(b, ai):
     """Rough dollars for (the connection test, the ranking that follows). Counts 3 characters as one token, which is on the high side."""
-    model = pick(b.cfg | {"ai": ai})[1]
+    model, think = pick(b.cfg | {"ai": ai})[1], 0 if ai == "deepseek" else 1500  # thinking is billed as output, and only DeepSeek can turn it off
     size = lambda *s: sum(len(x) for x in s) / 3
-    test = llm.cost(model, [2 * size(system_prompt(b), json.dumps(TOOLS)) + 500, 400])
+    test = llm.cost(model, [2 * size(system_prompt(b), json.dumps(TOOLS)) + 500, 400 + think])
     n, docs = len(b.asked), sum(min(len(d["text"]), 1500) for d in b.docs[:40])
-    return test, llm.cost(model, [size(llm.PROMPT, b.pack) + docs / 3, 100 * n + (1000 if docs else 0)]) if n else 0.0
+    return test, llm.cost(model, [size(llm.PROMPT, b.pack) + docs / 3, 100 * n + (1000 if docs else 0) + think]) if n else 0.0
 
 
 def spent(b, ai):
@@ -184,7 +194,7 @@ def rank_ideas(b, rows=None):
     """The person's own agent does the judging that an API would do. A full, valid answer is what connects it."""
     st = status(b.cfg)
     if st["ok"] and st["ai"] != "own-agent":
-        raise ValueError(f"{AIS[st['ai']][0]} already ranks in this app. The person can disconnect it on the Connections page first.")
+        raise ValueError(f"{AIS[st['ai']]} already ranks in this app. The person can disconnect it on the Connections page first.")
     if not len(b.w["experiments"]):
         raise ValueError("There are no past tests yet. Connect those first.")
     if rows is None:
@@ -210,7 +220,7 @@ def connect(b, ai, key=None):
     """Ask the AI one question it can only answer by running SQL here, the same way the chat does. Saved only if that works, the key too."""
     provider, model = pick(b.cfg | {"ai": ai})
     if not provider:
-        raise ValueError("No AI was found on this computer. Install Claude Code and sign in, or set an API key, then start the app again.")
+        raise ValueError("Pick one first.")
     if provider == "own-agent":
         if status(b.cfg)["ok"]:
             return
@@ -231,9 +241,9 @@ def connect(b, ai, key=None):
             ran = ran or e["type"] == "step" and e["tool"] == "run_sql" and e["ok"] and isinstance(e["result"], dict) and e["result"].get("rows") == [[want]]
             text = e["text"] if e["type"] == "text" else text
     except Exception as e:
-        raise ValueError(f"Not connected. {str(e)[:400]}" if provider in APIS else f"{AIS[provider][0]} did not answer: {str(e)[:300]}") from None
+        raise ValueError(f"Not connected. {str(e)[:400]}" if provider in APIS else f"{AIS[provider]} did not answer: {str(e)[:300]}") from None
     if not ran or str(want) not in text.replace(",", ""):
-        raise ValueError(f"{AIS[provider][0]} answered, but could not read your data. It said: {text[:200]}")
+        raise ValueError(f"{AIS[provider]} answered, but could not read your data. It said: {text[:200]}")
     if key:
         sources.save_token(provider, key)
     remember(provider)
@@ -278,20 +288,22 @@ def api(b, messages, provider, model, tools=True, key=None):
     key = key or api_key(provider)
     used, cap, cost = brain.read_json(brain.home("chat_spend.json"), {}), b.cfg.get("chat_budget_usd", 2.0), 0.0
     talk = [{"role": m["role"], "content": m["text"]} for m in messages]
-    extra = {"output_config": {"effort": "low"}} if provider == "anthropic" else {"thinking": {"type": "disabled"}}  # as in llm.fetch
-    extra |= {"system": system_prompt(b), "tools": TOOLS} if tools else {}
+    extra = {"system": system_prompt(b), "tools": TOOLS} if tools else {}
     for n in range(ROUNDS):
         if used.get(model, 0) + cost >= cap:
-            yield {"type": "error", "text": f"The chat has used its ${cap:.2f} budget for {model}. Raise chat_budget_usd to go on."}
+            yield {"type": "error", "text": f"The chat has used its ${cap:.2f} budget for {AIS[provider]}. Raise chat_budget_usd to go on."}
             return
         msg = llm.send(provider, key, model=model, max_tokens=8000, messages=talk, **extra)
         cost += llm.cost(model, [msg.usage.input_tokens, msg.usage.output_tokens])
         brain.write_json(brain.home("chat_spend.json"), used | {model: used.get(model, 0) + cost})
+        if msg.stop_reason == "max_tokens":
+            yield {"type": "error", "text": "The answer got too long and was cut off. Ask something narrower."}
+            return
         calls = [c for c in msg.content if c.type == "tool_use"]
         if not calls:
             text = "".join(c.text for c in msg.content if c.type == "text")
             yield {"type": "text", "text": text or "The AI gave no answer. Ask again in other words."}
-            yield {"type": "done", "by": f"{model}, about ${cost:.3f}"}
+            yield {"type": "done", "by": f"{AIS[provider]}, about ${cost:.3f}"}
             return
         talk.append({"role": "assistant", "content": msg.content})
         back = []

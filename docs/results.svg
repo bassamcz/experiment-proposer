@@ -7,7 +7,7 @@
 <rect x="330" y="98" width="276" height="20" rx="6" fill="#5DB021"/>
 <text x="744" y="113" font-size="14" font-weight="700" fill="#15201A">69%</text>
 <text x="928" y="113" font-size="14" text-anchor="end" fill="#566055">27 of 30 traps</text>
-<text x="32" y="157" font-size="14" fill="#15201A">DeepSeek V4 Flash picks, code estimates</text>
+<text x="32" y="157" font-size="14" fill="#15201A">DeepSeek V4.1 Flash picks, code estimates</text>
 <rect x="330" y="142" width="400" height="20" rx="6" fill="#E6EAE2"/>
 <rect x="330" y="142" width="271" height="20" rx="6" fill="#5DB021"/>
 <text x="744" y="157" font-size="14" font-weight="700" fill="#15201A">68%</text>
@@ -17,7 +17,7 @@
 <rect x="330" y="186" width="265" height="20" rx="6" fill="#5DB021"/>
 <text x="744" y="201" font-size="14" font-weight="700" fill="#15201A">66%</text>
 <text x="928" y="201" font-size="14" text-anchor="end" fill="#566055">27 of 30 traps</text>
-<text x="32" y="245" font-size="14" fill="#15201A">DeepSeek V4 Flash estimates itself</text>
+<text x="32" y="245" font-size="14" fill="#15201A">DeepSeek V4.1 Flash estimates itself</text>
 <rect x="330" y="230" width="400" height="20" rx="6" fill="#E6EAE2"/>
 <rect x="330" y="230" width="239" height="20" rx="6" fill="#5DB021"/>
 <text x="744" y="245" font-size="14" font-weight="700" fill="#15201A">60%</text>
