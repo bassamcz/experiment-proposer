@@ -195,7 +195,7 @@ Read it with care:
 
 | Part | State |
 |---|---|
-| Advise and Propose | Run live with Claude Code in the app and in the terminal, with the sample files. Not tried with an API key, real or pretend. The check itself is the same code |
+| Advise and Propose | Run live with Claude Code in the app and in the terminal, with the sample files. With an API key only one scripted Advise conversation was tested, no real model |
 | Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
 | Claude, OpenAI, Gemini and DeepSeek keys in the app | Only against pretend providers on this computer, built from the official docs: a good key, a wrong key, no credit, no network. The four real servers were only asked once each with a made-up key, and refused it as expected. Never with a real key. The scores above used real Claude and DeepSeek keys, but only for the ranking prompt, without tools |
 | Codex, Antigravity and other agents | No button for them. They use the line for AI agents. Tried with Claude as the agent only |

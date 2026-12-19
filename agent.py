@@ -380,6 +380,8 @@ def api(b, messages, provider, model, tools=True, key=None, mode=None):
         back = []
         for c in calls:
             try:
+                if c.name not in {t["name"] for t in tools_for(mode)}:
+                    raise ValueError(f"no tool called {c.name}")
                 out, ok = call(b, c.name, c.input), True
             except (ValueError, KeyError, TypeError) as e:
                 out, ok = f"{e}", False

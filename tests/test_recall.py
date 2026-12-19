@@ -1,5 +1,6 @@
 """Advise and Propose: the code decides what may be shown, whatever the AI says. No AI is called."""
 import json
+import types
 
 import pytest
 
@@ -74,6 +75,21 @@ def test_only_a_checked_answer_reaches_the_person(monkeypatch):
         monkeypatch.setattr(agent, "claude_code", steps(*s))
         got = list(agent.chat(b, msg, mode="advise"))
         assert [e["type"] for e in got if e["type"] != "step"] == kinds and "Trust me" not in json.dumps([e for e in got if e["type"] != "step"])
+
+
+def test_advise_through_an_api_key(monkeypatch):
+    script = [("search_past", {"phrasings": ["guest"]}), ("save_idea", {"title": "x", "page": "cart", "related_tests": [], "why": ""}), ("advise", ask(same=["E99"])), ("advise", ask(same=["E03"])), None]
+    asked = []
+
+    def send(provider, key, **k):
+        asked.append(k)
+        turn = script[len(asked) - 1]
+        block = types.SimpleNamespace(type="tool_use", id="t", name=turn[0], input=turn[1]) if turn else types.SimpleNamespace(type="text", text="Done.")
+        return types.SimpleNamespace(content=[block], stop_reason="end_turn", usage=types.SimpleNamespace(input_tokens=1, output_tokens=1))
+    monkeypatch.setattr(agent.llm, "send", send)
+    got = list(agent.checked(agent.answer(brain.Brain(), [{"role": "user", "text": "no account?"}], "anthropic", agent.llm.MODELS["anthropic"], key="k", mode="advise"), "advise"))
+    assert [e["ok"] for e in got if e["type"] == "step"] == [True, False, False, True] and [e["type"] for e in got[-3:]] == ["card", "text", "done"]
+    assert {t["name"] for t in asked[0]["tools"]} == {t["name"] for t in agent.tools_for("advise")} and not any(b["id"].startswith("N") for b in brain.Brain().briefs)
 
 
 def test_the_ai_cannot_save_in_advise_or_propose():
