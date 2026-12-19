@@ -130,7 +130,7 @@ def test_the_page_shows_cost_and_cap_before_the_test(provider):
     html = page.connections(brain.Brain())
     test, rank = agent.costs(brain.Brain(), "anthropic")
     assert 0 < test < 0.10 and 0 < rank < 0.20 and f"The test costs about {page.usd(test)}" in html
-    assert "stops at $2.00 for the chat and $2.00 for ranking" in html and 'type="password" name="key"' in html and not provider.seen
+    assert "no new calls after $2.00 for the chat and $2.00 for ranking" in html and 'type="password" name="key"' in html and not provider.seen
 
 
 def test_your_own_agent_can_be_the_ai(provider, tmp_path, capsys):

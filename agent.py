@@ -277,13 +277,13 @@ def step(name, args, result, ok=True):
 def api(b, messages, provider, model, tools=True, key=None):
     key = key or api_key(provider)
     used, cap, cost = brain.read_json(brain.home("chat_spend.json"), {}), b.cfg.get("chat_budget_usd", 2.0), 0.0
-    if used.get(model, 0) >= cap:
-        yield {"type": "error", "text": f"The chat has used its ${cap:.2f} budget for {model}. Raise chat_budget_usd to go on."}
-        return
     talk = [{"role": m["role"], "content": m["text"]} for m in messages]
-    extra = {"output_config": {"effort": "low"}} if provider == "anthropic" else {}
+    extra = {"output_config": {"effort": "low"}} if provider == "anthropic" else {"thinking": {"type": "disabled"}}  # as in llm.fetch
     extra |= {"system": system_prompt(b), "tools": TOOLS} if tools else {}
     for n in range(ROUNDS):
+        if used.get(model, 0) + cost >= cap:
+            yield {"type": "error", "text": f"The chat has used its ${cap:.2f} budget for {model}. Raise chat_budget_usd to go on."}
+            return
         msg = llm.send(provider, key, model=model, max_tokens=8000, messages=talk, **extra)
         cost += llm.cost(model, [msg.usage.input_tokens, msg.usage.output_tokens])
         brain.write_json(brain.home("chat_spend.json"), used | {model: used.get(model, 0) + cost})
@@ -319,7 +319,7 @@ def claude_env():
 def claude_code(b, messages):
     if not shutil.which("claude"):
         raise RuntimeError("Claude Code was not found on this computer")
-    server = {"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")], "env": {"PROPOSER_CHAT": "1"}}}}
+    server = {"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py"), "--chat"]}}}
     talk = "\n\n".join(f"{'Person' if m['role'] == 'user' else 'You'}: {m['text']}" for m in messages[:-1])
     ask = (f"The conversation so far:\n{talk}\n\nAnswer this new message:\n" if talk else "") + messages[-1]["text"]
     cmd = claude_args(system_prompt(b)) + ["--mcp-config", json.dumps(server), "--allowedTools", "mcp__experiments", "--output-format", "stream-json", "--verbose"]

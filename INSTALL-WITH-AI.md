@@ -41,7 +41,7 @@ Files: turn their export into the CSVs of step 5 and put them, with any decks, P
 Everything else goes into `proposer.local.yaml` in this folder (git ignores it). Keep only the lines they need:
 
 ```yaml
-ai: claude-code                  # or anthropic, deepseek. Leave it out if you are the AI
+ai: claude-code                  # or anthropic, deepseek, or own-agent if you are the AI
 skip_database: false             # true only if they have no database
 documents_dir: /path/to/decks-and-notes
 sources:
@@ -72,14 +72,15 @@ works. It can be removed there too. Not on a Mac: set them as environment variab
 ### Be the AI yourself
 
 Use this when the person wants you, not Claude Code or an API key, to link their ideas to their past tests. Past tests and
-the database step must be done first.
+the database step must be done first, and `proposer.local.yaml` must say `ai: own-agent`.
 
 ```bash
 .venv/bin/python app.py rank > .proposer/task.txt
 ```
 
 Read the task and judge every idea yourself, from their past tests only. Do not write a script that guesses by matching
-words: that is the weak way this replaces. Save your answer, a JSON list with one object per idea, and send it in:
+words: that is the weak way this replaces. The app uses which past tests you link,
+and which ideas you call duplicates or already live. It works out the numbers itself. Save your answer, a JSON list with one object per idea, and send it in:
 
 ```bash
 .venv/bin/python app.py rank .proposer/answers.json

@@ -76,8 +76,8 @@ def reason(e, provider, key=None):
     import anthropic
     name, code, body = NAMES[provider], getattr(e, "status_code", None), getattr(e, "body", None)
     inner = body.get("error", body) if isinstance(body, dict) else body
-    said = " ".join(str(inner.get("message") if isinstance(inner, dict) and inner.get("message") else e).split())[:200]
-    said = said.replace(key, "[key]") if key else said
+    said = " ".join(str(inner.get("message") if isinstance(inner, dict) and inner.get("message") else e).split())
+    said = (said.replace(key, "[key]") if key else said)[:200]  # scrub first: a cut could leave half a key
     if isinstance(e, anthropic.APITimeoutError):
         return f"{name} took too long to answer. Try again."
     if isinstance(e, anthropic.APIConnectionError):

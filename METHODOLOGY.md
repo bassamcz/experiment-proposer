@@ -146,7 +146,7 @@ grid is in `results/tune-grid.txt`.
 |---|---|
 | Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
 | Anthropic API and DeepSeek in the app | Only against a pretend provider on this computer: a good key, a wrong key, no credit, no network. Never with a real key. DeepSeek with tools was never tried |
-| Another agent as the AI (`app.py rank`) | Followed once by an agent from a fresh clone, with the sample files |
+| Another agent as the AI (`app.py rank`) | Followed once by an agent from a fresh clone, with the sample files. Two unclear lines in the guide were fixed after that |
 | Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
 | GrowthBook, Asana, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
 | Files | A .pptx, a PDF and markdown, and a minimal .docx. Scanned PDFs have no text to read |

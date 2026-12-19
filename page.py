@@ -378,7 +378,7 @@ def ai_step(br):
 <form data-ai><fieldset class="opts bare"><legend class="sr">Whose key is it</legend>{"".join(provider(k) for k in agent.APIS)}</fieldset>
 <label>Key<input type="password" name="key" placeholder="{"Leave empty to use the saved one" if any(keys.values()) else "Paste it here once"}" autocomplete="off" spellcheck="false"></label>
 <p class="tok">Get one from <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">Anthropic</a> or <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">DeepSeek</a>. {KEEP}</p>
-<p class="cap"><b>Spending cap:</b> the app stops at ${cap[0]:.2f} for the chat and ${cap[1]:.2f} for ranking, in total, per provider. Change it in proposer.yaml.</p><p class="err" role="alert"></p>
+<p class="cap"><b>Spending cap:</b> the app makes no new calls after ${cap[0]:.2f} for the chat and ${cap[1]:.2f} for ranking, in total, per provider. Change it in proposer.yaml.</p><p class="err" role="alert"></p>
 <div class="acts"><button class="{look(api_first, st["ai"])}">{"Test again" if st["connected"] and st["ai"] in agent.APIS else "Connect and test"}</button>{"".join(off(k, f"Remove the {llm.NAMES[k]} key") for k in agent.APIS if keys[k] == "saved")}{off(st["ai"], "Disconnect") if st["ok"] and keys.get(st["ai"]) == "env" else ""}</div></form></section></div>
 <p class="soft">The test asks one real question that can only be answered from your data. It takes up to a minute.</p>'''
 

@@ -3,7 +3,7 @@
 
 data_dir: ""                     # a folder with experiments, ideas, shipped, reach CSVs, if you do not upload them
 documents_dir: ""                # a folder of decks, docs, PDFs and notes to search
-ai: auto                         # auto, claude-code, anthropic or deepseek. Nothing is sent before it passed the connection test
+ai: auto                         # auto, claude-code, anthropic, deepseek or own-agent. Nothing is sent before it passed the connection test
 skip_database: false             # true: go on without a database. Ranking works, SQL answers need one
 judge: llm                       # llm: the AI links ideas to past tests. rules: offline and weaker (see README)
 model: claude-sonnet-5-5         # only for ai: anthropic
