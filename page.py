@@ -125,7 +125,7 @@ def shell(b, title, here, body, about=None, busy=False):
 <div class="log" id="log" role="log" aria-live="polite"></div>
 <form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"{"" if st["ok"] else " disabled"}></textarea>
 <button class="go" id="send"{"" if st["ok"] else " disabled"}>Send</button></form></aside></div>
-<button class="go openchat only-small" id="openchat">Ask the AI</button>
+<button class="go openchat only-small" id="openchat"{"" if st["ok"] else " hidden"}>Ask the AI</button>
 <script src="/app.js"></script></body></html>'''
 
 
