@@ -111,7 +111,8 @@ grid is in `results/tune-grid.txt`.
 - 10 holdout shops is small. Per-shop results are in `results/holdout.json`; read the worst shop, not only the mean.
 - thelook's traffic is small (about 2,400 item-page sessions a week), so many past tests are noisy, and
   ideas for a single traffic source are mostly too small to test.
-- It ranks a backlog. It does not invent new ideas: there is no ground truth for that.
+- The eval covers ranking a backlog. New ideas from the chat are not part of it: there is no ground truth for that.
+- The scored replies came from the Anthropic and DeepSeek APIs. Claude Code gets the same prompt, but its replies were not scored.
 
 ## The app around the ranking (not part of the eval)
 
@@ -125,7 +126,22 @@ grid is in `results/tune-grid.txt`.
   in the passage it names. That proves the quote, not the reading of it. It does not change the ranking.
 - **New ideas from the chat.** The AI picks the related past tests, `size_idea` runs the same math as the ranking.
   Whether ideas invented by the AI are any good was not measured.
-- **Demo.** `demo/database` is thelook_ecommerce added up per week (`build_demo_db.py`). `demo/documents` and the
-  goal are invented to fit the simulated tests. "Now" in the demo goal is the mean of the last 8 full weeks, while
-  the guesses use the average week of the year, so they are on the careful side. `demo/replies.json` holds real
-  answers from Claude Sonnet through Claude Code.
+- **Setup.** Nothing is ranked, and nothing is sent to an AI, before there are past tests, a database (or a choice to
+  go on without one) and an AI that passed the connection test. The test asks for `SELECT <random number> + count(*) FROM
+  past_tests` through the same path as the chat. It passes only if the query ran and the answer holds the right number.
+- **State of the chat.** The line above the chat shows what happened the last time that AI was asked, not a guess.
+- **The AI's reason.** The sentence under an idea is the AI's. If the AI's own guess points the other way than the number
+  from its related tests, the sentence is left out and only the tests are shown.
+- **Sample files.** `samples/` is one simulated shop, documents written to fit it, and thelook_ecommerce added up per
+  week (`build_sample_db.py`). The app never loads them by itself.
+
+## What was run, and what was not
+
+| Part | State |
+|---|---|
+| Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
+| Anthropic API and DeepSeek in the app | Only with a pretend model. DeepSeek with tools was never tried |
+| Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
+| GrowthBook, Asana, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
+| Files | A .pptx, a PDF and markdown, and a minimal .docx. Scanned PDFs have no text to read |
+| MCP server | Answers the protocol in a test, and the app's own chat uses it through Claude Code. Not tried in Cursor or Claude Desktop |

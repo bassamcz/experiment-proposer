@@ -318,7 +318,10 @@ class Brain:
             w["ideas"] = rows if w["ideas"].empty else pd.concat([w["ideas"], rows], ignore_index=True)
             judged = judged + [{"id": a["id"], "related": a["related"], "duplicate_of": "", "shipped": False, "why": a["why"]} for a in added]
         self.briefs = proposer.briefs(w, judged) if judged else []
+        said = {j["id"]: j.get("lift_mid") or 0 for j in judged}
         for b in self.briefs:
+            if said.get(b["id"], 0) * (b["lift_mid"] or 0) < 0:  # the AI's sentence argues for a loss, its own tests say a win (or the other way round): show the tests only
+                b["estimate"]["why"] = ""
             b["group"] = group(b)
         order = {"suggested": 0, "unknown": 1, "not_now": 2, "too_small": 3, "done": 4}
         self.briefs.sort(key=lambda b: (order[b["group"]], b["rank"]))

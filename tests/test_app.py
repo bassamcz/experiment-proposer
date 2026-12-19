@@ -143,6 +143,14 @@ def test_check_says_what_is_missing_and_finishes_the_setup(fresh, monkeypatch, c
     assert app.check() == 0 and "Ready" in capsys.readouterr().out and brain.Brain().ready
 
 
+def test_a_reason_that_argues_against_its_own_tests_is_not_shown(monkeypatch):
+    for mid, shown in ((-0.02, False), (0.02, True)):
+        monkeypatch.setattr(brain.proposer, "judge_llm", lambda w, live: [{"id": i, "related": ["E10", "E05"] if i == "I07" else [], "lift_mid": mid, "why": "No direct evidence." if i == "I07" else ""} for i in w["ideas"].id])
+        b = brain.Brain()
+        html = page.home(b)
+        assert b.brief("I07")["lift_mid"] > 0 and ("No direct evidence" in html) == shown and "Based on E10" in html
+
+
 def test_a_csv_without_the_right_columns_is_explained(fresh):
     os_dir = brain.home("files")
     brain.os.makedirs(os_dir)

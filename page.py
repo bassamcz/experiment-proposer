@@ -202,7 +202,7 @@ def doc_note(br, b):
 def row(br, b, d, opened=False):
     eo = b["estimate"]["extra_orders_week"]
     warn = '<span class="stat watch">Check first</span>' if (br.review.get(b["id"]) or {}).get("fit") == "against" else ""
-    inner = f'<p class="why">{esc(reason(b))} <span class="soft">{esc(rests_on(b) + twin_note(br, b)) if not (b["duplicate_of"] or b["shipped"]) else ""}</span></p>'
+    inner = f'<p class="why">{esc(reason(b))} <span class="soft">{esc((rests_on(b) if b["estimate"]["why"] else "") + twin_note(br, b)) if not (b["duplicate_of"] or b["shipped"]) else ""}</span></p>'
     return f'''<details class="row" id="{esc(b["id"])}"{" open" if opened else ""}><summary><span class="rk">{b["rank"]}</span>
 <span class="rt"><span class="tname">{esc(b["title"])}</span><span class="tmeta">{esc(b["id"])} · {esc(who(b))}</span></span>
 <span class="chips">{warn}{chip(d)}</span><span class="rn">{f"{num(eo[1], True)}<small>orders a week</small>" if eo and b["group"] != "done" else ""}</span><span class="cv" aria-hidden="true"></span></summary>
