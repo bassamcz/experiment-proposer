@@ -25,6 +25,7 @@ $$('[data-source]').forEach(f => f.onsubmit = e => {
 $$('[data-disconnect]').forEach(b => b.onclick = () => act(b, 'Disconnecting', () => post('/api/disconnect', {source: b.dataset.disconnect}), $('.err', b.form)));
 $$('[data-remove]').forEach(b => b.onclick = () => act(b, 'Removing', () => post('/api/remove', {name: b.dataset.remove})));
 $$('[data-ai]').forEach(f => f.onsubmit = e => { e.preventDefault(); act($('button', f), 'Asking it a question', () => post('/api/ai', Object.fromEntries(new FormData(f))), $('.err', f)); });
+$$('[data-ai-off]').forEach(b => b.onclick = () => act(b, 'Removing', () => post('/api/ai-off', {ai: b.dataset.aiOff}), $('.err', b.closest('form, [data-own]'))));
 $$('[data-skip]').forEach(b => b.onclick = () => act(b, 'Saving', () => post('/api/skip-database'), $('.err', b.form)));
 $$('[data-upload]').forEach(i => i.onchange = async () => {
   const err = $('.err', i.closest('.src')), label = i.parentNode.firstChild; let bad = [];
@@ -88,7 +89,7 @@ function draw(live) {
   const open = $$('.did', log).map(d => d.open);
   log.innerHTML = talk.map(m => m.role === 'user' ? `<div class="me">${esc(m.text)}</div>` : `<div class="ai">${steps(m.steps || [])}${m.text ? md(m.text) : ''}${m.error ? `<div class="problem">${esc(m.error)}</div>` : ''}${m.by ? `<p class="by">${esc(m.by)}</p>` : ''}</div>`).join('');
   if (live) log.insertAdjacentHTML('beforeend', '<div class="thinking"><span class="spin"></span>Looking at your data</div>');
-  if (conf.off) log.innerHTML = '<div class="starters"><p>You can ask about your tests, ideas and numbers here once an AI is connected.</p></div>';
+  if (conf.off) log.innerHTML = '<div class="starters"><p>' + esc(conf.off) + '</p></div>';
   else if (!talk.length) log.innerHTML = `<div class="starters"><p>Try one of these</p>${conf.starters.map(s => `<button type="button">${esc(s)}</button>`).join('')}</div>`;
   else if (!live && talk.at(-1).role === 'user') log.insertAdjacentHTML('beforeend', '<div class="starters"><p>You left before the answer came.</p><button type="button" data-again>Ask again</button></div>');
   $$('.did', log).forEach((d, n) => { if (open[n]) d.open = true; });

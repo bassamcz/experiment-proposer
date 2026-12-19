@@ -86,7 +86,6 @@ def test_only_this_machine_can_use_it(server):
 
 
 def test_a_fresh_start_asks_for_three_things_and_ranks_nothing(fresh, server, monkeypatch):
-    monkeypatch.setattr(agent, "key_for", lambda n: False)
     monkeypatch.setattr(agent, "claude_code", lambda *a: pytest.fail("no AI may be asked before it is connected"))
     monkeypatch.setattr(agent, "ask_claude_code", lambda *a: pytest.fail("no AI may be asked before it is connected"))
     monkeypatch.setattr(agent.shutil, "which", lambda n: "/bin/claude")  # on this computer, but never tested
@@ -136,7 +135,6 @@ def test_an_ai_counts_as_connected_only_after_it_read_the_data(fresh, monkeypatc
 
 
 def test_check_says_what_is_missing_and_finishes_the_setup(fresh, monkeypatch, capsys):
-    monkeypatch.setattr(agent, "key_for", lambda n: False)
     assert app.check() == 1 and capsys.readouterr().out.count("MISSING") == 3
     (fresh / "none.yaml").write_text("data_dir: worlds/holdout-101\nskip_database: true\nai: claude-code\njudge: rules\n")
     monkeypatch.setattr(agent, "claude_code", pretend_test)

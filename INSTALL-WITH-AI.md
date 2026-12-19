@@ -28,8 +28,11 @@ It needs [uv](https://docs.astral.sh/uv/) (install it if it is missing). All tes
    have not tested yet too (a list, Asana or Jira), and where strategy and research are written down (files or Confluence).
 2. **Which database may the AI read?** Ask for a login that can only read (a file is always opened read-only). If they have none, the app works without it,
    but the AI cannot look up numbers.
-3. **Which AI should answer?** Claude Code on this computer (their own plan, no key), or the Anthropic or DeepSeek API
-   (needs a key, billed, stops at $2 unless changed). Do not pick a paid one without their yes.
+3. **Which AI should rank the ideas and answer?** Do not pick a paid one without their yes.
+   - Claude Code on this computer: their own plan, no key.
+   - You, or another agent they already use: no key. You rank the ideas, and they ask you instead of the chat on the page. See "Be the AI yourself" in step 4.
+   - The Anthropic or DeepSeek API: needs a key and is billed. A test and the first ranking cost a few cents. The app stops
+     at $2 for the chat and $2 for ranking, unless changed.
 
 ## 3. Connect them
 
@@ -38,7 +41,7 @@ Files: turn their export into the CSVs of step 5 and put them, with any decks, P
 Everything else goes into `proposer.local.yaml` in this folder (git ignores it). Keep only the lines they need:
 
 ```yaml
-ai: claude-code                  # or anthropic, deepseek
+ai: claude-code                  # or anthropic, deepseek. Leave it out if you are the AI
 skip_database: false             # true only if they have no database
 documents_dir: /path/to/decks-and-notes
 sources:
@@ -62,8 +65,29 @@ The person types them, not you. On a Mac they run this and paste the token when 
 security add-generic-password -U -s experiment-proposer -a GROWTHBOOK_API_KEY -w
 ```
 
-The other names are `ASANA_ACCESS_TOKEN` and `ATLASSIAN_API_TOKEN` (Jira and Confluence). They can also paste them on the
-Connections page. Not on a Mac: set them as environment variables. Postgres: `PGPASSWORD` in the environment, never in the address.
+The other names are `ASANA_ACCESS_TOKEN`, `ATLASSIAN_API_TOKEN` (Jira and Confluence), `ANTHROPIC_API_KEY` and
+`DEEPSEEK_API_KEY`. They can also paste them on the Connections page. An AI key is tested there first, and saved only if it
+works. It can be removed there too. Not on a Mac: set them as environment variables. Postgres: `PGPASSWORD` in the environment, never in the address.
+
+### Be the AI yourself
+
+Use this when the person wants you, not Claude Code or an API key, to link their ideas to their past tests. Past tests and
+the database step must be done first.
+
+```bash
+.venv/bin/python app.py rank > .proposer/task.txt
+```
+
+Read the task and judge every idea yourself, from their past tests only. Do not write a script that guesses by matching
+words: that is the weak way this replaces. Save your answer, a JSON list with one object per idea, and send it in:
+
+```bash
+.venv/bin/python app.py rank .proposer/answers.json
+```
+
+It says what is wrong, or `"setup_finished": true`. Do it again when they add ideas or tests: the app tells them to ask you.
+If you use the MCP server, the tool `rank_ideas` does the same. Then they ask you their questions: you have the same
+tools as the chat (`overview`, `run_sql`, `search_documents`, `size_idea`, `save_idea`) once the server of step 7 is added.
 
 ## 5. The CSV files
 
@@ -101,7 +125,7 @@ File names do not matter, the columns do. `samples/` holds simulated examples. N
 
 It reads every source, asks the AI one real question it can only answer from the data, and ranks once. Each line says `ok`,
 `MISSING` or `PROBLEM`. Fix what it names and run it again until it ends with `Ready. Start the app.`
-With a paid API this costs a few cents each time.
+With a paid API this costs a few cents each time, so ask before you run it.
 
 ## 7. Open it
 
@@ -111,7 +135,7 @@ The app runs until it is stopped, so the person starts it in their own terminal:
 .venv/bin/python app.py        # then open http://127.0.0.1:8766
 ```
 
-- The line above the chat must say the AI is connected.
+- The line above the chat must say the AI is connected, or that their own agent ranks here.
 - Set the goal on the first page with them: the one number to grow, where it is now, where it should be, and by when.
 - Read the first three suggestions to them. Do the past tests behind each one make sense?
 - Ask the chat one question whose answer they already know, and compare.

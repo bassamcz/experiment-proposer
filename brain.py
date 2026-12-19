@@ -279,9 +279,9 @@ class Brain:
     def _judge(self, live):
         cfg, w = self.cfg, self.w
         added = [a for a in read_json(home("added.json"), []) if not a.get("demo") and (a["surface"], a["segment"]) in set(zip(w["reach"].surface, w["reach"].segment))]
-        judged, self.judge = [], "rules"
+        judged, self.judge, self.pack, self.asked = [], "rules", "", []
         if not w["ideas"].empty:
-            judged = None
+            judged, self.pack, self.asked = None, evidence.pack_text(w), list(w["ideas"].id)
             if cfg["judge"] == "llm":
                 import agent
                 provider, model = agent.pick(cfg)
@@ -294,12 +294,16 @@ class Brain:
                         with LOCK:
                             setup()
                             judged = proposer.judge_llm(w, live=False)
+                            if judged is None and provider == "own-agent":
+                                if cfg.get("ai_tested"):
+                                    raise RuntimeError("your own AI agent has not seen the newest ideas or tests. Ask it to rank them again.")
+                                live = False
                             if judged is None and live:
                                 llm.check_budget()
                         if judged is None and live:
-                            p = llm.prompt(evidence.pack_text(w))
+                            p = llm.prompt(self.pack)
                             try:
-                                answer = llm.fetch(p, provider, model)  # can take a minute: no lock, or every page would wait for it
+                                answer = llm.fetch(p, provider, model, agent.api_key(provider))  # can take a minute: no lock, or every page would wait for it
                             except Exception as e:
                                 agent.remember(provider, str(e))
                                 raise

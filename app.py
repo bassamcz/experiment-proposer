@@ -4,6 +4,7 @@
   PORT=9000 .venv/bin/python app.py
 
   .venv/bin/python app.py check      is everything connected? Asks your AI one real question
+  .venv/bin/python app.py rank       your own AI agent links the ideas to past tests: prints the task, `rank answers.json` saves the answer
 
 The app asks for three things first: past experiments, a database, an AI. Your AI agent can do that with INSTALL-WITH-AI.md.
 Plain JSON for scripts (an AI agent should use mcp_server.py instead):
@@ -223,8 +224,14 @@ def remove(a):
 def connect_ai(a):
     if a.get("ai") not in agent.AIS:
         raise ValueError("Pick one first.")
-    agent.connect(current(), a["ai"])
+    agent.connect(current(), a["ai"], str(a.get("key") or "").strip() or None)
     run_soon()
+
+
+def disconnect_ai(a):
+    if a.get("ai") not in agent.AIS:
+        raise ValueError("unknown AI")
+    agent.disconnect(a["ai"])
 
 
 def rerun(a):
@@ -232,7 +239,7 @@ def rerun(a):
     return {"message": "; ".join(NOW["brain"].errors) or "ranked"}
 
 
-POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": connect_ai, "/api/skip-database": skip_database, "/api/run": rerun}
+POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": connect_ai, "/api/ai-off": disconnect_ai, "/api/skip-database": skip_database, "/api/run": rerun}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -368,9 +375,21 @@ def check():
     return 0 if b.ready and (b.db_ok or skip) and ai else 1
 
 
+def rank(path=None):
+    try:
+        out = agent.rank_ideas(brain.Brain(), json.load(open(path)) if path else None)
+    except (ValueError, OSError) as e:
+        print(f"PROBLEM  {e}")
+        return 1
+    print(json.dumps(out, indent=1, default=str) if path else out["task"])
+    return 0
+
+
 def main():
     if sys.argv[1:] == ["check"]:
         sys.exit(check())
+    if sys.argv[1:2] == ["rank"]:
+        sys.exit(rank(*sys.argv[2:3]))
     port = int(os.environ.get("PORT", "8766"))
     NOW["ts"] = time.time()
     run_soon()

@@ -129,6 +129,11 @@ grid is in `results/tune-grid.txt`.
 - **Setup.** Nothing is ranked, and nothing is sent to an AI, before there are past tests, a database (or a choice to
   go on without one) and an AI that passed the connection test. The test asks for `SELECT <random number> + count(*) FROM
   past_tests` through the same path as the chat. It passes only if the query ran and the answer holds the right number.
+- **API keys.** A typed key is tested first and saved in the Mac's Keychain only if it works, under this app's own name. A key
+  is sent to its provider's fixed address, also when `ANTHROPIC_BASE_URL` points elsewhere. Costs shown before a test
+  are estimates (3 characters counted as one token, rounded up). What was used is counted from the tokens the provider reports.
+- **Your own agent as the AI.** It gets the same prompt as the API and returns the same JSON. The app checks that every
+  idea has a judgement and every cited test exists. How well a given agent does this was not scored.
 - **State of the chat.** The line above the chat shows what happened the last time that AI was asked, not a guess.
 - **The AI's reason.** The sentence under an idea is the AI's. If the AI's own guess points the other way than the number
   from its related tests, the sentence is left out and only the tests are shown.
@@ -140,7 +145,8 @@ grid is in `results/tune-grid.txt`.
 | Part | State |
 |---|---|
 | Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
-| Anthropic API and DeepSeek in the app | Only with a pretend model. DeepSeek with tools was never tried |
+| Anthropic API and DeepSeek in the app | Only against a pretend provider on this computer: a good key, a wrong key, no credit, no network. Never with a real key. DeepSeek with tools was never tried |
+| Another agent as the AI (`app.py rank`) | Followed once by an agent from a fresh clone, with the sample files |
 | Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
 | GrowthBook, Asana, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
 | Files | A .pptx, a PDF and markdown, and a minimal .docx. Scanned PDFs have no text to read |

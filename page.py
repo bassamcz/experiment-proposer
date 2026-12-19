@@ -12,9 +12,11 @@ import sys
 import agent
 import brain
 import evidence
+import llm
 import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SHOWN = HERE.replace(os.path.expanduser("~"), "~", 1)  # shorter, and no user name on a screenshot
 GROUPS = [("unknown", "Nothing to go on yet", "No past test is like these, so there is no real guess. Testing one would teach you something new."),
           ("not_now", "Not now", "Similar tests lost here, so the best guess is a loss."),
           ("too_small", "Too few visitors", "The test would need more than 8 weeks to show a 5% change."),
@@ -108,9 +110,10 @@ Plan: describe the variant, primary metric purchase conversion, 50/50 split, run
 
 def shell(b, title, here, body, about=None, busy=False):
     st = agent.status(b.cfg)
+    here_chat = st["ok"] and st["ai"] != "own-agent"
     chat = {"starters": [f"What could go wrong with {about}?", f"Is there a better idea than {about}?", "Show me the past tests like this one"]
             if about else ["What should we test next, and how far does it get us to the goal?", "We need a new experiment. What can we do?", "What did we learn from the tests that lost?"] if b.ready else ["What can you see so far?"],
-            "about": about, "off": not st["ok"]}
+            "about": about, "off": "" if here_chat else agent.NO_CHAT if st["ok"] else "You can ask about your tests, ideas and numbers here once an AI is connected."}
     nav = "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{t}</a>' for u, t in ((("/", "Experiments"), ("/connections", "Connections")) if b.ready else (("/connections", "Set up"),)))
     wait = '<div class="strip wait" id="busy" role="status"><span class="spin"></span>Your AI is reading your ideas and documents.</div>' if busy and b.ready else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -123,9 +126,9 @@ def shell(b, title, here, body, about=None, busy=False):
 <div class="ch"><div><h2>Ask about your experiments</h2><p id="aistate">{ai_state(b.cfg)}</p></div>
 <button class="link" id="newchat" hidden>New chat</button><button class="link only-small" id="closechat">Close</button></div>
 <div class="log" id="log" role="log" aria-live="polite"></div>
-<form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"{"" if st["ok"] else " disabled"}></textarea>
-<button class="go" id="send"{"" if st["ok"] else " disabled"}>Send</button></form></aside></div>
-<button class="go openchat only-small" id="openchat"{"" if st["ok"] else " hidden"}>Ask the AI</button>
+<form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"{"" if here_chat else " disabled"}></textarea>
+<button class="go" id="send"{"" if here_chat else " disabled"}>Send</button></form></aside></div>
+<button class="go openchat only-small" id="openchat"{"" if here_chat else " hidden"}>Ask the AI</button>
 <script src="/app.js"></script></body></html>'''
 
 
@@ -346,13 +349,43 @@ def database_step(br):
 
 
 def ai_step(br):
-    av, st = agent.available(), agent.status(br.cfg)
-    cur = st["ai"] if av.get(st["ai"]) else next((k for k in agent.AIS if av[k]), None)
-    radios = "".join(f'<label class="opt"><input type="radio" name="ai" value="{k}" required{" checked" if k == cur else ""}{"" if av[k] else " disabled"}><span><b>{AIS_LABEL[k]}</b><small>{AIS_HINT[k] if av[k] else AIS_MISSING[k]}</small></span></label>' for k in agent.AIS)
-    bad = f'<div class="problem">It did not answer the last time: {esc(st["error"])}</div>' if st["error"] else ""
+    """Two routes of equal weight: the person's own AI, or an API key typed here."""
+    st, keys = agent.status(br.cfg), {k: agent.key_for(k) for k in agent.APIS}
+    claude, on = agent.available()["claude-code"], lambda k: st["connected"] and st["ai"] == k
+    off = lambda k, text: f'<button type="button" class="plain" data-ai-off="{k}">{text}</button>'
+    tag = lambda k: '<span class="stat ok">Connected</span>' if on(k) else ""
+    bad = f'<div class="problem">{esc(agent.AIS[st["ai"]][0])} did not answer the last time: {esc(st["error"])}</div>' if st["error"] else ""
+    api_first = st["ai"] in agent.APIS or not claude  # which of the two buttons is the filled one
+    look = lambda first, k: "plain" if on(k) or not first else "go"
+    cur = st["ai"] if st["ai"] in agent.APIS else next((k for k in agent.APIS if keys[k]), "anthropic")
+    cap = [br.cfg.get("chat_budget_usd", 2.0), br.cfg.get("llm_budget_usd", 2.0)]
+
+    def provider(k):
+        test, rank = agent.costs(br, k)
+        have = {"env": f"Uses the key from {sources.TOKENS[k]}. ", "saved": "Its key is saved in your Keychain. ", "": ""}[keys[k]]
+        then = f", ranking your ideas right after it about {usd(rank)}" if rank else ""
+        return f'''<label class="opt"><input type="radio" name="ai" value="{k}" required{" checked" if k == cur else ""}><span><b>{AIS_LABEL[k]}</b> {tag(k)}<small>{have}What it reads goes to {llm.NAMES[k]}. The test costs about {usd(test)}{then}. Used so far: ${sum(agent.spent(br, k)):.2f}</small></span></label>'''
+    mine = (f'''<form data-ai><input type="hidden" name="ai" value="claude-code"><p class="soft">Found on this computer. It runs on your own Claude plan. What it reads goes to Anthropic.</p><p class="err" role="alert"></p>
+<div class="acts"><button class="{look(not api_first, "claude-code")}">{"Test again" if on("claude-code") else "Connect and test"}</button>{off("claude-code", "Disconnect") if st["ok"] and st["ai"] == "claude-code" else ""}</div></form>''' if claude else
+            '<p class="soft">Not found on this computer. <a href="https://claude.com/claude-code">Install it</a>, sign in, then start this app again.</p>')
+    ask = f"Be the AI for Experiment Proposer. It is in {SHOWN}. Follow the part \"Be the AI yourself\" in INSTALL-WITH-AI.md."
     return f'''<p>It links your ideas to your past tests and answers in the chat. To do that it is sent your questions, the idea list and the rows or passages it looks up.</p>{bad}
-<form data-ai><fieldset class="opts bare"><legend class="sr">The AI that answers here</legend>{radios}</fieldset><p class="err" role="alert"></p>
-<div class="acts"><button class="{"plain" if st["connected"] else "go"}"{"" if cur else " disabled"}>{"Test again" if st["connected"] else "Connect and test"}</button></div><p class="soft">The test asks it one real question that it can only answer from your data. It takes up to a minute.</p></form>'''
+<div class="routes"><section class="route"><h3>Use your own AI</h3><p class="soft">No key, no API bill.</p>
+<h4>Claude Code {tag("claude-code")}</h4>{mine}
+<h4>Cursor, Codex, Gemini or another agent {tag("own-agent")}</h4><p class="soft">It ranks your ideas itself, and you ask it in its own chat instead of this page. Paste this into it, then reload this page:</p>
+<div class="code"><code id="ownask">{esc(ask)}</code><button type="button" class="plain" data-copy="ownask">Copy</button></div>{f'<div class="acts" data-own><p class="err" role="alert"></p>{off("own-agent", "Disconnect")}</div>' if st["ok"] and st["ai"] == "own-agent" else ""}</section>
+<section class="route"><h3>Use an API key</h3><p class="soft">Paid per use, on your own account.</p>
+<form data-ai><fieldset class="opts bare"><legend class="sr">Whose key is it</legend>{"".join(provider(k) for k in agent.APIS)}</fieldset>
+<label>Key<input type="password" name="key" placeholder="{"Leave empty to use the saved one" if any(keys.values()) else "Paste it here once"}" autocomplete="off" spellcheck="false"></label>
+<p class="tok">Get one from <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">Anthropic</a> or <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">DeepSeek</a>. {KEEP}</p>
+<p class="cap"><b>Spending cap:</b> the app stops at ${cap[0]:.2f} for the chat and ${cap[1]:.2f} for ranking, in total, per provider. Change it in proposer.yaml.</p><p class="err" role="alert"></p>
+<div class="acts"><button class="{look(api_first, st["ai"])}">{"Test again" if st["connected"] and st["ai"] in agent.APIS else "Connect and test"}</button>{"".join(off(k, f"Remove the {llm.NAMES[k]} key") for k in agent.APIS if keys[k] == "saved")}{off(st["ai"], "Disconnect") if st["ok"] and keys.get(st["ai"]) == "env" else ""}</div></form></section></div>
+<p class="soft">The test asks one real question that can only be answered from your data. It takes up to a minute.</p>'''
+
+
+def usd(x):
+    """Whole cents, rounded up: a cost must not look smaller than it is."""
+    return f"${math.ceil(x * 100) / 100:.2f}"
 
 
 def found(br):
@@ -374,9 +407,10 @@ def connections(br, busy=False):
     rows = "".join(f'''<details class="row" id="{i}"{" open" if i == todo else ""}><summary><span class="rk">{n}</span><span class="rt"><span class="tname">{t}</span><span class="tmeta">{esc(sub)}</span></span>
 <span class="chips"><span class="stat {"off" if word or not ok else "ok"}">{(word or "Connected") if ok else "Not connected"}</span></span><span class="cv" aria-hidden="true"></span></summary><div class="in">{inner}</div></details>''' for n, (i, t, sub, ok, word, inner) in enumerate(steps, 1))
     if not br.ready:
-        ask = f"Set up Experiment Proposer for me. It is in {HERE}. Follow INSTALL-WITH-AI.md from step 2."
-        body = f'''<h1>Connect three things to start</h1><p class="sub">Nothing is ranked until they are here. Everything is only read, and copies stay on this computer.</p>{problems(br)}<div class="list steps3">{rows}</div>
-<details class="more"><summary>Let your AI agent do this for you</summary><p class="soft">Paste this into Claude Code, Cursor or any coding agent. It asks you for the same three things and connects them.</p><div class="code"><code id="agentask">{esc(ask)}</code><button class="plain" data-copy="agentask">Copy</button></div></details>'''
+        ask = f"Set up Experiment Proposer for me. It is in {SHOWN}. Follow INSTALL-WITH-AI.md from step 2."
+        body = f'''<h1>Connect three things to start</h1><p class="sub">Nothing is ranked until they are here. Everything is only read, and copies stay on this computer.</p>{problems(br)}
+<section class="card selfdo"><h2>Your own AI can do this for you</h2><p>Paste this into Claude Code, Cursor or any coding agent. It asks you for the three things and connects them.</p><div class="code"><code id="agentask">{esc(ask)}</code><button class="plain" data-copy="agentask">Copy</button></div></section>
+<h2 class="bandh">Or do it here</h2><div class="list steps3">{rows}</div>'''
         return shell(br, "Set up", "/connections", body, busy=busy)
     cmd = f"claude mcp add experiments -- {shq(sys.executable)} {shq(os.path.join(HERE, 'mcp_server.py'))}"
     other = json.dumps({"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}, indent=1)
@@ -396,16 +430,16 @@ def ai_state(cfg):
     if not st["ok"]:
         return '<i class="dot off"></i>Not connected. <a href="/connections#ai">Connect your AI</a>'
     name = agent.AIS[st["ai"]][0]
+    if st["ai"] == "own-agent":
+        return f'<i class="dot"></i>{name} ranks here. Ask it in its own chat'
     if st["error"]:
         return f'<i class="dot bad"></i>{name} is not answering. <a href="/connections#ai">Fix it</a>'
     return f'<i class="dot"></i>{name}, connected'
 
 
-AIS_LABEL = {"claude-code": "Claude Code", "anthropic": "Anthropic API", "deepseek": "DeepSeek API"}
-AIS_MISSING = {"claude-code": 'Not found on this computer. <a href="https://claude.com/claude-code">Install it</a>, sign in, then start this app again',
-               "anthropic": "No key found. Set ANTHROPIC_API_KEY before you start this app", "deepseek": "No key found. Set DEEPSEEK_API_KEY before you start this app"}
-AIS_HINT = {"claude-code": "Uses your own Claude plan, no API key. What it reads goes to Anthropic", "anthropic": "Your key was found. What it reads goes to Anthropic. Costs a few cents per answer, the test too, and stops at $2 unless you change it",
-            "deepseek": "Your key was found. What it reads goes to DeepSeek. Billed per answer, the test too, and stops at $2 unless you change it"}
+KEEP = ("It is saved in your Mac's Keychain once the test passes, never in a file." if sys.platform == "darwin" else
+        "Only a Mac can save it for you. Here, set ANTHROPIC_API_KEY or DEEPSEEK_API_KEY before you start the app and leave this empty.")
+AIS_LABEL = {"anthropic": "Anthropic, Claude Sonnet 5.5", "deepseek": "DeepSeek, V4 Flash"}
 
 
 def shq(s):

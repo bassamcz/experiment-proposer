@@ -13,10 +13,12 @@ import tempfile
 
 import brain
 import llm
+import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AIS = {"claude-code": ("Claude Code on this computer", "claude-code"), "anthropic": ("Anthropic API", "claude-sonnet-5-5"), "deepseek": ("DeepSeek API", "deepseek-flash")}
-KEYS = {"anthropic": ("ANTHROPIC_API_KEY", "anthropic"), "deepseek": ("DEEPSEEK_API_KEY", "Deepseek")}
+AIS = {"claude-code": ("Claude Code on this computer", "claude-code"), "anthropic": ("Anthropic API", "claude-sonnet-5-5"), "deepseek": ("DeepSeek API", "deepseek-flash"),
+       "own-agent": ("Your own AI agent", "own-agent")}
+APIS = ("anthropic", "deepseek")
 ROUNDS, TIMEOUT = 10, 240
 
 S = {"type": "string"}
@@ -104,15 +106,22 @@ What the app knows right now:
 
 # ---------- which AI ----------
 
-def key_for(name):
-    env, item = KEYS[name]
-    if os.environ.get(env):
-        return True
-    return sys.platform == "darwin" and subprocess.run(["security", "find-generic-password", "-s", item], capture_output=True).returncode == 0
+def key_for(ai):
+    """Where this API's key comes from: "env", "saved" or "". Only this app's own Keychain entry counts."""
+    return "env" if os.environ.get(sources.TOKENS[ai]) else "saved" if sources.saved(ai) else ""
+
+
+def api_key(ai):
+    if ai not in APIS:
+        return None
+    try:
+        return sources.token(ai, {})
+    except ValueError:
+        raise ValueError(f"No key found. Paste it on the Connections page, or set {sources.TOKENS[ai]}.") from None
 
 
 def available():
-    """AIs this computer can use right now. A saved key is only looked up, never printed."""
+    """What this computer can use right now. A saved key is only looked up, not read."""
     return {"claude-code": bool(shutil.which("claude")), "anthropic": key_for("anthropic"), "deepseek": key_for("deepseek")}
 
 
@@ -120,7 +129,7 @@ def pick(cfg):
     """(provider, model) for the chosen AI. `auto` takes Claude Code, then an API key set in the environment."""
     ai = cfg.get("ai", "auto")
     if ai == "auto":
-        ai = "claude-code" if shutil.which("claude") else next((n for n, (env, _) in KEYS.items() if os.environ.get(env)), None)
+        ai = "claude-code" if shutil.which("claude") else next((n for n in APIS if os.environ.get(sources.TOKENS[n])), None)
     return (ai, cfg.get("model") if ai == "anthropic" and cfg.get("model") else AIS[ai][1]) if ai in AIS else (None, None)
 
 
@@ -142,26 +151,96 @@ def status(cfg):
     return {"ai": ai, "ok": seen.get("ok"), "error": seen.get("error"), "connected": bool(seen.get("ok") and not seen.get("error"))}
 
 
-def connect(b, ai):
-    """Ask the AI one question it can only answer by running SQL here, the same way the chat does. Saved only if that works."""
+def costs(b, ai):
+    """Rough dollars for (the connection test, the ranking that follows). Counts 3 characters as one token, which is on the high side."""
+    model = pick(b.cfg | {"ai": ai})[1]
+    size = lambda *s: sum(len(x) for x in s) / 3
+    test = llm.cost(model, [2 * size(system_prompt(b), json.dumps(TOOLS)) + 500, 400])
+    n, docs = len(b.asked), sum(min(len(d["text"]), 1500) for d in b.docs[:40])
+    return test, llm.cost(model, [size(llm.PROMPT, b.pack) + docs / 3, 100 * n + (1000 if docs else 0)]) if n else 0.0
+
+
+def spent(b, ai):
+    """Dollars this app has used on one API: (chat and tests, ranking)."""
+    model = pick(b.cfg | {"ai": ai})[1]
+    rank = sum(llm.cost(model, v["usage"]) for v in brain.read_json(brain.home("llm_cache.json"), {}).values() if v["model"] == model)
+    return brain.read_json(brain.home("chat_spend.json"), {}).get(model, 0.0), rank
+
+
+def disconnect(ai):
+    """Remove the saved key. If this AI was the one in use, nothing is connected until another one passes the test."""
+    if ai in APIS:
+        sources.forget_token(ai)
+    if pick(brain.load_config())[0] == ai:
+        brain.write_json(brain.home("ai.json"), {})
+        brain.save_settings({"ai": "auto", "ai_tested": ""})
+
+
+RANK = {"name": "rank_ideas", "description": "Be the AI that links the team's ideas to their past tests, when no other AI does it in the app. Call it without arguments to get the task, then again with your judgements.",
+        "input_schema": {"type": "object", "properties": {"judgements": {"type": "array", "items": {"type": "object"}, "description": "one object per idea, in the shape the task asks for"}}}}
+
+
+def rank_ideas(b, rows=None):
+    """The person's own agent does the judging that an API would do. A full, valid answer is what connects it."""
+    st = status(b.cfg)
+    if st["ok"] and st["ai"] != "own-agent":
+        raise ValueError(f"{AIS[st['ai']][0]} already ranks in this app. The person can disconnect it on the Connections page first.")
+    if not len(b.w["experiments"]):
+        raise ValueError("There are no past tests yet. Connect those first.")
+    if rows is None:
+        return {"task": llm.prompt(b.pack), "then": "Judge every idea yourself, then send the list back: rank_ideas with judgements, or app.py rank answers.json"}
+    tests = set(b.w["experiments"].id)
+    if not isinstance(rows, list) or not all(isinstance(r, dict) and isinstance(r.get("related"), list) for r in rows):
+        raise ValueError("Send a list of objects, each with id and related (a list of past test ids).")
+    missing = [i for i in b.asked if i not in {r.get("id") for r in rows}]
+    unknown = sorted({str(t) for r in rows for t in [*r["related"], r.get("duplicate_of") or None] if t and t not in tests})
+    if missing or unknown:
+        raise ValueError("; ".join(x for x in (missing and f"no judgement for {', '.join(missing)}", unknown and f"not a past test: {', '.join(unknown)}") if x))
+    with brain.LOCK:
+        llm.PROVIDER = llm.MODEL = "own-agent"
+        llm.CACHE = brain.home("llm_cache.json")
+        llm._save(llm._key(llm.prompt(b.pack)), json.dumps(rows), [0, 0])
+    remember("own-agent")
+    brain.save_settings({"ai": "own-agent", "ai_tested": "own-agent"})
+    new = brain.Brain()
+    return {"saved": len(rows), "setup_finished": new.ready, "top": [short(new, x) for x in new.briefs[:3]]}
+
+
+def connect(b, ai, key=None):
+    """Ask the AI one question it can only answer by running SQL here, the same way the chat does. Saved only if that works, the key too."""
     provider, model = pick(b.cfg | {"ai": ai})
     if not provider:
         raise ValueError("No AI was found on this computer. Install Claude Code and sign in, or set an API key, then start the app again.")
+    if provider == "own-agent":
+        if status(b.cfg)["ok"]:
+            return
+        raise ValueError("Your own AI agent has not ranked the ideas yet. It does that with app.py rank, or the rank_ideas tool.")
+    if key and provider in APIS:
+        if os.environ.get(sources.TOKENS[provider]):
+            raise ValueError(f"The app already gets a key from {sources.TOKENS[provider]}. Remove that and start the app again to use another one.")
+        sources.check_token(provider, key)
+    elif provider in APIS:
+        api_key(provider)
     start = random.randint(1000, 9000)
     want, ran, text = start + len(b.w["experiments"]), False, ""
     ask = f"This is a connection test. Call run_sql once with: SELECT {start} + count(*) AS n FROM past_tests. Then answer with only that number."
     try:
-        for e in answer(b, [{"role": "user", "text": ask}], provider, model):
+        for e in answer(b, [{"role": "user", "text": ask}], provider, model, key):
             if e["type"] == "error":
                 raise RuntimeError(e["text"])
             ran = ran or e["type"] == "step" and e["tool"] == "run_sql" and e["ok"] and isinstance(e["result"], dict) and e["result"].get("rows") == [[want]]
             text = e["text"] if e["type"] == "text" else text
     except Exception as e:
-        raise ValueError(f"{AIS[provider][0]} did not answer: {str(e)[:300]}") from None
+        raise ValueError(f"Not connected. {str(e)[:400]}" if provider in APIS else f"{AIS[provider][0]} did not answer: {str(e)[:300]}") from None
     if not ran or str(want) not in text.replace(",", ""):
         raise ValueError(f"{AIS[provider][0]} answered, but could not read your data. It said: {text[:200]}")
+    if key:
+        sources.save_token(provider, key)
     remember(provider)
     brain.save_settings({"ai": provider, "ai_tested": provider})
+
+
+NO_CHAT = "Your own AI agent ranks your ideas. Ask it in its own chat, or connect Claude Code or an API key to chat here."
 
 
 def chat(b, messages, about=None):
@@ -169,6 +248,9 @@ def chat(b, messages, about=None):
     provider, model = pick(b.cfg)
     if not status(b.cfg)["ok"]:
         yield {"type": "error", "text": "No AI is connected yet. Connect one first."}
+        return
+    if provider == "own-agent":
+        yield {"type": "error", "text": NO_CHAT}
         return
     x = b.brief(about) if about else None
     if x:
@@ -184,19 +266,16 @@ def chat(b, messages, about=None):
         yield {"type": "error", "text": f"The AI did not answer: {str(e)[:300]}"}
 
 
-def answer(b, messages, provider, model):
-    return claude_code(b, messages) if provider == "claude-code" else api(b, messages, provider, model)
+def answer(b, messages, provider, model, key=None):
+    return claude_code(b, messages) if provider == "claude-code" else api(b, messages, provider, model, key=key)
 
 
 def step(name, args, result, ok=True):
     return {"type": "step", "tool": name, "input": args, "ok": ok, "result": result if ok else str(result)[:400]}
 
 
-def api(b, messages, provider, model, tools=True):
-    with brain.LOCK:
-        llm.PROVIDER, llm.MODEL = provider, model
-        client = llm._client()
-    pin, pout = llm.PRICES.get(model, (5.0, 25.0))
+def api(b, messages, provider, model, tools=True, key=None):
+    key = key or api_key(provider)
     used, cap, cost = brain.read_json(brain.home("chat_spend.json"), {}), b.cfg.get("chat_budget_usd", 2.0), 0.0
     if used.get(model, 0) >= cap:
         yield {"type": "error", "text": f"The chat has used its ${cap:.2f} budget for {model}. Raise chat_budget_usd to go on."}
@@ -205,8 +284,8 @@ def api(b, messages, provider, model, tools=True):
     extra = {"output_config": {"effort": "low"}} if provider == "anthropic" else {}
     extra |= {"system": system_prompt(b), "tools": TOOLS} if tools else {}
     for n in range(ROUNDS):
-        msg = client.messages.create(model=model, max_tokens=8000, messages=talk, **extra)
-        cost += (msg.usage.input_tokens * pin + msg.usage.output_tokens * pout) / 1e6
+        msg = llm.send(provider, key, model=model, max_tokens=8000, messages=talk, **extra)
+        cost += llm.cost(model, [msg.usage.input_tokens, msg.usage.output_tokens])
         brain.write_json(brain.home("chat_spend.json"), used | {model: used.get(model, 0) + cost})
         calls = [c for c in msg.content if c.type == "tool_use"]
         if not calls:
@@ -240,7 +319,7 @@ def claude_env():
 def claude_code(b, messages):
     if not shutil.which("claude"):
         raise RuntimeError("Claude Code was not found on this computer")
-    server = {"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")]}}}
+    server = {"mcpServers": {"experiments": {"command": sys.executable, "args": [os.path.join(HERE, "mcp_server.py")], "env": {"PROPOSER_CHAT": "1"}}}}
     talk = "\n\n".join(f"{'Person' if m['role'] == 'user' else 'You'}: {m['text']}" for m in messages[:-1])
     ask = (f"The conversation so far:\n{talk}\n\nAnswer this new message:\n" if talk else "") + messages[-1]["text"]
     cmd = claude_args(system_prompt(b)) + ["--mcp-config", json.dumps(server), "--allowedTools", "mcp__experiments", "--output-format", "stream-json", "--verbose"]
@@ -318,6 +397,7 @@ def review(b, live=False):
     name = lambda x: f"{x['id']} {x['title']}"
     new = [x for x in ideas if name(x) not in known]
     provider, model = pick(b.cfg)
+    provider = None if provider == "own-agent" else provider  # it reads the documents itself, with search_documents
     b.unread = len(new) if provider else 0
     if new and live and provider:
         docs = b.docs if len(b.docs) <= 40 else list({d["id"]: d for x in new for d in b.search(x["title"], 4)}.values())

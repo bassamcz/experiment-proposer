@@ -26,9 +26,25 @@ import pandas as pd
 
 import evidence
 
-TOKENS = {"growthbook": "GROWTHBOOK_API_KEY", "asana": "ASANA_ACCESS_TOKEN", "jira": "ATLASSIAN_API_TOKEN", "confluence": "ATLASSIAN_API_TOKEN"}
+TOKENS = {"growthbook": "GROWTHBOOK_API_KEY", "asana": "ASANA_ACCESS_TOKEN", "jira": "ATLASSIAN_API_TOKEN", "confluence": "ATLASSIAN_API_TOKEN",
+          "anthropic": "ANTHROPIC_API_KEY", "deepseek": "DEEPSEEK_API_KEY"}
 DOC_TYPES = (".pptx", ".docx", ".pdf", ".md", ".txt")
 MAX_PAGES = 20  # shortcut: at most 20 pages of 100 items per connector, raise it if a team has more
+
+
+def security(*args, stdin=None):
+    """The Mac's Keychain tool. The one place that touches the Keychain."""
+    return subprocess.run(["security", *args], input=stdin, capture_output=True, text=True)
+
+
+def saved(source):
+    """Is there a saved token? Looks it up without reading the secret."""
+    return sys.platform == "darwin" and security("find-generic-password", "-s", "experiment-proposer", "-a", TOKENS[source]).returncode == 0
+
+
+def forget_token(source):
+    if saved(source) and security("delete-generic-password", "-s", "experiment-proposer", "-a", TOKENS[source]).returncode:
+        raise ValueError("The Keychain did not remove the key. Is it locked?")
 
 
 def token(source, cfg):
@@ -38,19 +54,24 @@ def token(source, cfg):
     if os.environ.get(name):
         return os.environ[name]
     if sys.platform == "darwin":
-        r = subprocess.run(["security", "find-generic-password", "-s", "experiment-proposer", "-a", name, "-w"], capture_output=True, text=True)
+        r = security("find-generic-password", "-s", "experiment-proposer", "-a", name, "-w")
         if r.returncode == 0:
             return r.stdout.strip()
     raise ValueError(f"No token found. Paste it in the form, or set {name}.")
 
 
+def check_token(source, value):
+    """Can this be saved at all? Asked before a key is tried, because trying an AI key costs money."""
+    if not re.fullmatch(r"[\w.=:/+~%@|-]{8,2000}", value, re.ASCII):
+        raise ValueError("this does not look like a key or token. Copy it again, without spaces")
+    if sys.platform != "darwin":
+        raise ValueError(f"only a Mac can keep it for you. Set {TOKENS[source]} before you start the app")
+
+
 def save_token(source, value):
     """Into the Mac's Keychain, over stdin so it never shows up in the list of running programs."""
-    if not re.fullmatch(r"[\w.=:/+~%@|-]{8,2000}", value, re.ASCII):
-        raise ValueError("this does not look like a token. Copy it again, without spaces")
-    if sys.platform != "darwin":
-        raise ValueError(f"only a Mac can keep the token for you. Set {TOKENS[source]} before you start the app")
-    r = subprocess.run(["security", "-i"], input=f'add-generic-password -U -s experiment-proposer -a {TOKENS[source]} -w "{value}"\n', capture_output=True, text=True)
+    check_token(source, value)
+    r = security("-i", stdin=f'add-generic-password -U -s experiment-proposer -a {TOKENS[source]} -w "{value}"\n')
     if r.returncode or r.stderr.strip():
         raise ValueError("the Keychain did not take the token. Is it locked?")
 
