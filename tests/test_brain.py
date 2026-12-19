@@ -175,7 +175,7 @@ def test_mcp_over_stdio():
              {"id": 4, "method": "tools/call", "params": {"name": "run_sql", "arguments": {"sql": "drop table ideas"}}}, {"id": 5, "method": "nope"}]
     r = subprocess.run([sys.executable, os.path.abspath(mcp_server.__file__)], input="\n".join(json.dumps({"jsonrpc": "2.0"} | m) for m in lines), capture_output=True, text=True, timeout=60)
     out = {m["id"]: m for m in map(json.loads, r.stdout.splitlines())}
-    assert out[1]["result"]["protocolVersion"] == "2025-06-18" and {t["name"] for t in out[2]["result"]["tools"]} == {t["name"] for t in agent.TOOLS} | {"rank_ideas"}
+    assert out[1]["result"]["protocolVersion"] == "2025-06-18" and {t["name"] for t in out[2]["result"]["tools"]} == {t["name"] for t in agent.TOOLS} | {"rank_ideas", "advise", "propose"}
     assert not out[3]["result"]["isError"] and out[4]["result"]["isError"] and "error" in out[5] and len(out) == 5
 
 

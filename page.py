@@ -112,8 +112,8 @@ def shell(b, title, here, body, about=None, busy=False):
     st = agent.status(b.cfg)
     here_chat = st["ok"] and st["ai"] != "own-agent"
     chat = {"starters": [f"What could go wrong with {about}?", f"Is there a better idea than {about}?", "Show me the past tests like this one"]
-            if about else ["What should we test next, and how far does it get us to the goal?", "We need a new experiment. What can we do?", "What did we learn from the tests that lost?"] if b.ready else ["What can you see so far?"],
-            "about": about, "off": "" if here_chat else agent.NO_CHAT if st["ok"] else "You can ask about your tests, ideas and numbers here once an AI is connected."}
+            if about else ["What should we test next, and how far does it get us to the goal?", "What did we learn from the tests that lost?"] if b.ready else ["What can you see so far?"],
+            "jobs": b.ready and not about, "about": about, "off": "" if here_chat else agent.NO_CHAT if st["ok"] else "You can ask about your tests, ideas and numbers here once an AI is connected."}
     nav = "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{t}</a>' for u, t in ((("/", "Experiments"), ("/connections", "Connections")) if b.ready else (("/connections", "Set up"),)))
     wait = '<div class="strip wait" id="busy" role="status"><span class="spin"></span>Your AI is reading your ideas and documents.</div>' if busy and b.ready else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -122,11 +122,11 @@ def shell(b, title, here, body, about=None, busy=False):
 <link rel="stylesheet" href="/style.css"></head><body>
 <header class="top"><a class="brand" href="/">Experiment <b>Proposer</b></a><nav aria-label="Pages">{nav}</nav></header>{wait}
 <div class="cols"><main>{body}</main>
-<aside id="chat" class="chat" aria-label="Ask about your experiments" data-chat="{esc(json.dumps(chat))}" data-ids="{esc(json.dumps([x["id"] for x in b.briefs]))}">
+<aside id="chat" class="chat" aria-label="Ask about your experiments" data-chat="{esc(json.dumps(chat))}" data-ids="{esc(json.dumps([x["id"] for x in b.briefs]))}" data-tests="{esc(json.dumps(list(b.w["experiments"].id)))}">
 <div class="ch"><div><h2>Ask about your experiments</h2><p id="aistate">{ai_state(b.cfg)}</p></div>
 <button class="link" id="newchat" hidden>New chat</button><button class="link only-small" id="closechat">Close</button></div>
 <div class="log" id="log" role="log" aria-live="polite"></div>
-<form id="ask"><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"{"" if here_chat else " disabled"}></textarea>
+<form id="ask"><div class="modes" role="group" aria-label="What you want">{"".join(f'<button type="button" data-mode="{m}" aria-pressed="false"{"" if here_chat and b.ready else " disabled"}>{t}</button>' for m, t in (("advise", "Advise"), ("propose", "Propose")))}<small id="modehint"></small></div><label class="sr" for="q">Your question</label><textarea id="q" rows="2" placeholder="{esc(f'Ask about {about}' if about else 'Ask for an idea, a number or a past test')}"{"" if here_chat else " disabled"}></textarea>
 <button class="go" id="send"{"" if here_chat else " disabled"}>Send</button></form></aside></div>
 <button class="go openchat only-small" id="openchat"{"" if here_chat else " hidden"}>Ask the AI</button>
 <script src="/app.js"></script></body></html>'''
@@ -263,6 +263,17 @@ def forest(b):
     return f'<svg class="forest" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">{"".join(out)}</svg>'
 
 
+def past(br, t):
+    """One past test: what was measured, and which suggestions rest on it."""
+    uses = "".join(f'<li><a href="/experiment/{esc(x["id"])}">{esc(x["id"])} {esc(x["title"])}</a></li>' for x in br.briefs if t.id in x["cited"])
+    row = lambda name, n, k: f'<tr><td>{name}</td><td class="n">{int(n):,}</td><td class="n">{int(k):,}</td><td class="n">{k / n:.1%}</td></tr>'
+    words = {"won": "The new version won.", "lost": "The new version lost."}.get(t.verdict, "Too close to call. That does not prove the change does nothing.")
+    return shell(br, t.title, "/", f'''<a class="back" href="/">All experiments</a><h1>{esc(t.title)}</h1><p class="sub">{esc(t.id)} · past test · {esc(t.surface)} page, {"all visitors" if t.segment == "all" else esc(t.segment)} · {esc(nice_date(str(t.start)[:10]))} to {esc(nice_date(str(t.end)[:10]))}</p>
+<section class="card"><h2>{words}</h2><p>{pc(t.lift)} orders per visitor, 95% range {pc(t.ci_low)} to {pc(t.ci_high)}. This was measured.</p>
+<div class="scroll"><table><thead><tr><th>Version</th><th class="n">Visitors</th><th class="n">Orders</th><th class="n">Buy</th></tr></thead><tbody>{row("Old", t.users_control, t.orders_control)}{row("New", t.users_variant, t.orders_variant)}</tbody></table></div></section>
+{f'<section class="card"><h2>Ideas that rest on it</h2><ul class="plan">{uses}</ul></section>' if uses else ""}''')
+
+
 def detail(br, b):
     d, g, sh = br.decisions().get(b["id"]), br.goal(), br.share(b)
     ev, es, i = b["evidence"], b["estimate"], esc(b["id"])
@@ -270,7 +281,7 @@ def detail(br, b):
     status = {"done": f'<div class="problem">{esc(reason(b))}</div>', "too_small": '<div class="problem">Too few visitors: this test would need more than 8 weeks to show a 5% change.</div>',
               "unknown": '<div class="problem">No past test is like this one, so there is no real guess. The range is wide in both directions.</div>',
               "not_now": '<div class="problem">Not suggested now: similar tests lost here, so the best guess is a loss.</div>'}.get(b["group"], "")
-    table = "".join(f'<tr><td>{esc(t["id"])}</td><td>{esc(t["title"])}<small>{esc(t["surface"])} page, {"all visitors" if t["segment"] == "all" else esc(t["segment"])}</small></td>'
+    table = "".join(f'<tr><td><a href="/test/{esc(t["id"])}">{esc(t["id"])}</a></td><td>{esc(t["title"])}<small>{esc(t["surface"])} page, {"all visitors" if t["segment"] == "all" else esc(t["segment"])}</small></td>'
                     f'<td class="n">{pc(t["lift"])}<small>{pc(t["ci_low"])} to {pc(t["ci_high"])}</small></td><td>{verdict(t).capitalize()}</td></tr>' for t in tests)
     past = (f'{forest(b)}<p class="cap">Blue is measured: the dot is the result, the line its 95% range. Amber is the guess for this idea, with its 80% range.</p>'
             f'<details class="more"><summary>See the numbers</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Change</th><th class="n">Lift</th><th>Result</th></tr></thead><tbody>{table}</tbody></table></div></details>'
@@ -422,7 +433,7 @@ def connections(br, busy=False):
     body = f'''<h1>Connections</h1><p class="sub">Everything is only read, and copies stay on this computer.</p>{problems(br)}<div class="list steps3">{rows}</div>
 <div class="acts top-acts"><a class="go" href="/">See what to test next</a></div>
 <h2 class="bandh">Read more of what your team wrote</h2><p class="soft">Each needs an address and a token from that tool, once.</p><div class="srcs">{more}</div>
-<h2 class="bandh">Ask from your own AI chat</h2><section class="card"><p>Your AI agent gets the same tools as the chat here: suggestions, past tests, SQL, documents, the goal. For Claude Code, run this once:</p>
+<h2 class="bandh">Ask from your own AI chat</h2><section class="card"><p>Your AI agent gets the same tools as the chat here, with Advise and Propose. For Claude Code, run this once:</p>
 <div class="code"><code id="mcp">{esc(cmd)}</code><button class="plain" data-copy="mcp">Copy</button></div>
 <details class="more"><summary>Cursor, Claude Desktop and others</summary><div class="code"><pre id="mcpj">{esc(other)}</pre><button class="plain" data-copy="mcpj">Copy</button></div></details></section>'''
     return shell(br, "Connections", "/connections", body, busy=busy)

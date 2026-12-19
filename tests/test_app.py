@@ -107,7 +107,7 @@ def test_a_fresh_start_asks_for_three_things_and_ranks_nothing(fresh, server, mo
     assert home() == 200  # leaving the database out later does not send anyone back
 
 
-def pretend_test(b, m, off=0):
+def pretend_test(b, m, mode=None, off=0):
     sql = m[0]["text"].split("once with: ")[1].split(". Then")[0]
     r = b.db.query(sql)
     yield {"type": "step", "tool": "run_sql", "ok": True, "input": {}, "result": r}
@@ -117,7 +117,7 @@ def pretend_test(b, m, off=0):
 def test_an_ai_counts_as_connected_only_after_it_read_the_data(fresh, monkeypatch):
     b = brain.Brain()
     monkeypatch.setattr(agent.shutil, "which", lambda n: "/bin/claude")
-    for talk in (lambda b, m, mode=None: iter([{"type": "text", "text": "Connected!"}]), lambda b, m: pretend_test(b, m, off=1), lambda b, m: (_ for _ in ()).throw(RuntimeError("Please run /login"))):
+    for talk in (lambda b, m, mode=None: iter([{"type": "text", "text": "Connected!"}]), lambda b, m, mode=None: pretend_test(b, m, off=1), lambda b, m, mode=None: (_ for _ in ()).throw(RuntimeError("Please run /login"))):
         monkeypatch.setattr(agent, "claude_code", talk)
         with pytest.raises(ValueError, match="could not read|/login"):
             agent.connect(b, "claude-code")
@@ -219,7 +219,7 @@ def test_a_document_note_needs_a_real_quote(monkeypatch):
 
 def test_yes_add_it_carries_the_agreed_sizing_and_a_failed_connect_keeps_the_old_one(server, monkeypatch):
     sent = []
-    monkeypatch.setattr(agent, "chat", lambda b, m, about=None: sent.extend(m) or iter([{"type": "done"}]))
+    monkeypatch.setattr(agent, "chat", lambda b, m, about=None, mode=None: sent.extend(m) or iter([{"type": "done"}]))
     ask(server, "POST", "/api/chat", json.dumps({"messages": [{"role": "user", "text": "idea?"}, {"role": "assistant", "text": "This one.", "sized": [{"page": "cart", "related_tests": ["E13"]}]}, {"role": "user", "text": "Yes"}]}))
     assert '"E13"' in sent[1]["text"] and "save_idea" in sent[1]["text"]
     brain.save_settings({"sources": {"growthbook": {"url": "https://old.example"}}})

@@ -4,6 +4,8 @@
   PORT=9000 .venv/bin/python app.py
 
   .venv/bin/python app.py check      is everything connected? Asks your AI one real question
+  .venv/bin/python app.py advise "free returns note in the cart"     did we run this before, and what speaks for or against it?
+  .venv/bin/python app.py propose cart                               one new experiment, for a page, a goal or nothing at all
   .venv/bin/python app.py rank       your own AI agent links the ideas to past tests: prints the task, `rank answers.json` saves the answer
 
 The app asks for three things first: past experiments, a database, an AI. Your AI agent can do that with INSTALL-WITH-AI.md.
@@ -21,6 +23,7 @@ import sys
 import threading
 import time
 import traceback
+import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import agent
@@ -234,12 +237,20 @@ def disconnect_ai(a):
     agent.disconnect(a["ai"])
 
 
+def add(a):
+    """The button under a proposal. The only way a proposed experiment gets on the list from there."""
+    try:
+        return {"id": current().add_idea(a["title"], a["page"], a.get("audience") or "all", [str(t) for t in a.get("tests") or []], a.get("why", ""))["id"]}
+    except KeyError as e:
+        raise ValueError(f"missing {e}") from None
+
+
 def rerun(a):
     run()
-    return {"message": "; ".join(NOW["brain"].errors) or "ranked"}
+    return {"message": "; ".join(current().errors) or "ranked"}
 
 
-POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": connect_ai, "/api/ai-off": disconnect_ai, "/api/skip-database": skip_database, "/api/run": rerun}
+POSTS = {"/api/decide": decide, "/api/goal": goal, "/api/connect": connect, "/api/disconnect": disconnect, "/api/upload": upload, "/api/remove": remove, "/api/ai": connect_ai, "/api/ai-off": disconnect_ai, "/api/skip-database": skip_database, "/api/run": rerun, "/api/add": add}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -291,6 +302,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(page.connections(b, NOW["busy"]))
             if b.ready and path.startswith("/experiment/") and b.brief(path.split("/", 2)[2]):
                 return self.reply(page.detail(b, b.brief(path.split("/", 2)[2])))
+            if path.startswith("/test/"):
+                t = next((t for t in b.w["experiments"].itertuples() if t.id == urllib.parse.unquote(path[6:])), None)
+                if t:
+                    return self.reply(page.past(b, t))
         except Exception as e:
             traceback.print_exc()
             return self.reply(f"<p>The data could not be read: {page.esc(e)}. Fix the file, or the settings in .proposer/settings.json and proposer.local.yaml, then reload.</p>", code=500)
@@ -329,7 +344,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/x-ndjson")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        events = agent.chat(current(), msgs, a.get("about"))
+        events = agent.chat(current(), msgs, a.get("about"), a["mode"] if a.get("mode") in agent.MODES else None)
         try:
             for e in events:
                 self.wfile.write(json.dumps(e, default=str).encode() + b"\n")
@@ -388,9 +403,26 @@ def rank(path=None):
     return 0
 
 
+def consult(mode, words):
+    """Advise or Propose in the terminal. Asks before it adds anything."""
+    b, card = brain.Brain(), None
+    if not b.ready:
+        print("The setup is not finished. Run: app.py check")
+        return 1
+    for e in agent.chat(b, [{"role": "user", "text": words or "Anything. You choose."}], mode=mode):
+        card = e["card"] if e["type"] == "card" else card
+        if e["type"] in ("text", "error"):
+            print(e["text"])
+    if card and mode == "propose" and sys.stdin.isatty() and input("\nAdd it to the list? y/N ").strip().lower() in ("y", "yes"):
+        print("Added as", b.add_idea(card["title"], card["page"], card["audience"], [t["id"] for t in card["tests"]], card["why"])["id"])
+    return 0 if card else 1
+
+
 def main():
     if sys.argv[1:] == ["check"]:
         sys.exit(check())
+    if sys.argv[1:2] == ["propose"] or sys.argv[1:2] == ["advise"] and sys.argv[2:]:
+        sys.exit(consult(sys.argv[1], " ".join(sys.argv[2:])))
     if sys.argv[1:2] == ["rank"]:
         sys.exit(rank(*sys.argv[2:3]))
     port = int(os.environ.get("PORT", "8766"))

@@ -115,6 +115,55 @@ grid is in `results/tune-grid.txt`.
 - The scores belong to Claude Sonnet 5.5 and DeepSeek V4.1 Flash, called through their APIs. Claude Code, OpenAI and Gemini get the same
   prompt, but their replies were not scored. A provider can also change the model behind a name.
 
+## Advise and Propose
+
+Both are one AI loop with tools: `search_past` (past tests, ideas and releases by shared words, for several phrasings
+at once), `search_documents`, read-only SQL, and one tool to hand in the answer. The AI searches and judges. `recall.py` checks:
+
+- Every id must be in the data, every quote must be in a document word for word, and the free text may not name a
+  test that was not handed in, or a percentage that is not in its sources. Otherwise the answer goes back to the AI with the reason.
+- The headline ("Yes, you ran this before") follows from which sources were called the same. The AI does not write it.
+- Lifts and ranges are printed from the data. With no source there is no opinion, only "nothing was found".
+- Propose also refuses a title that shares half its words with a test, idea or release for the same page, asks how the idea differs from
+  the nearest ones, and refuses one whose own past tests point to a loss. It cannot save. A person does, with a button or a y.
+
+A check proves that a source exists. It does not prove that the AI read it right, or that a quote fits.
+
+### The Advise eval (`advise_eval.py`)
+
+`asks.yaml` words each of the 60 ideas the way a colleague might say it, and adds 16 topics no shop had. An AI (Claude) wrote it, with the
+idea titles in view. Questions, truth and scoring were committed before Advise existed (`git log -- worlds/asks.json`). Per shop: 2 ideas that were tested
+(repeat), 2 that were not but pull the same lever as a test (near), 1 unknown topic (outside). A repeat counts only if the true test is called the
+same change. Calling any test or release the same for a near or outside question is a false repeat.
+
+Word search alone, the only search the app had, put the true test first for 0 of 12 tune questions, and 6 of 12 shared no word with it.
+So the AI now writes the phrasings. The prompt was changed once, after the first tune run (11 of 12 found, 2 questions without an answer, a stretched "close" for
+5 of 6 unknown topics). Then the holdout ran once, on 2026-12-19, through Claude Code, which reported the model claude-sonnet-5-5:
+
+| | Tune, second run | Holdout |
+|---|---|---|
+| Right past test found | 12/12 | 20/20 |
+| Word search alone: right test first | 0/12 | 1/20 |
+| False repeats, near | 0/12 | 0/20 |
+| False repeats, outside | 0/6 | 0/10 |
+| Outside: said that nothing was found | 4/6 | 8/10 |
+| "Close" tests that share the hidden lever | 17/25 | 16/28 |
+| Answers sent back by the check | 2 | 6 |
+| Cited sources that do not exist | 0 | 0 |
+
+All 6 holdout answers that were sent back named real tests in the wrong place, such as a test title given as a document quote. None was invented.
+Every answer is in `results/advise.json`.
+
+Read it with care:
+
+- 0 false repeats in 30 still allows a true rate of up to about 1 in 10. 20 of 20 found allows a true rate as low as about 86%.
+- The shops have 22 tests each with clear titles, no documents and no near twins among the tests. A real log has all of that.
+- Claude wrote the questions and Claude answered them. Other models were not scored.
+- What it thinks, how sure it says it is, and everything from Propose were read, not scored. In the app with the sample files it once called a
+  "timer on sale items" the same change as a tested "flash sale banner with hours remaining", which is closer to a near miss, and
+  once quoted interview lines that had little to do with the question. Asking Propose twice gave the same idea with
+  different past tests behind it, so its guess moved from +23 to +35 orders a week.
+
 ## The app around the ranking (not part of the eval)
 
 - **Goal.** Share of the goal = best-guess extra orders a week x what one order adds, over what is still missing.
@@ -146,6 +195,7 @@ grid is in `results/tune-grid.txt`.
 
 | Part | State |
 |---|---|
+| Advise and Propose | Run live with Claude Code in the app and in the terminal, with the sample files. Not tried with an API key, real or pretend. The check itself is the same code |
 | Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
 | Claude, OpenAI, Gemini and DeepSeek keys in the app | Only against pretend providers on this computer, built from the official docs: a good key, a wrong key, no credit, no network. The four real servers were only asked once each with a made-up key, and refused it as expected. Never with a real key. The scores above used real Claude and DeepSeek keys, but only for the ranking prompt, without tools |
 | Codex, Antigravity and other agents | No button for them. They use the line for AI agents. Tried with Claude as the agent only |

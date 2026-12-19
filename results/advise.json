@@ -1366,5 +1366,2322 @@
    ],
    "model": "claude-sonnet-5-5"
   }
+ },
+ "holdout": {
+  "holdout-101-1": {
+   "same": [
+    "E09"
+   ],
+   "close": [
+    "E08",
+    "I18",
+    "I10"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "Drop it. We tested review counts on product tiles in the department page and it lost for all visitors. A related test of review snippets on the product page also lost. Do not rerun unless the change is clearly different.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "number of reviews on category page",
+       "review count on listing",
+       "social proof ratings category",
+       "how many people reviewed product",
+       "customer reviews count department page",
+       "star rating on product tiles",
+       "reviews badge",
+       "number of comments about item"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-101-2": {
+   "same": [
+    "E02"
+   ],
+   "close": [
+    "I01"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on item pages for all visitors. The result was inconclusive and leaned negative. It did not show a gain. I would not repeat it as is. Run it again only with a new angle, such as one audience, or a bigger sample to settle it.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "clothes on real people",
+       "model photos",
+       "lifestyle images instead of flat lay",
+       "worn by models product images",
+       "product photo on person",
+       "flat lay product photos",
+       "on-model photography",
+       "product page images"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-101-3": {
+   "same": [
+    "I03"
+   ],
+   "close": [
+    "I19"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "This is already on the list as I03, a newsletter popup after 10 seconds on department pages. It has not been tested, so we have no result. Don't open a new idea. Look at I03 and run it as a test. Watch orders, not signups. A popup can add emails and still cost orders.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "email capture on category page",
+       "email signup popup",
+       "newsletter signup department page",
+       "ask for email address",
+       "email pop-up on landing",
+       "subscribe modal",
+       "lead capture overlay",
+       "exit intent email"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-101-4": {
+   "same": [],
+   "close": [
+    "E03",
+    "I14",
+    "I15"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before. The nearest test is guest checkout (E03), which cuts checkout effort and was inconclusive, with a small lift and a range that touched zero. That hints that fewer steps may help a little, but it does not prove it. Go, as a new test on the product page. Plan for a long run, since the likely effect is small.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "Apple Pay on product page",
+       "express checkout product page",
+       "skip the basket, buy now button",
+       "digital wallet checkout",
+       "Apple Pay",
+       "one-click checkout",
+       "pay button product page",
+       "Google Pay PayPal express"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "Apple Pay",
+       "payment method",
+       "wallet",
+       "faster checkout",
+       "shortcut to checkout from item page",
+       "buy now",
+       "checkout steps fewer"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "Apple Pay"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-101-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "SMS when parcel ships",
+       "text message shipping notification",
+       "order dispatched notification",
+       "delivery tracking message",
+       "shipping confirmation email",
+       "parcel tracking update",
+       "SMS notification",
+       "order status updates"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "SMS text message shipping notification"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "post-purchase message",
+       "email after order",
+       "delivery time estimate",
+       "reassurance about delivery",
+       "notification",
+       "repeat purchase reminder",
+       "mobile message"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-102-1": {
+   "same": [
+    "E09"
+   ],
+   "close": [
+    "E04",
+    "E13"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on category pages for Facebook visitors. It was inconclusive, and the range was wide, so it neither worked nor failed. The strikethrough price test and the best seller badge test were also inconclusive. Run it again only for a wider audience and a longer time. Don't expect a big lift.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "discount sticker",
+       "-30% badge on reduced items",
+       "sale badge category page",
+       "price reduction label",
+       "discount percentage on product tiles",
+       "sale tag listing",
+       "promo badge department",
+       "strikethrough old price"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "discount badge sticker sale"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-102-2": {
+   "same": [
+    "E07"
+   ],
+   "close": [
+    "E13",
+    "R01",
+    "I09",
+    "I14"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on the department page for Adwords visitors. It was inconclusive. The range was wide, from a small drop to a small gain, so it did not settle the question. A best seller badge on the same page also showed nothing clear, and leaned negative. I would not repeat the Adwords test. If you retry, pick another audience and run it longer. Otherwise rank it low.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "review count on category page",
+       "number of reviews shown on listing",
+       "social proof reviews count",
+       "ratings count on product tiles",
+       "how many people reviewed item",
+       "customer reviews department page",
+       "star rating and review count",
+       "reviews badge on category"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "reviews category page social proof"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-102-3": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "free returns",
+       "free return shipping",
+       "returns policy on product page",
+       "easy returns message",
+       "money back guarantee",
+       "return policy badge",
+       "free returns banner",
+       "no cost to send back"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "delivery promise on item page",
+       "trust message near add to basket",
+       "reassurance guarantee",
+       "shipping cost shown early",
+       "risk free purchase",
+       "refund"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "returns"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-102-4": {
+   "same": [],
+   "close": [
+    "E19",
+    "I17"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not run before. The closest test is the low stock warning on product pages (E19), which won, so urgency can work here. That was a different page and message, and its range was wide. Go, but test it on the cart. Plan it with the \"discount ends tonight\" idea (I17) so you don't test the same urgency twice.",
+   "refused": [
+    "Not in any document: \"Low stock warning when fewer than five remain\". Copy the exact words, at least three, or leave the quote out."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "basket reserved for limited time",
+       "cart expiry message",
+       "items held for 10 minutes",
+       "urgency countdown timer cart",
+       "scarcity message cart",
+       "your cart will expire",
+       "limited stock urgency",
+       "basket saved short time notice"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "cart urgency timer basket reserved"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-102-5": {
+   "same": [],
+   "close": [
+    "E15",
+    "E04"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "We never tested a student price. The nearest tests show price messages are hard to move. A member price for Facebook visitors showed no clear change. A strikethrough sale price also showed no clear change. Both ranges were wide, so they settle little. A real price cut is a bigger step than a message. I would test it small, on one page and one audience, and check the cost first.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "student discount",
+       "lower price for students",
+       "student pricing",
+       "discount for students",
+       "price reduction",
+       "discount code",
+       "student verification",
+       "promo offer"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "student discount price"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-103-1": {
+   "same": [
+    "E15"
+   ],
+   "close": [
+    "E20",
+    "E06"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "Drop it as framed. We ran a Complete the look carousel on product pages for all visitors, and it lost clearly. The frequently bought together bundle also lost. Both point the same way: extra suggestions seem to pull visitors off the item. Only retry with a clearly different design, such as a lighter, lower placement.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "complete the look",
+       "what to wear with it",
+       "outfit suggestions product page",
+       "recommended products",
+       "related items",
+       "frequently bought together",
+       "cross-sell",
+       "style it with"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-103-2": {
+   "same": [
+    "E01"
+   ],
+   "close": [
+    "E10"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this already on category pages (E01). It leaned positive but was inconclusive, and the range included zero and a small loss. The test may have been too small. I would not repeat it as is. Rerun only with more traffic or a longer run, or change it. The similar returns message on item pages (E10) was also inconclusive.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "shipping speed message on category page",
+       "delivery time banner",
+       "fast shipping line top of page",
+       "delivery promise department page",
+       "free shipping banner",
+       "shipping estimate",
+       "dispatch time USP bar",
+       "delivery information header"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-103-3": {
+   "same": [],
+   "close": [
+    "E22"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not run before on the cart. The nearest test is the jeans fit finder quiz on product pages, which lost clearly. Questions add a step before checkout, so I would drop this or change it. Ask after the order, not before. If you still test it, keep it to one skippable question.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "survey in cart",
+       "ask questions after add to basket",
+       "quick questions popup cart",
+       "feedback form after add to cart",
+       "quiz questionnaire basket",
+       "exit survey",
+       "customer question modal add to cart",
+       "poll shoppers"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "survey questions cart"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-103-4": {
+   "same": [],
+   "close": [
+    "I20"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "We never tested this, and no idea on the list covers it. I20 (breadcrumb back to category) is the nearest, since both make it easier to return to the list. Go, but treat it as a new test on the category page. Past category tests had wide ranges, so plan enough weeks to see a small lift.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "scroll position restore on back",
+       "back button returns to top of category",
+       "remember scroll position listing page",
+       "category page scroll back",
+       "keep place in product list after back navigation",
+       "infinite scroll back to list",
+       "return to department page position"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "scroll",
+       "back navigation",
+       "keep filters and position",
+       "load more pagination category",
+       "returning from item to list"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "scroll back category"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-103-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "dark mode",
+       "dark theme",
+       "dark version of site",
+       "night mode",
+       "color scheme",
+       "background color change",
+       "theme redesign",
+       "inverted colors"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "dark mode theme"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "design",
+       "colour",
+       "visual style",
+       "layout",
+       "button color",
+       "site-wide",
+       "look and feel",
+       "contrast"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-104-1": {
+   "same": [
+    "E08",
+    "R03"
+   ],
+   "close": [
+    "I16",
+    "E13"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "We already did this. Bigger basket thumbnails won in test E08 and the change is live (R03). Drop the idea as new work. If the pictures still look small, a further size increase would be a new test, but nothing here says it would help more.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "larger product images in cart",
+       "bigger basket pictures",
+       "cart thumbnail size",
+       "basket image enlarge",
+       "cart page product photos",
+       "mini cart images",
+       "cart item image larger"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "cart image thumbnail"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-104-2": {
+   "same": [
+    "E15"
+   ],
+   "close": [
+    "E06",
+    "E10",
+    "I14"
+   ],
+   "verdict": "tested",
+   "sure": "low",
+   "think": "We ran this on the cart page for Email visitors only. The lift was positive but the range crossed zero, so it settled nothing. Other urgency tests also came back unclear. Change it: retest on all cart visitors with a bigger sample before you drop it. Don't expect a big win.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "basket reserved for limited time",
+       "cart expiry timer",
+       "urgency countdown cart",
+       "items held for 15 minutes",
+       "scarcity message cart",
+       "basket will expire",
+       "limited stock urgency",
+       "reservation notice"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "basket reserved urgency timer"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-104-3": {
+   "same": [
+    "I04"
+   ],
+   "close": [
+    "E06",
+    "E12"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested yet. I04 is the same idea and sits on the list. The closest tests are discount nudges in the basket. E06 (discount ends tonight) was inconclusive, leaning positive. E12 (free delivery bar) was inconclusive. Both ranges were wide, so they settle nothing. Go, but test it. Set a cap on discount cost.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "exit intent discount",
+       "5 euro off coupon",
+       "cart abandonment popup",
+       "leaving basket offer",
+       "discount code in cart",
+       "exit popup",
+       "voucher cart",
+       "free shipping threshold cart"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "exit intent discount cart"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-104-4": {
+   "same": [],
+   "close": [
+    "E17",
+    "I08",
+    "E15",
+    "E06",
+    "E12"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before. Review counts on tiles (E17) won, so social proof can work, but that was on listings. Cart message tests (E15, E06, E12) were all inconclusive. Worth a try, but expect a small effect and plan for enough traffic to see it.",
+   "refused": [
+    "No such source: E06, E12 is in your text but not among the sources you handed in.",
+    "No such source: E12 is in your text but not among the sources you handed in."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "social proof near pay button",
+       "people like you also love",
+       "customers similar to you recommendations",
+       "checkout message near pay button",
+       "personalized recommendation line cart",
+       "popular with shoppers like you",
+       "trust message checkout button",
+       "others bought"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "social proof",
+       "reviews ratings",
+       "bestseller badge",
+       "customers also viewed",
+       "testimonial",
+       "popular choice label"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-104-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "subscription box",
+       "subscribe and save",
+       "recurring order",
+       "monthly box",
+       "membership",
+       "subscription option on product page",
+       "repeat delivery",
+       "bundle box"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "subscription"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-105-1": {
+   "same": [
+    "E04",
+    "R03"
+   ],
+   "close": [
+    "E10"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "We already ran this on the cart page and it won, and it is live now. Do not rerun it. If you want more, try a variant, like better matching rules. The product page carousel was inconclusive, so I would not push it there yet.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "cross-sell accessories in cart",
+       "recommend belt or bag matching basket items",
+       "complementary product recommendations",
+       "add-on suggestion in cart",
+       "you may also like",
+       "upsell accessories",
+       "complete the look",
+       "related products carousel"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "cross-sell accessories recommendation cart belt bag"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-105-2": {
+   "same": [
+    "E10"
+   ],
+   "close": [
+    "E20",
+    "R10"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this as \"Complete the look carousel\" on product pages for all visitors. It was inconclusive: a small plus that could also be zero or slightly negative. The test may have been too small to settle it. Frequently bought together won and is live, so cross-sell can work. Change it: retest with more traffic, or fold the outfit idea into the bundle block.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "outfit suggestions on product page",
+       "what to wear with it",
+       "complete the look",
+       "related products recommendations",
+       "cross-sell product page",
+       "you may also like",
+       "style with",
+       "frequently bought together"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-105-3": {
+   "same": [
+    "I13"
+   ],
+   "close": [
+    "E06",
+    "I12",
+    "R04"
+   ],
+   "verdict": "listed",
+   "sure": "medium",
+   "think": "Not tested on category pages yet. It is already on the list as I13. The closest proof is the cart reminder that the discount ends tonight, which won for Adwords visitors. Go, but test it. Treat that cart result as a hint only, since it is a different page and audience. The category page banner test (app download, product page) was inconclusive, so a banner alone is not a safe bet.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "urgency banner",
+       "countdown promotion ends tonight",
+       "promo deadline strip category page",
+       "sale ending banner",
+       "scarcity message",
+       "department page banner",
+       "limited time offer banner",
+       "promotion ends today"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "urgency banner promotion ends"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-105-4": {
+   "same": [
+    "I06"
+   ],
+   "close": [
+    "E19",
+    "E11"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested yet. I06 is the same idea, listed only for Facebook visitors. Go, and widen I06 to all visitors. Related message tests are mixed: the free delivery bar was inconclusive and wide, the expiry message won. Treat the result as unknown.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "shipping speed banner on category page",
+       "delivery time message top of department page",
+       "fast shipping line",
+       "free shipping banner",
+       "delivery estimate",
+       "shipping info header",
+       "dispatch time usp bar",
+       "delivery promise"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "shipping delivery"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-105-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "bitcoin",
+       "cryptocurrency payment",
+       "new payment method",
+       "accept crypto",
+       "payment options checkout",
+       "alternative payment",
+       "PayPal wallet payment"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "bitcoin crypto payment"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "payment methods",
+       "pay with",
+       "checkout payment choices",
+       "digital wallet",
+       "Apple Pay",
+       "buy now pay later",
+       "trust badges payment icons"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-106-1": {
+   "same": [
+    "E15"
+   ],
+   "close": [
+    "E10"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran almost this on product pages (E15, \"bought this item today\"). It was inconclusive, with a small lean up and a range that includes a loss. It did not prove the idea works or fails. A rerun needs more traffic or a stronger, more specific message. The countdown test (E10) was also flat. I would only go if you change the wording or run it longer.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "social proof sold today",
+       "popularity message units sold",
+       "X sold since this morning",
+       "live sales counter",
+       "bestseller badge",
+       "people are viewing now",
+       "urgency scarcity message",
+       "recently purchased notification"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "social proof sold popularity"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-106-2": {
+   "same": [
+    "E09",
+    "R02"
+   ],
+   "close": [
+    "E12",
+    "E10"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "Already done. The percent off badge on discounted tiles won on the department page for all visitors and has been live since April 27. Don't rerun it. If you want more, test a different angle, like the member price idea that also won.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "discount sticker",
+       "-30% badge on products",
+       "sale badge category page",
+       "reduced price label",
+       "discount percentage label on listing",
+       "promo tag on product tiles",
+       "sale items highlight",
+       "price drop badge"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-106-3": {
+   "same": [
+    "I19"
+   ],
+   "close": [
+    "E10",
+    "I07",
+    "E08",
+    "I21"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested yet: I19 is the same idea (discount ends tonight) and is still on the list. The closest test, a countdown clock on product pages for Adwords, was inconclusive and too small to settle it. A cart price message (E08) did win. I would go, as a cart test for all visitors, and plan enough weeks to get a clear result.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "urgency message in cart",
+       "price ends tomorrow",
+       "limited time discount countdown",
+       "deadline offer basket",
+       "sale ends soon banner",
+       "scarcity low stock cart",
+       "price increase tomorrow reminder",
+       "expiring discount"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "urgency countdown deadline price ends"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-106-4": {
+   "same": [],
+   "close": [
+    "E14",
+    "E01",
+    "E21"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before. Related tests hint that seeing the item better helps: model photos won on the product page, and bigger basket thumbnails won. The fabric video was inconclusive. Worth a test on the product page, but it only helps desktop mouse users, so expect a smaller effect.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "image zoom on hover",
+       "magnifier product picture",
+       "zoom product image",
+       "hover zoom",
+       "larger product photo",
+       "image gallery enlarge",
+       "product photo lightbox",
+       "mouse over image"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "zoom magnifier image hover"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "see detail of fabric",
+       "bigger images",
+       "photo gallery",
+       "360 view",
+       "texture close-up",
+       "image carousel swipe"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-106-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "carbon footprint",
+       "CO2 emissions per product",
+       "sustainability label",
+       "eco badge",
+       "environmental impact",
+       "green label product page",
+       "climate impact shown on item",
+       "eco-friendly"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "carbon footprint sustainability eco"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "product info label on tiles",
+       "extra product details on item page",
+       "badge on product",
+       "values-based message",
+       "shipping emissions",
+       "green delivery option"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-107-1": {
+   "same": [
+    "E01"
+   ],
+   "close": [
+    "E11",
+    "E04"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran an app download banner on item pages in January. It was inconclusive and leaned negative, and the range still allowed a real loss. Pushing harder to all visitors looks risky. Similar interrupting prompts (popup, survey) lost. Drop it, or test only a quiet, targeted version.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "mobile app promotion on product page",
+       "app download banner",
+       "push app install to visitors",
+       "smart banner app",
+       "install our app prompt",
+       "app download popup",
+       "mobile app",
+       "app promo product page"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-107-2": {
+   "same": [
+    "E08",
+    "R06"
+   ],
+   "close": [
+    "E13",
+    "R07"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "We ran this already. The Complete the look carousel on product pages won and is live. Do not test it again. If you want more, try new versions, like different picks or placement. The Frequently bought together bundle also won, so a similar cross-sell idea has a good record.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "outfit suggestions on product page",
+       "what to wear with it",
+       "complete the look",
+       "related products recommendations",
+       "cross-sell product page",
+       "style with, matching items",
+       "you may also like",
+       "bundle accessories"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-107-3": {
+   "same": [
+    "I04"
+   ],
+   "close": [
+    "E05",
+    "E19"
+   ],
+   "verdict": "listed",
+   "sure": "medium",
+   "think": "Go. This is already on the list as I04 (Adwords cart), never tested. Nearby checkout friction tests won: the one page form and guest checkout. Both cut effort at the cart. Test it, and think about running it on all cart audiences, not only Adwords.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "autofill street from zip code",
+       "postcode address lookup",
+       "address autocomplete checkout",
+       "auto-fill city and street after zip",
+       "checkout form fewer fields",
+       "address form simplification",
+       "zip code lookup"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "address zip postcode autofill checkout form"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-107-4": {
+   "same": [],
+   "close": [
+    "I03",
+    "E16",
+    "E20",
+    "I19",
+    "I20"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "Not tested before. The closest tests used urgency or promo cues and found nothing clear. The low stock warning (Email, product) and the percent off badge (department) were both inconclusive and leaned negative. The timer ideas I03, I19 and I20 are still untested. Change it: test the timer on product pages, and use a broad audience, because the low stock test was small and settled nothing.",
+   "refused": [
+    "Not in any document: \"Low stock warning when fewer than five remain\". Copy the exact words, at least three, or leave the quote out."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "countdown timer",
+       "urgency timer on promotion",
+       "ticking clock sale products",
+       "limited time offer deadline",
+       "scarcity urgency message",
+       "promo badge countdown",
+       "sale ends soon",
+       "flash sale timer"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "timer",
+       "countdown",
+       "urgency",
+       "low stock message",
+       "only few left",
+       "deadline",
+       "promotion product page"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-107-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "loyalty card",
+       "loyalty points",
+       "rewards program",
+       "points for purchases",
+       "customer club membership",
+       "repeat customer reward",
+       "discount for returning customers",
+       "VIP program"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "loyalty points rewards"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "loyalty",
+       "points",
+       "reward",
+       "coupon code discount",
+       "sign up account",
+       "free shipping threshold",
+       "membership",
+       "repeat purchase"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-108-1": {
+   "same": [
+    "E17"
+   ],
+   "close": [
+    "I03",
+    "I14"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "Drop it or rework it. We tested a \"buy two get 10 percent off\" message in the cart and it lost clearly, with a range that stayed below zero. A small second-item deal looks like the same change. Only retry if the offer is very different, and test it against that loss.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "cart bundle discount second item",
+       "buy two get discount",
+       "multi-buy offer in basket",
+       "add second product deal cart",
+       "cross-sell discount cart",
+       "quantity discount",
+       "free item with second purchase",
+       "upsell in cart"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "second item discount basket bundle"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-108-2": {
+   "same": [
+    "E12"
+   ],
+   "close": [
+    "I08",
+    "I07",
+    "E01"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran a fit finder quiz for jeans on product pages in April. It leaned positive but was inconclusive, and the range includes a loss. The test may have been too small to settle it. Change it before a rerun: make it shorter, or test it on a bigger audience. Size filters did win, so fit help seems to matter.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "quiz",
+       "fit finder questions",
+       "denim fit guide",
+       "product recommendation questionnaire",
+       "size advisor",
+       "guided selling",
+       "style quiz jeans",
+       "personalized recommendation"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-108-3": {
+   "same": [
+    "I13"
+   ],
+   "close": [
+    "E15"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "We have not tested this. It is already on the list as I13, so merge your idea into it. The free returns message (E15) won on the item page by easing price worry, which gives mild hope. It is a different change, so it is only a hint. Run the test, and check that the 50 cents claim is honest.",
+   "refused": [
+    "No such source: E14, E17 is in your text but not among the sources you handed in."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "price per wear",
+       "cost per wear coats",
+       "50 cents each time",
+       "reframe price as small daily cost",
+       "coat price framing",
+       "price breakdown per use",
+       "expensive coats value messaging",
+       "installment price display"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "cost per wear price framing"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "price display",
+       "financing pay later",
+       "value message near price",
+       "shipping cost threshold",
+       "discount badge",
+       "price anchor",
+       "cost breakdown"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-108-4": {
+   "same": [],
+   "close": [
+    "E06",
+    "E15"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "We never tested a chat or support bubble. Two tests say something. A timed popup (E06) won on the department page. A reassurance message on item pages (E15) won. A proactive chat mixes both, so it is worth a test. Run it as an A/B test on the product page, and watch for a loss, since a popup can also distract.",
+   "refused": [
+    "No such source: E14 is in your text but not among the sources you handed in."
+   ],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "support bubble product page",
+       "chat widget",
+       "live chat",
+       "proactive chat message",
+       "chat bubble greeting",
+       "help popup",
+       "customer support chat open automatically",
+       "messenger widget"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "assistant",
+       "help",
+       "chatbot",
+       "pop-up message on item page",
+       "talk to visitors",
+       "support"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "chat support bubble"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-108-5": {
+   "same": [],
+   "close": [
+    "E17",
+    "E03"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "We never tested gift wrapping. Two cart tests give hints. Adding a new offer message in the cart lost (E17). Showing fees up front won (E03). So if you test it, show the fee clearly and keep the option small and optional in the cart. Run it as an A/B test and watch conversion, not only wrap uptake.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "gift wrapping",
+       "gift wrap fee",
+       "gift option at checkout",
+       "paid add-on in cart",
+       "gift message",
+       "gift packaging",
+       "extra service small fee",
+       "holiday gift"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "upsell extra cost at checkout",
+       "add-on offer in basket",
+       "extra fee shown in cart",
+       "personalisation",
+       "optional extra",
+       "surcharge"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "gift wrapping"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-109-1": {
+   "same": [
+    "E06"
+   ],
+   "close": [
+    "E09"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran this on the product page for all visitors (E06). It was inconclusive: the range runs from a loss to a gain, so the test could not settle it. Don't repeat it as is. Change it, for example show the nearest size of the same item, or aim it at one audience. Or drop it for now.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "size sold out show similar size",
+       "out of stock size alternative",
+       "suggest similar product when size unavailable",
+       "nearby size recommendation",
+       "sold out sizes greyed out",
+       "similar items out of stock",
+       "size unavailable notify",
+       "recommend alternative product out of stock"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-109-2": {
+   "same": [
+    "E12"
+   ],
+   "close": [
+    "I01"
+   ],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran almost this on the department page: a newsletter popup after 10 seconds. It was inconclusive. It showed no clear gain, and the range was too wide to rule out a small loss or gain. I would not rerun it as is. Change the timing or the offer, or drop it. Test the exit intent idea on cart first.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "email capture popup on category page",
+       "email signup modal",
+       "newsletter signup department page",
+       "ask for email address",
+       "exit intent email popup",
+       "lead capture overlay",
+       "subscribe discount email prompt",
+       "email collection banner"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "email popup signup newsletter"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": false
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-109-3": {
+   "same": [],
+   "close": [
+    "I16"
+   ],
+   "verdict": "close",
+   "sure": "low",
+   "think": "We never tested this. The closest item is the untested countdown clock idea (I16), which uses the same urgency pull on the product page, so it tells us nothing yet. Go, as a cart test. Run it with a clear read: no past cart test of urgency exists, and other cart tests were mostly inconclusive.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "basket reserved for limited time",
+       "cart expiry timer",
+       "urgency countdown in cart",
+       "items held for 15 minutes",
+       "cart will expire message",
+       "scarcity message cart",
+       "hold your basket short time",
+       "reservation timer"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "cart urgency timer reserved basket"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-109-4": {
+   "same": [
+    "I01"
+   ],
+   "close": [
+    "E01",
+    "E12"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Never tested. I01 is the same idea, still on the list. Two near tests found no clear effect: a basket discount message (E01) and a signup popup (E12). Both were inconclusive with wide ranges, so they settle nothing. Go, but test it. Also compare the flat 5 euro offer to a percent offer.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "exit intent discount",
+       "5 euro off cart",
+       "leaving basket offer",
+       "exit popup coupon",
+       "abandonment discount voucher",
+       "cart abandonment overlay",
+       "money off when leaving",
+       "discount code cart"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-109-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "gift cards",
+       "gift card",
+       "voucher",
+       "gift certificate",
+       "store credit",
+       "e-gift",
+       "gift option",
+       "gift wrap"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "gift",
+       "prepaid card",
+       "coupon code",
+       "discount code",
+       "new product type",
+       "present for someone",
+       "promo"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "gift card"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-110-1": {
+   "same": [
+    "E06"
+   ],
+   "close": [],
+   "verdict": "tested",
+   "sure": "medium",
+   "think": "We ran a close version, a personalised picks row at the top of the category, on Adwords visitors only. It was inconclusive, and the range spans a loss and a gain. So it is not proven or ruled out. Change it: retest with all visitors and more traffic, so the test can settle it.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "personalized category first line",
+       "personalised category header",
+       "dynamic category intro text per visitor",
+       "personalization department page",
+       "first row of category products personalized",
+       "recommended products first row category",
+       "tailored banner category page",
+       "sort order personalised category listing"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-110-2": {
+   "same": [
+    "E12"
+   ],
+   "close": [
+    "I19",
+    "E11"
+   ],
+   "verdict": "tested",
+   "sure": "high",
+   "think": "Drop it. We tested zoom on hover for item images on the product page for all visitors, and conversion fell clearly. The range stayed below zero. Do not rerun it as is. If you want to work on photos, look at larger photos (I19), but note that this zoom result is a warning.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "image zoom on hover",
+       "magnifier product picture",
+       "zoom product image mouse over",
+       "larger product photo",
+       "image gallery zoom",
+       "hover zoom",
+       "product image enlarge"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-110-3": {
+   "same": [
+    "I17"
+   ],
+   "close": [
+    "E17",
+    "E07"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Not tested yet. I17 is the same idea as an app banner on item pages, still on the list. Close tests suggest caution: asking for push permission on first visit lost clearly, and a survey prompt in the cart lost too. Prompts that pull people off the buying path hurt. If you go, use a small banner, and test it on one audience first.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "mobile app promotion",
+       "app download banner",
+       "install our app",
+       "app push product page",
+       "smart banner app",
+       "app prompt product viewers",
+       "download app popup",
+       "native app"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-110-4": {
+   "same": [
+    "I07"
+   ],
+   "close": [
+    "I04"
+   ],
+   "verdict": "listed",
+   "sure": "low",
+   "think": "Never tested. I07 on the list is the same change, listed for Adwords visitors only. Merge your idea into I07 and consider running it for all product traffic. I04 (delivery fee in cart) is untested too, so there is no result to lean on. Go, but expect no proof from past tests.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "delivery date on product page",
+       "at your door by Thursday",
+       "estimated delivery",
+       "delivery promise message",
+       "shipping time messaging",
+       "arrives by date",
+       "fast delivery badge",
+       "free shipping delivery estimate"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "delivery date shipping estimate"
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  "holdout-110-5": {
+   "same": [],
+   "close": [],
+   "verdict": "new",
+   "sure": null,
+   "think": "Nothing in your past tests, ideas, releases or documents is about this, so there is no evidence to judge it on.",
+   "refused": [],
+   "asked": [
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "translate shop into Polish",
+       "Polish language",
+       "localization",
+       "translation",
+       "language switch",
+       "new market Poland",
+       "currency localisation",
+       "native language content"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_documents",
+     "input": {
+      "words": "Polish translation language"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_past",
+     "input": {
+      "phrasings": [
+       "language",
+       "country",
+       "locale",
+       "international",
+       "text copy",
+       "market",
+       "Poland",
+       "currency"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "tool": "advise",
+     "input": null,
+     "ok": true
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
  }
 }

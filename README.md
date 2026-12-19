@@ -25,8 +25,11 @@
 <p align="center"><img src="docs/app/home.png" alt="The list of suggested experiments under the goal, with the first one open and the chat on the right" width="100%"></p>
 <p align="center"><b>2. See what to test next.</b> Your ideas, ranked by what your own tests taught you. Each has a reason, a guess with its range, and how long the test takes.</p>
 
-<p align="center"><img src="docs/app/chat.png" alt="The chat picks an experiment for the cart page with the reason, the guess and what speaks against it, then proposes one that is not in the list yet" width="100%"></p>
-<p align="center"><b>3. Ask for more.</b> Ask for a new experiment or a number. It reads your tests and documents and writes the SQL. Say yes to a new idea and it joins the list. The math is done by code, not by the AI.</p>
+<p align="center"><img src="docs/app/advise.png" alt="Advise answers a question about buying without an account: yes, you ran this before, test E03, too close to call, with quotes from the interviews" width="100%"></p>
+<p align="center"><b>3. Advise: did we run this before?</b> Describe an idea in your own words. It searches your past tests, ideas, releases and documents (agentic RAG), then says what happened, what it thinks and how sure it is. The app checks that every test and quote it names exists. If it finds nothing, it says so.</p>
+
+<p align="center"><img src="docs/app/propose.png" alt="Propose suggests a free returns line next to the checkout button, with a guess of 34 extra orders a week, the reason, what speaks against it and an Add to the list button" width="100%"></p>
+<p align="center"><b>4. Propose: give me something new.</b> Start from a page, a goal or nothing. It suggests one experiment, says how it differs from what you already have, and what it rests on. The size is worked out by code, not by the AI. It joins the list only if you say so.</p>
 
 <p align="center"><img src="docs/app/detail.png" alt="One experiment with a warning quoted from the strategy document and the past tests behind it" width="100%"></p>
 <p align="center"><b>Every idea has a page.</b> Why it was suggested, what it could do for your goal, and how to test it. Here your own strategy speaks against the idea.</p>
@@ -47,6 +50,8 @@ Set up Experiment Proposer for my tests: https://github.com/bassamcz/experiment-
 git clone https://github.com/bassamcz/experiment-proposer.git && cd experiment-proposer
 ./run.sh                    # installs it, runs the tests and the eval
 .venv/bin/python app.py     # then open http://127.0.0.1:8766
+.venv/bin/python app.py advise "let people buy without an account"
+.venv/bin/python app.py propose cart
 ```
 
 <h2 align="center">What it reads</h2>
@@ -59,6 +64,11 @@ A key is saved in your Mac's Keychain, never in a file.</p>
 
 <p align="center"><img src="docs/results.svg" alt="Results on 10 simulated shops: Claude Sonnet 5.5 picks with code estimates 69%, DeepSeek V4.1 Flash 68%, rules 34%, random order 31%" width="100%"></p>
 <p align="center">We built simulated shops where the true effect of every idea is known. With Claude Sonnet 5.5 picking the related tests, the top 5 held 69% of the best possible value. Random order got 31%. The worst shop got 20%. The 69% belongs to that model only. OpenAI, Gemini and Claude Code were not scored.</p>
+
+<h2 align="center">Does Advise find the right test?</h2>
+
+<p align="center">We wrote 80 questions and the scoring before building it, and kept 50 for one final run in 10 simulated shops. Claude Code (Claude Sonnet 5.5) found the right past test for all 20 reworded ideas. Searching by shared words put it first for 1 of 20. It never claimed a repeat for the 30 ideas that were not one, and no test it cited was made up.<br>
+The shops have 22 tests each and no documents. A real log is longer and messier. Propose was not scored.</p>
 
 <p align="center"><b>Tested in the app with a real account:</b> Claude Code. The keys for Claude, OpenAI, Gemini and DeepSeek only ran against pretend providers.<br><b>Not tested:</b> a real team's experiments, and live GrowthBook, Asana, Jira, Confluence or Postgres accounts. The full list and the method are in <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>
 

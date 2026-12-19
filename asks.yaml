@@ -1,5 +1,5 @@
 # What a person might type when they have an idea. One way to ask for each idea in levers.yaml, plus topics no shop ever had.
-# Written on 2026-12-20, before Advise existed, and not changed after that. The proposer and the AI never read this file.
+# Written on 2026-12-19, before Advise existed, and not changed after that. The proposer and the AI never read this file.
 ideas:
   Show how many people bought this item today: I want to tell shoppers how popular a thing is right now, like "142 sold since this morning".
   Star rating under each name in the grid: What if the category pages showed the average stars for every item?

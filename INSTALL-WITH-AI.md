@@ -90,7 +90,7 @@ and which ideas you call duplicates or already live. It works out the numbers it
 
 It says what is wrong, or `"setup_finished": true`. Do it again when they add ideas or tests: the app tells them to ask you.
 If you use the MCP server, the tool `rank_ideas` does the same. Then they ask you their questions: you have the same
-tools as the chat (`overview`, `run_sql`, `search_documents`, `size_idea`, `save_idea`) once the server of step 7 is added.
+tools as the chat once the server of step 7 is added.
 
 ## 5. The CSV files
 
@@ -141,13 +141,18 @@ The app runs until it is stopped, so the person starts it in their own terminal:
 - The line above the chat must say the AI is connected, or that their own agent ranks here.
 - Set the goal on the first page with them: the one number to grow, where it is now, where it should be, and by when.
 - Read the first three suggestions to them. Do the past tests behind each one make sense?
-- Ask the chat one question whose answer they already know, and compare.
+- Press **Advise** above the chat and describe, in other words, a test they know they ran. It must find that test.
+- Press **Propose** for one new idea. It joins the list only when they press the button.
 
 Optional, the same tools inside their own AI chat (other agents: see the Connections page):
 
 ```bash
 claude mcp add experiments -- "$PWD/.venv/bin/python" "$PWD/mcp_server.py"
 ```
+
+Through it you can do both jobs yourself. "Did we run this before?": `search_past` with several phrasings, then `advise`. "Something new":
+`run_sql` on `past_tests`, `search_past`, then `propose`. Both tools refuse sources that do not exist. Show the person what they return, and
+call `save_idea` only after a yes. In the terminal: `app.py advise "their idea"` and `app.py propose cart` (these need an AI connected in the app).
 
 ## 8. Tell them what you set
 
