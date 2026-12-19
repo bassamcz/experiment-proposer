@@ -55,7 +55,7 @@ def test_propose_refuses_repeats_and_sizes_with_the_code():
     for r in (next(r for r in recall.records(b) if r["kind"] == k) for k in ("test", "idea", "release")):
         with pytest.raises(ValueError, match="repeat of"):
             recall.propose(b, new(title=r["title"], page=r.get("page") or "cart"))
-    for bad, why in ((new(related_tests=["I01"]), "past tests only"), (new(related_tests=["E77"]), "No such source"), (new(title=" "), "title"), (new(page="nowhere"), "")):
+    for bad, why in ((new(related_tests=["I01"]), "past tests only"), (new(related_tests=["E77"]), "No such source"), (new(title=" "), "title"), (new(page="nowhere"), "no traffic numbers")):
         with pytest.raises(ValueError, match=why):
             recall.propose(b, bad)
     won = [e.id for e in b.w["experiments"].itertuples() if e.verdict == "won"][:2]
