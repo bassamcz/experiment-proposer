@@ -22,7 +22,7 @@ git clone https://github.com/bassamcz/experiment-proposer.git && cd experiment-p
 ./run.sh
 ```
 
-It needs [uv](https://docs.astral.sh/uv/) (install it if it is missing). All tests must pass before you go on.
+It needs [uv](https://docs.astral.sh/uv/) (install it if it is missing). All tests must pass before you go on. It also runs the eval again, which may rewrite files in `results/`.
 
 ## 2. Ask for the three things
 
@@ -127,7 +127,7 @@ File names do not matter, the columns do. `samples/` holds simulated examples. N
 ```
 
 It reads every source, asks the AI one real question it can only answer from the data, and ranks once. Each line says `ok`,
-`MISSING` or `PROBLEM`. Fix what it names and run it again until it ends with `Ready. Start the app.`
+`MISSING` or `PROBLEM`. A `note` lists ideas that could not be ranked and why: tell the person. Fix what it names and run it again until it ends with `Ready. Start the app.`
 With a paid API this costs a few cents each time, so ask before you run it.
 
 ## 7. Open it

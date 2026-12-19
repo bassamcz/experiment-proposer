@@ -370,6 +370,8 @@ def check():
     if tests and (b.db_ok or skip) and ai:
         b = brain.Brain(live=True)
         print(f"ok       ranked {len(b.briefs)} ideas, related tests picked by {'simple rules' if b.judge == 'rules' else b.judge}")
+    if b.unplaced:
+        print(f"note     {len(b.unplaced)} set aside, no past tests or traffic numbers for that page and audience: {', '.join(str(u['id']) for u in b.unplaced[:20])}")
     for e in b.errors:
         print(f"PROBLEM  {e}")
     print("Ready. Start the app." if b.ready else "Not ready yet.")

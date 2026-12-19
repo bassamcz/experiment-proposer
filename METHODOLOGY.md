@@ -147,8 +147,8 @@ grid is in `results/tune-grid.txt`.
 | Part | State |
 |---|---|
 | Setup, ranking and chat with Claude Code | Run live in a browser, from an empty start, with the sample files |
-| Claude, OpenAI, Gemini and DeepSeek keys in the app | Only against pretend providers on this computer, built from the official docs: a good key, a wrong key, no credit, no network. Never with a real key. The scores above used real Claude and DeepSeek keys, but only for the ranking prompt, without tools |
-| Codex, Antigravity and other agents | No button for them. They use the line for AI agents. Not tried one by one |
+| Claude, OpenAI, Gemini and DeepSeek keys in the app | Only against pretend providers on this computer, built from the official docs: a good key, a wrong key, no credit, no network. The four real servers were only asked once each with a made-up key, and refused it as expected. Never with a real key. The scores above used real Claude and DeepSeek keys, but only for the ranking prompt, without tools |
+| Codex, Antigravity and other agents | No button for them. They use the line for AI agents. Tried with Claude as the agent only |
 | Another agent as the AI (`app.py rank`) | Followed once by an agent from a fresh clone, with the sample files. Two unclear lines in the guide were fixed after that |
 | Databases | DuckDB, SQLite and a CSV folder tested. Postgres uses DuckDB's own connector and was not tried |
 | GrowthBook, Asana, Jira, Confluence | Only against a pretend server built from their public API docs, never a live account |
