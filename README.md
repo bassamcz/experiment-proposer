@@ -22,8 +22,8 @@
 <p align="center"><img src="docs/app/home.png" alt="The list of suggested experiments under the goal, with the first one open and the chat on the right" width="100%"></p>
 <p align="center"><b>2. See what to test next.</b> Your ideas, ranked by what your own tests taught you. Each has a reason, a guess with its range, and how long the test takes.</p>
 
-<p align="center"><img src="docs/app/chat.png" alt="The chat proposes a new experiment for the cart page with a guess, and adds it to the list after the person says yes" width="100%"></p>
-<p align="center"><b>3. Ask for more.</b> Ask for a new experiment or a number. It reads your tests and documents and writes the SQL. The math is done by code, not by the AI.</p>
+<p align="center"><img src="docs/app/chat.png" alt="The chat picks an experiment for the cart page with the reason, the guess and what speaks against it, then proposes one that is not in the list yet" width="100%"></p>
+<p align="center"><b>3. Ask for more.</b> Ask for a new experiment or a number. It reads your tests and documents and writes the SQL. Say yes to a new idea and it joins the list. The math is done by code, not by the AI.</p>
 
 <p align="center"><img src="docs/app/detail.png" alt="One experiment with a warning quoted from the strategy document and the past tests behind it" width="100%"></p>
 <p align="center"><b>Every idea has a page.</b> Why it was suggested, what it could do for your goal, and how to test it. Here your own strategy speaks against the idea.</p>
