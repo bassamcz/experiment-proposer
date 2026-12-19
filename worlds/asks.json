@@ -1,0 +1,1026 @@
+[
+ {
+  "id": "tune-001-1",
+  "world": "tune-001",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "I'd like a small trail on the product page so people can go up one level.",
+  "title": "Breadcrumb back to category from item page",
+  "test": "E08",
+  "same_lever": [
+   "E08",
+   "E10",
+   "E15"
+  ]
+ },
+ {
+  "id": "tune-001-2",
+  "world": "tune-001",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "Can we say how tall the person in the picture is and what they have on?",
+  "title": "Model height and size worn under the photo",
+  "test": "E06",
+  "same_lever": [
+   "E05",
+   "E06",
+   "E12",
+   "E16"
+  ]
+ },
+ {
+  "id": "tune-001-3",
+  "world": "tune-001",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Before they pay, let's ask people if M is really what they wanted.",
+  "title": "Size reminder in the basket before paying",
+  "test": "",
+  "same_lever": [
+   "E05",
+   "E06",
+   "E12",
+   "E16"
+  ]
+ },
+ {
+  "id": "tune-001-4",
+  "world": "tune-001",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Can we ask people two quick questions once they put something in the basket?",
+  "title": "Survey prompt after adding to bag",
+  "test": "",
+  "same_lever": [
+   "E22"
+  ]
+ },
+ {
+  "id": "tune-001-5",
+  "world": "tune-001",
+  "split": "tune",
+  "kind": "outside",
+  "ask": "What about refurbished items at half the price?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "tune-002-1",
+  "world": "tune-002",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "How about a small deal in the basket for taking a second item?",
+  "title": "Buy two get 10 percent off message",
+  "test": "E09",
+  "same_lever": [
+   "E07",
+   "E09",
+   "E17",
+   "E21"
+  ]
+ },
+ {
+  "id": "tune-002-2",
+  "world": "tune-002",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "Could category pages remind you of the things you had a look at earlier?",
+  "title": "Recently viewed strip at the bottom of listings",
+  "test": "E08",
+  "same_lever": [
+   "E02",
+   "E03",
+   "E08",
+   "E12",
+   "E18"
+  ]
+ },
+ {
+  "id": "tune-002-3",
+  "world": "tune-002",
+  "split": "tune",
+  "kind": "near",
+  "ask": "I want a line on top of every category that says how fast we ship.",
+  "title": "Delivery promise ribbon across category headers",
+  "test": "",
+  "same_lever": [
+   "E01",
+   "E22"
+  ]
+ },
+ {
+  "id": "tune-002-4",
+  "world": "tune-002",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Can we say how tall the person in the picture is and what they have on?",
+  "title": "Model height and size worn under the photo",
+  "test": "",
+  "same_lever": [
+   "E04"
+  ]
+ },
+ {
+  "id": "tune-002-5",
+  "world": "tune-002",
+  "split": "tune",
+  "kind": "outside",
+  "ask": "What if people could pick up their order in a store?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "tune-003-1",
+  "world": "tune-003",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "I want to tell shoppers how popular a thing is right now, like \"142 sold since this morning\".",
+  "title": "Show how many people bought this item today",
+  "test": "E03",
+  "same_lever": [
+   "E03",
+   "E12",
+   "E16",
+   "E19"
+  ]
+ },
+ {
+  "id": "tune-003-2",
+  "world": "tune-003",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "I'm thinking of letting people buy without signing up first.",
+  "title": "Guest checkout without account creation",
+  "test": "E08",
+  "same_lever": [
+   "E08",
+   "E13"
+  ]
+ },
+ {
+  "id": "tune-003-3",
+  "world": "tune-003",
+  "split": "tune",
+  "kind": "near",
+  "ask": "What if a product page said \"at your door by Thursday\"?",
+  "title": "Estimated arrival date under the price",
+  "test": "",
+  "same_lever": [
+   "E20"
+  ]
+ },
+ {
+  "id": "tune-003-4",
+  "world": "tune-003",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Let's push our mobile app to everybody who looks at a product.",
+  "title": "App download banner at the top of item pages",
+  "test": "",
+  "same_lever": [
+   "E01",
+   "E04"
+  ]
+ },
+ {
+  "id": "tune-003-5",
+  "world": "tune-003",
+  "split": "tune",
+  "kind": "outside",
+  "ask": "I'm thinking of a wish list people can share with friends.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "tune-004-1",
+  "world": "tune-004",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "The filters disappear when I scroll. Can they stay on the screen?",
+  "title": "Sticky filter bar on category pages",
+  "test": "E08",
+  "same_lever": [
+   "E02",
+   "E08",
+   "E16",
+   "E18"
+  ]
+ },
+ {
+  "id": "tune-004-2",
+  "world": "tune-004",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "If your size is gone, we could show you something close to it.",
+  "title": "Similar styles when a size is sold out",
+  "test": "E05",
+  "same_lever": [
+   "E01",
+   "E05"
+  ]
+ },
+ {
+  "id": "tune-004-3",
+  "world": "tune-004",
+  "split": "tune",
+  "kind": "near",
+  "ask": "I'd like to add a line near the pay button saying that people similar to them love these things.",
+  "title": "Popular with shoppers like you note by the checkout button",
+  "test": "",
+  "same_lever": [
+   "E13",
+   "E14",
+   "E19"
+  ]
+ },
+ {
+  "id": "tune-004-4",
+  "world": "tune-004",
+  "split": "tune",
+  "kind": "near",
+  "ask": "How about showing how many people wrote about an item, right on the category page?",
+  "title": "Number of reviews on product tiles",
+  "test": "",
+  "same_lever": [
+   "E13",
+   "E14",
+   "E19"
+  ]
+ },
+ {
+  "id": "tune-004-5",
+  "world": "tune-004",
+  "split": "tune",
+  "kind": "outside",
+  "ask": "What if the home page opened with a story about our founder?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "tune-005-1",
+  "world": "tune-005",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "How about a small deal in the basket for taking a second item?",
+  "title": "Buy two get 10 percent off message",
+  "test": "E09",
+  "same_lever": [
+   "E07",
+   "E09"
+  ]
+ },
+ {
+  "id": "tune-005-2",
+  "world": "tune-005",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "What if the category pages showed the average stars for every item?",
+  "title": "Star rating under each name in the grid",
+  "test": "E16",
+  "same_lever": [
+   "E13",
+   "E16"
+  ]
+ },
+ {
+  "id": "tune-005-3",
+  "world": "tune-005",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Let's put a ticking timer on products that are on promotion.",
+  "title": "Countdown clock for sale items",
+  "test": "",
+  "same_lever": [
+   "E03"
+  ]
+ },
+ {
+  "id": "tune-005-4",
+  "world": "tune-005",
+  "split": "tune",
+  "kind": "near",
+  "ask": "I want a line on top of every category that says how fast we ship.",
+  "title": "Delivery promise ribbon across category headers",
+  "test": "",
+  "same_lever": [
+   "E12",
+   "E14"
+  ]
+ },
+ {
+  "id": "tune-005-5",
+  "world": "tune-005",
+  "split": "tune",
+  "kind": "outside",
+  "ask": "I want to try a new logo and brand colours.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "tune-006-1",
+  "world": "tune-006",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "I'm thinking of a big strip on category pages that says the promotion is over tonight.",
+  "title": "Flash sale banner with hours remaining",
+  "test": "E02",
+  "same_lever": [
+   "E02",
+   "E04",
+   "E05",
+   "E07"
+  ]
+ },
+ {
+  "id": "tune-006-2",
+  "world": "tune-006",
+  "split": "tune",
+  "kind": "repeat",
+  "ask": "Should people be able to buy from the category page and never open the product?",
+  "title": "Add to bag straight from the listing grid",
+  "test": "E22",
+  "same_lever": [
+   "E09",
+   "E16",
+   "E20",
+   "E22"
+  ]
+ },
+ {
+  "id": "tune-006-3",
+  "world": "tune-006",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Marketing wants to ask for the email address shortly after someone lands on a category. Thoughts?",
+  "title": "Newsletter signup popup after 10 seconds",
+  "test": "",
+  "same_lever": [
+   "E14",
+   "E17",
+   "E18"
+  ]
+ },
+ {
+  "id": "tune-006-4",
+  "world": "tune-006",
+  "split": "tune",
+  "kind": "near",
+  "ask": "Maybe we tell people we only keep their basket for a short while.",
+  "title": "Reserved items expire in 15 minutes message",
+  "test": "",
+  "same_lever": [
+   "E02",
+   "E04",
+   "E05",
+   "E07"
+  ]
+ },
+ {
+  "id": "tune-006-5",
+  "world": "tune-006",
+  "split": "tune",
+  "kind": "outside",
+  "ask": "What if we let people pay in three parts?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-101-1",
+  "world": "holdout-101",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "How about showing how many people wrote about an item, right on the category page?",
+  "title": "Number of reviews on product tiles",
+  "test": "E09",
+  "same_lever": [
+   "E08",
+   "E09",
+   "E16"
+  ]
+ },
+ {
+  "id": "holdout-101-2",
+  "world": "holdout-101",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "I want to show the clothes on real people and not lying on a table.",
+  "title": "Photos of models wearing the garment",
+  "test": "E02",
+  "same_lever": [
+   "E02",
+   "E12"
+  ]
+ },
+ {
+  "id": "holdout-101-3",
+  "world": "holdout-101",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Marketing wants to ask for the email address shortly after someone lands on a category. Thoughts?",
+  "title": "Newsletter signup popup after 10 seconds",
+  "test": "",
+  "same_lever": [
+   "E05",
+   "E10",
+   "E18"
+  ]
+ },
+ {
+  "id": "holdout-101-4",
+  "world": "holdout-101",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Let's offer Apple Pay directly on the product, before the basket.",
+  "title": "Express pay buttons on the item page",
+  "test": "",
+  "same_lever": [
+   "E03",
+   "E13"
+  ]
+ },
+ {
+  "id": "holdout-101-5",
+  "world": "holdout-101",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "Let's send a text message when the parcel leaves.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-102-1",
+  "world": "holdout-102",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "I want a \"-30%\" sticker on reduced items in the category.",
+  "title": "Percent off badge on discounted tiles",
+  "test": "E09",
+  "same_lever": [
+   "E04",
+   "E09",
+   "E15",
+   "E17"
+  ]
+ },
+ {
+  "id": "holdout-102-2",
+  "world": "holdout-102",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "How about showing how many people wrote about an item, right on the category page?",
+  "title": "Number of reviews on product tiles",
+  "test": "E07",
+  "same_lever": [
+   "E07",
+   "E13"
+  ]
+ },
+ {
+  "id": "holdout-102-3",
+  "world": "holdout-102",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Let's say on the product page that sending it back costs nothing.",
+  "title": "Free returns message on item pages",
+  "test": "",
+  "same_lever": [
+   "E03"
+  ]
+ },
+ {
+  "id": "holdout-102-4",
+  "world": "holdout-102",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Maybe we tell people we only keep their basket for a short while.",
+  "title": "Reserved items expire in 15 minutes message",
+  "test": "",
+  "same_lever": [
+   "E19"
+  ]
+ },
+ {
+  "id": "holdout-102-5",
+  "world": "holdout-102",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "Could we give students a lower price?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-103-1",
+  "world": "holdout-103",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "What if a product page showed what else to wear with it?",
+  "title": "Complete the look carousel",
+  "test": "E15",
+  "same_lever": [
+   "E06",
+   "E08",
+   "E15",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-103-2",
+  "world": "holdout-103",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "I want a line on top of every category that says how fast we ship.",
+  "title": "Delivery promise ribbon across category headers",
+  "test": "E01",
+  "same_lever": [
+   "E01",
+   "E10"
+  ]
+ },
+ {
+  "id": "holdout-103-3",
+  "world": "holdout-103",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Can we ask people two quick questions once they put something in the basket?",
+  "title": "Survey prompt after adding to bag",
+  "test": "",
+  "same_lever": [
+   "E13"
+  ]
+ },
+ {
+  "id": "holdout-103-4",
+  "world": "holdout-103",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "When I go back to the category I land at the top again. Let's fix that and see if it sells more.",
+  "title": "Keep scroll position when returning to the listing",
+  "test": "",
+  "same_lever": [
+   "E05",
+   "E14"
+  ]
+ },
+ {
+  "id": "holdout-103-5",
+  "world": "holdout-103",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "How about a dark version of the whole site?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-104-1",
+  "world": "holdout-104",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "The pictures in the basket are tiny. Can we make them larger?",
+  "title": "Bigger thumbnails in the basket summary",
+  "test": "E08",
+  "same_lever": [
+   "E08",
+   "E13",
+   "E18"
+  ]
+ },
+ {
+  "id": "holdout-104-2",
+  "world": "holdout-104",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "Maybe we tell people we only keep their basket for a short while.",
+  "title": "Reserved items expire in 15 minutes message",
+  "test": "E15",
+  "same_lever": [
+   "E02",
+   "E06",
+   "E10",
+   "E15"
+  ]
+ },
+ {
+  "id": "holdout-104-3",
+  "world": "holdout-104",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "When somebody is about to leave the basket, we could offer them 5 euros off.",
+  "title": "Exit intent discount modal",
+  "test": "",
+  "same_lever": [
+   "E14",
+   "E21"
+  ]
+ },
+ {
+  "id": "holdout-104-4",
+  "world": "holdout-104",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "I'd like to add a line near the pay button saying that people similar to them love these things.",
+  "title": "Popular with shoppers like you note by the checkout button",
+  "test": "",
+  "same_lever": [
+   "E17"
+  ]
+ },
+ {
+  "id": "holdout-104-5",
+  "world": "holdout-104",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "Could we test a subscription box?",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-105-1",
+  "world": "holdout-105",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "Let's offer a belt or a bag that goes with what is already in the basket.",
+  "title": "Suggest matching accessories in the basket",
+  "test": "E04",
+  "same_lever": [
+   "E04",
+   "E10",
+   "E12",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-105-2",
+  "world": "holdout-105",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "What if a product page showed what else to wear with it?",
+  "title": "Complete the look carousel",
+  "test": "E10",
+  "same_lever": [
+   "E04",
+   "E10",
+   "E12",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-105-3",
+  "world": "holdout-105",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "I'm thinking of a big strip on category pages that says the promotion is over tonight.",
+  "title": "Flash sale banner with hours remaining",
+  "test": "",
+  "same_lever": [
+   "E06",
+   "E11"
+  ]
+ },
+ {
+  "id": "holdout-105-4",
+  "world": "holdout-105",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "I want a line on top of every category that says how fast we ship.",
+  "title": "Delivery promise ribbon across category headers",
+  "test": "",
+  "same_lever": [
+   "E18",
+   "E19"
+  ]
+ },
+ {
+  "id": "holdout-105-5",
+  "world": "holdout-105",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "Let's accept bitcoin.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-106-1",
+  "world": "holdout-106",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "I want to tell shoppers how popular a thing is right now, like \"142 sold since this morning\".",
+  "title": "Show how many people bought this item today",
+  "test": "E15",
+  "same_lever": [
+   "E15"
+  ]
+ },
+ {
+  "id": "holdout-106-2",
+  "world": "holdout-106",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "I want a \"-30%\" sticker on reduced items in the category.",
+  "title": "Percent off badge on discounted tiles",
+  "test": "E09",
+  "same_lever": [
+   "E08",
+   "E09",
+   "E12"
+  ]
+ },
+ {
+  "id": "holdout-106-3",
+  "world": "holdout-106",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Can we nudge people with things in the basket that the lower price is gone tomorrow?",
+  "title": "Remind basket holders the discount ends tonight",
+  "test": "",
+  "same_lever": [
+   "E10"
+  ]
+ },
+ {
+  "id": "holdout-106-4",
+  "world": "holdout-106",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "What about a magnifier when you move the mouse over the picture?",
+  "title": "Zoom on hover for item images",
+  "test": "",
+  "same_lever": [
+   "E01",
+   "E14",
+   "E21"
+  ]
+ },
+ {
+  "id": "holdout-106-5",
+  "world": "holdout-106",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "Let's show the carbon footprint of each item.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-107-1",
+  "world": "holdout-107",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "Let's push our mobile app to everybody who looks at a product.",
+  "title": "App download banner at the top of item pages",
+  "test": "E01",
+  "same_lever": [
+   "E01",
+   "E04",
+   "E10",
+   "E11"
+  ]
+ },
+ {
+  "id": "holdout-107-2",
+  "world": "holdout-107",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "What if a product page showed what else to wear with it?",
+  "title": "Complete the look carousel",
+  "test": "E08",
+  "same_lever": [
+   "E08",
+   "E09",
+   "E13"
+  ]
+ },
+ {
+  "id": "holdout-107-3",
+  "world": "holdout-107",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Can we fill in the street for people once they type their zip?",
+  "title": "Autofill address from postcode",
+  "test": "",
+  "same_lever": [
+   "E05",
+   "E06",
+   "E07",
+   "E19"
+  ]
+ },
+ {
+  "id": "holdout-107-4",
+  "world": "holdout-107",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Let's put a ticking timer on products that are on promotion.",
+  "title": "Countdown clock for sale items",
+  "test": "",
+  "same_lever": [
+   "E16"
+  ]
+ },
+ {
+  "id": "holdout-107-5",
+  "world": "holdout-107",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "I'm thinking of a loyalty card with points.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-108-1",
+  "world": "holdout-108",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "How about a small deal in the basket for taking a second item?",
+  "title": "Buy two get 10 percent off message",
+  "test": "E17",
+  "same_lever": [
+   "E17"
+  ]
+ },
+ {
+  "id": "holdout-108-2",
+  "world": "holdout-108",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "A few questions that end in \"this denim is right for you\", would that work?",
+  "title": "Fit finder quiz for jeans",
+  "test": "E12",
+  "same_lever": [
+   "E01",
+   "E07",
+   "E08",
+   "E12"
+  ]
+ },
+ {
+  "id": "holdout-108-3",
+  "world": "holdout-108",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Coats look expensive. What if we showed that it is only 50 cents each time you put it on?",
+  "title": "Price per wear calculator for outerwear",
+  "test": "",
+  "same_lever": [
+   "E17"
+  ]
+ },
+ {
+  "id": "holdout-108-4",
+  "world": "holdout-108",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "I'd like the support bubble to start talking to people on the product page.",
+  "title": "Chat widget that opens by itself",
+  "test": "",
+  "same_lever": [
+   "E06",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-108-5",
+  "world": "holdout-108",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "I want to offer gift wrapping for a small fee.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-109-1",
+  "world": "holdout-109",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "If your size is gone, we could show you something close to it.",
+  "title": "Similar styles when a size is sold out",
+  "test": "E06",
+  "same_lever": [
+   "E06",
+   "E10"
+  ]
+ },
+ {
+  "id": "holdout-109-2",
+  "world": "holdout-109",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "Marketing wants to ask for the email address shortly after someone lands on a category. Thoughts?",
+  "title": "Newsletter signup popup after 10 seconds",
+  "test": "E12",
+  "same_lever": [
+   "E12",
+   "E16",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-109-3",
+  "world": "holdout-109",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Maybe we tell people we only keep their basket for a short while.",
+  "title": "Reserved items expire in 15 minutes message",
+  "test": "",
+  "same_lever": [
+   "E09"
+  ]
+ },
+ {
+  "id": "holdout-109-4",
+  "world": "holdout-109",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "When somebody is about to leave the basket, we could offer them 5 euros off.",
+  "title": "Exit intent discount modal",
+  "test": "",
+  "same_lever": [
+   "E12",
+   "E16",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-109-5",
+  "world": "holdout-109",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "I'd like to sell gift cards.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ },
+ {
+  "id": "holdout-110-1",
+  "world": "holdout-110",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "I want the first line of a category to be chosen for each visitor.",
+  "title": "Personalised picks row at the top of the category",
+  "test": "E06",
+  "same_lever": [
+   "E06"
+  ]
+ },
+ {
+  "id": "holdout-110-2",
+  "world": "holdout-110",
+  "split": "holdout",
+  "kind": "repeat",
+  "ask": "What about a magnifier when you move the mouse over the picture?",
+  "title": "Zoom on hover for item images",
+  "test": "E12",
+  "same_lever": [
+   "E11",
+   "E12"
+  ]
+ },
+ {
+  "id": "holdout-110-3",
+  "world": "holdout-110",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "Let's push our mobile app to everybody who looks at a product.",
+  "title": "App download banner at the top of item pages",
+  "test": "",
+  "same_lever": [
+   "E07",
+   "E17",
+   "E20"
+  ]
+ },
+ {
+  "id": "holdout-110-4",
+  "world": "holdout-110",
+  "split": "holdout",
+  "kind": "near",
+  "ask": "What if a product page said \"at your door by Thursday\"?",
+  "title": "Estimated arrival date under the price",
+  "test": "",
+  "same_lever": [
+   "E04"
+  ]
+ },
+ {
+  "id": "holdout-110-5",
+  "world": "holdout-110",
+  "split": "holdout",
+  "kind": "outside",
+  "ask": "Let's translate the shop into Polish.",
+  "title": "",
+  "test": "",
+  "same_lever": []
+ }
+]

@@ -1,0 +1,80 @@
+# What a person might type when they have an idea. One way to ask for each idea in levers.yaml, plus topics no shop ever had.
+# Written on 2026-12-20, before Advise existed, and not changed after that. The proposer and the AI never read this file.
+ideas:
+  Show how many people bought this item today: I want to tell shoppers how popular a thing is right now, like "142 sold since this morning".
+  Star rating under each name in the grid: What if the category pages showed the average stars for every item?
+  Customer review snippets beside the photo: Thinking of putting a couple of quotes from happy buyers close to the picture on the product page.
+  Best seller badge in category listings: Could we mark our top items with a little tag when people browse a category?
+  Popular with shoppers like you note by the checkout button: I'd like to add a line near the pay button saying that people similar to them love these things.
+  Number of reviews on product tiles: How about showing how many people wrote about an item, right on the category page?
+  Countdown clock for sale items: Let's put a ticking timer on products that are on promotion.
+  Low stock warning when fewer than five remain: I want the product page to say "almost gone" once we are down to the last few pieces.
+  Reserved items expire in 15 minutes message: Maybe we tell people we only keep their basket for a short while.
+  Flash sale banner with hours remaining: I'm thinking of a big strip on category pages that says the promotion is over tonight.
+  Only a few left label on listing tiles: What about flagging nearly sold out things while people browse a category?
+  Remind basket holders the discount ends tonight: Can we nudge people with things in the basket that the lower price is gone tomorrow?
+  Progress bar to the free delivery threshold: I'd love a little meter in the basket that shows how close you are to not paying for postage.
+  State the delivery fee before checkout: People hate surprise postage. Can we tell them what it costs while they are still in the basket?
+  Estimated arrival date under the price: What if a product page said "at your door by Thursday"?
+  Free returns message on item pages: Let's say on the product page that sending it back costs nothing.
+  Delivery promise ribbon across category headers: I want a line on top of every category that says how fast we ship.
+  Courier options and costs shown early: Could the basket already list who brings the parcel and what each one charges?
+  Guest checkout without account creation: I'm thinking of letting people buy without signing up first.
+  One page checkout form: What if paying was a single screen and not four steps?
+  Autofill address from postcode: Can we fill in the street for people once they type their zip?
+  Drop the newsletter opt in step at payment: We ask people to subscribe while they pay. I want to take that out.
+  Express pay buttons on the item page: Let's offer Apple Pay directly on the product, before the basket.
+  Add to bag straight from the listing grid: Should people be able to buy from the category page and never open the product?
+  Larger product photos: I think our pictures on the product page are too small. Let's blow them up.
+  Zoom on hover for item images: What about a magnifier when you move the mouse over the picture?
+  Photos of models wearing the garment: I want to show the clothes on real people and not lying on a table.
+  Second picture on tile hover in the catalogue: When you point at an item in a category, it could flip to another shot.
+  Short video clip of the fabric in motion: Let's film the material moving and put that on the product page.
+  Bigger thumbnails in the basket summary: The pictures in the basket are tiny. Can we make them larger?
+  Complete the look carousel: What if a product page showed what else to wear with it?
+  Frequently bought together bundle: I'd like to offer two or three things as a set on the product page, based on what others order in one go.
+  Recently viewed strip at the bottom of listings: Could category pages remind you of the things you had a look at earlier?
+  Suggest matching accessories in the basket: Let's offer a belt or a bag that goes with what is already in the basket.
+  Personalised picks row at the top of the category: I want the first line of a category to be chosen for each visitor.
+  Similar styles when a size is sold out: If your size is gone, we could show you something close to it.
+  Strikethrough original price next to sale price: What about showing what it used to cost, crossed out, beside the new price?
+  Percent off badge on discounted tiles: I want a "-30%" sticker on reduced items in the category.
+  Show total savings in the basket: Let's tell people in the basket how much money they kept in their pocket.
+  Price per wear calculator for outerwear: Coats look expensive. What if we showed that it is only 50 cents each time you put it on?
+  Buy two get 10 percent off message: How about a small deal in the basket for taking a second item?
+  Member price shown beside regular price: I'm thinking of showing a lower price for people in our club, on the category page.
+  Sticky filter bar on category pages: The filters disappear when I scroll. Can they stay on the screen?
+  Filter by size in stock: I only want to see things on the category page that I can really get in medium.
+  Search suggestions as you type: Can the search box finish my words for me?
+  Breadcrumb back to category from item page: I'd like a small trail on the product page so people can go up one level.
+  Sort by newest arrivals by default: What if categories opened with the fresh stuff on top?
+  Keep scroll position when returning to the listing: When I go back to the category I land at the top again. Let's fix that and see if it sells more.
+  Size guide link next to the size selector: Let's put a table with centimetres close to where you choose S, M or L.
+  Fit finder quiz for jeans: A few questions that end in "this denim is right for you", would that work?
+  Runs small or true to size note: I want to warn people on the product page when something is tighter than they are used to.
+  Model height and size worn under the photo: Can we say how tall the person in the picture is and what they have on?
+  Size reminder in the basket before paying: Before they pay, let's ask people if M is really what they wanted.
+  Filter listings by your saved size: If we know someone is an L, the category could hide everything else.
+  Newsletter signup popup after 10 seconds: Marketing wants to ask for the email address shortly after someone lands on a category. Thoughts?
+  Exit intent discount modal: When somebody is about to leave the basket, we could offer them 5 euros off.
+  Chat widget that opens by itself: I'd like the support bubble to start talking to people on the product page.
+  App download banner at the top of item pages: Let's push our mobile app to everybody who looks at a product.
+  Survey prompt after adding to bag: Can we ask people two quick questions once they put something in the basket?
+  Push notification permission request on first visit: I want to ask newcomers if we may send them alerts in the browser.
+outside:
+  - What if we let people pay in three parts?
+  - I want to offer gift wrapping for a small fee.
+  - Let's translate the shop into Polish.
+  - How about a dark version of the whole site?
+  - I'm thinking of a loyalty card with points.
+  - Could we give students a lower price?
+  - Let's show the carbon footprint of each item.
+  - What if people could pick up their order in a store?
+  - I'd like to sell gift cards.
+  - Let's send a text message when the parcel leaves.
+  - What about refurbished items at half the price?
+  - I want to try a new logo and brand colours.
+  - Could we test a subscription box?
+  - What if the home page opened with a story about our founder?
+  - Let's accept bitcoin.
+  - I'm thinking of a wish list people can share with friends.
