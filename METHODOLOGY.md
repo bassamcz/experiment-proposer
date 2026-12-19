@@ -124,7 +124,7 @@ at once), `search_documents`, read-only SQL, and one tool to hand in the answer.
   test that was not handed in, or a percentage that is not in its sources. Otherwise the answer goes back to the AI with the reason.
 - The headline ("Yes, you ran this before") follows from which sources were called the same. The AI does not write it.
 - Lifts and ranges are printed from the data. With no source there is no opinion, only "nothing was found".
-- Propose also refuses a title that shares half its words with a test, idea or release for the same page, asks how the idea differs from
+- Propose also refuses a title that shares half its words with a test, idea or release for the same page (a repeat in other words is caught only if the AI sees it in its search), asks how the idea differs from
   the nearest ones, and refuses one whose own past tests point to a loss. It cannot save. A person does, with a button or a y.
 
 A check proves that a source exists. It does not prove that the AI read it right, or that a quote fits.
@@ -152,7 +152,10 @@ So the AI now writes the phrasings. The prompt was changed once, after the first
 | Cited sources that do not exist | 0 | 0 |
 
 All 6 holdout answers that were sent back named real tests in the wrong place, such as a test title given as a document quote. None was invented.
-Every answer is in `results/advise.json`.
+Every answer is in `results/advise.json`, the first tune run in `results/advise-tune-v1.json`. The only later change to `asks.yaml` is the date in its comment.
+
+Checked after the holdout ran, so outside the frozen scoring: when Advise called a listed idea or a release the same change, it was right 14 of 14 times
+on holdout. It missed 1 of the 15 that were there.
 
 Read it with care:
 

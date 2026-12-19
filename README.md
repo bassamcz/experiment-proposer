@@ -26,9 +26,9 @@
 <p align="center"><b>2. See what to test next.</b> Your ideas, ranked by what your own tests taught you. Each has a reason, a guess with its range, and how long the test takes.</p>
 
 <p align="center"><img src="docs/app/advise.png" alt="Advise answers a question about buying without an account: yes, you ran this before, test E03, too close to call, with quotes from the interviews" width="100%"></p>
-<p align="center"><b>3. Advise: did we run this before?</b> Describe an idea in your own words. It searches your past tests, ideas, releases and documents (agentic RAG), then says what happened, what it thinks and how sure it is. The app checks that every test and quote it names exists. If it finds nothing, it says so.</p>
+<p align="center"><b>3. Advise: did we run this before?</b> Describe an idea in your own words. It searches your past tests, ideas, releases and documents (agentic RAG), then says what happened, what it thinks and how sure it is. The app checks that every test and quote it names exists. With nothing to go on, it gives no opinion.</p>
 
-<p align="center"><img src="docs/app/propose.png" alt="Propose suggests a free returns line next to the checkout button, with a guess of 34 extra orders a week, the reason, what speaks against it and an Add to the list button" width="100%"></p>
+<p align="center"><img src="docs/app/propose.png" alt="Propose suggests a free returns line next to the checkout button, with a guess of 23 extra orders a week, the reason, what speaks against it and an Add to the list button" width="100%"></p>
 <p align="center"><b>4. Propose: give me something new.</b> Start from a page, a goal or nothing. It suggests one experiment, says how it differs from what you already have, and what it rests on. The size is worked out by code, not by the AI. It joins the list only if you say so.</p>
 
 <p align="center"><img src="docs/app/detail.png" alt="One experiment with a warning quoted from the strategy document and the past tests behind it" width="100%"></p>
@@ -67,7 +67,7 @@ A key is saved in your Mac's Keychain, never in a file.</p>
 
 <h2 align="center">Does Advise find the right test?</h2>
 
-<p align="center">We wrote 80 questions and the scoring before building it, and kept 50 for one final run in 10 simulated shops. Claude Code (Claude Sonnet 5.5) found the right past test for all 20 reworded ideas. Searching by shared words put it first for 1 of 20. It never claimed a repeat for the 30 ideas that were not one, and no test it cited was made up.<br>
+<p align="center">We wrote 80 questions and the scoring before building it, and kept 50 for one final run in 10 simulated shops. Claude Code (Claude Sonnet 5.5) found the right past test for all 20 reworded ideas. Searching by shared words put it first for 1 of 20. It never claimed a repeat for the 30 ideas that were not one, and no test it cited was made up. For 8 of 10 unknown topics it said that nothing was found, for 2 it named tests that are only loosely close.<br>
 The shops have 22 tests each and no documents. A real log is longer and messier. Propose was not scored.</p>
 
 <p align="center"><b>Tested in the app with a real account:</b> Claude Code. The keys for Claude, OpenAI, Gemini and DeepSeek only ran against pretend providers.<br><b>Not tested:</b> a real team's experiments, and live GrowthBook, Asana, Jira, Confluence or Postgres accounts. The full list and the method are in <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>

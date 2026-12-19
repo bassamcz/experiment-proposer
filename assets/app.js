@@ -118,7 +118,7 @@ function draw(live) {
     catch (e) { b.disabled = false; b.textContent = 'Add to the list'; $('.err', b.closest('.answer')).textContent = e.message; }
   });
   $('#newchat').hidden = !talk.length || live;
-  const top = talk.length && talk[talk.length - 1].card && $$('.answer', log).pop();  // a checked answer is read from its headline down
+  const top = talk.length && talk[talk.length - 1].card && $$('.me', log).pop();  // a checked answer is read from the question down
   log.scrollTop = top ? log.scrollTop + top.getBoundingClientRect().top - log.getBoundingClientRect().top - 14 : log.scrollHeight;
 }
 const NAME = {advise: 'Advise', propose: 'Propose'}, plainHint = q.placeholder; let mode = null;

@@ -79,6 +79,20 @@ def score(asked, answers):
             "cited_sources_that_do_not_exist": sum(x not in ids[q["world"]] for q in asked for x in got(q)["same"] + got(q)["close"])}
 
 
+def listed(split):
+    """Added after the holdout ran, so it is not part of score(): when an idea or a release is called the same change, is it?"""
+    alt = {i["alt"]: i["title"] for ideas in worlds.levers().values() for i in ideas if i.get("alt")}
+    right, said, missed, there = 0, 0, 0, 0
+    for q in questions(split):
+        d, same = os.path.join(HERE, "worlds", q["world"]), kept().get(split, {}).get(q["id"], {"same": []})["same"]
+        ideas, gone = pd.read_csv(os.path.join(d, "ideas.csv")), pd.read_csv(os.path.join(d, "shipped.csv")).change
+        title = dict(zip(ideas.id, ideas.title)) | {f"R{n:02}": c for n, c in enumerate(gone, 1)}
+        true = {i for i, t in title.items() if q["title"] and alt.get(t, t) == q["title"]}
+        mine = {x for x in same if x[0] != "E"}
+        right, said, missed, there = right + len(mine & true), said + len(mine), missed + len(true - mine), there + len(true)
+    return f"right {right}/{said}, missed {missed} of {there}"
+
+
 def words(split):
     """The search the app had before Advise, pointed at past tests: shared words, rarest first."""
     import math
@@ -148,6 +162,7 @@ if __name__ == "__main__":
         mine = kept().get(split, {})
         for k, v in score(questions(split), mine).items():
             print(f"{k:42} {v}")
+        print(f"{'ideas and releases called the same':42} {listed(split)}")
         print(f"{'answered by':42} {', '.join(sorted({a['model'] for a in mine.values()}))}")
     else:
         print(__doc__)

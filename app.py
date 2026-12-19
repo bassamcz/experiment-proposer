@@ -421,7 +421,9 @@ def consult(mode, words):
 def main():
     if sys.argv[1:] == ["check"]:
         sys.exit(check())
-    if sys.argv[1:2] == ["propose"] or sys.argv[1:2] == ["advise"] and sys.argv[2:]:
+    if sys.argv[1:] == ["advise"]:
+        sys.exit('Describe the idea: app.py advise "let people buy without an account"')
+    if sys.argv[1:2] in (["advise"], ["propose"]):
         sys.exit(consult(sys.argv[1], " ".join(sys.argv[2:])))
     if sys.argv[1:2] == ["rank"]:
         sys.exit(rank(*sys.argv[2:3]))
