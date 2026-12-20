@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.12-3C7712">
-  <img alt="Eval: 10 simulated shops, frozen before tuning" src="https://img.shields.io/badge/eval-10%20simulated%20shops%2C%20frozen%20first-3C7712">
-  <img alt="MCP server included" src="https://img.shields.io/badge/MCP-server%20included-717C70">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.12-047857">
+  <img alt="Eval: 10 simulated shops, frozen before tuning" src="https://img.shields.io/badge/eval-10%20simulated%20shops%2C%20frozen%20first-047857">
+  <img alt="MCP server included" src="https://img.shields.io/badge/MCP-server%20included-71717A">
 </p>
 
 <h2 align="center">What it does</h2>
@@ -23,7 +23,7 @@
 
 <p align="center"><b>Ask "did we run this before?"</b> It searches your past tests and documents (agentic RAG), tells you what happened and shows its sources. If it finds nothing, it says so.</p>
 
-<p align="center"><img src="docs/app/propose.png" alt="Propose suggests a free returns line next to the checkout button, with a guess of 23 extra orders a week, the reason, what speaks against it and an Add to the list button" width="100%"></p>
+<p align="center"><img src="docs/app/propose.png" alt="Propose suggests a free returns line next to the checkout button, with a guess of 40 extra orders a week, the reason, what speaks against it and an Add to the list button" width="100%"></p>
 
 <p align="center"><b>Ask for a new idea.</b> You get one, with the reason and a rough guess of the effect. You decide if it goes on the list.</p>
 

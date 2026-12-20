@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Experiment Proposer: a person asks for a new experiment for the cart page, and the AI answers with its pick, the expected effect, the reason, and which idea to skip">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF7E4"/><stop offset="1" stop-color="#F4F6F1"/></linearGradient>
-<filter id="sh" x="-5%" y="-40%" width="110%" height="240%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#15201A" flood-opacity=".08"/></filter></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DFE1E8"/><stop offset="1" stop-color="#F4F4F9"/></linearGradient>
+<filter id="sh" x="-5%" y="-40%" width="110%" height="240%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity=".08"/></filter></defs>
 <rect width="1280" height="400" fill="url(#bg)"/>
-<g transform="translate(0,-13)"><text x="70" y="190" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="51" fill="#15201A" font-weight="800" letter-spacing="-1.6">Experiment <tspan fill="#3C7712">Proposer</tspan></text>
-<text x="72" y="234" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#3C453C" >Ask what to test next.</text>
-<text x="72" y="260" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#3C453C" >It knows your past tests, your data and your goal.</text>
-<rect x="72" y="278" width="476" height="44" rx="14" fill="#FFFFFF" stroke="rgba(20,33,22,.10)" filter="url(#sh)"/>
-<circle cx="94" cy="300" r="5" fill="#5DB021"/>
-<text x="108" y="305" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#15201A" ><tspan font-weight="700" fill="#3C7712">Goal</tspan> 2,400 orders a week by June, 629 to go</text>
+<g transform="translate(0,-13)"><text x="70" y="190" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="51" fill="#09090B" font-weight="800" letter-spacing="-1.6">Experiment <tspan fill="#047857">Proposer</tspan></text>
+<text x="72" y="234" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#3F3F46" >Ask what to test next.</text>
+<text x="72" y="260" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#3F3F46" >It knows your past tests, your data and your goal.</text>
+<rect x="72" y="278" width="476" height="44" rx="14" fill="#FFFFFF" stroke="rgba(0,0,0,.04)" filter="url(#sh)"/>
+<circle cx="94" cy="300" r="5" fill="#10B981"/>
+<text x="108" y="305" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#09090B" ><tspan font-weight="700" fill="#047857">Goal</tspan> 2,400 orders a week by June, 629 to go</text>
 </g>
-<rect x="612" y="36" width="596" height="328" rx="22" fill="#FFFFFF" stroke="rgba(20,33,22,.10)" filter="url(#sh)"/>
-<rect x="728" y="58" width="456" height="42" rx="16" fill="#E9F5DD"/><rect x="1168" y="84" width="16" height="16" rx="4" fill="#E9F5DD"/>
-<text x="750" y="84" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#15201A" >We need a new experiment for the cart page. What can we do?</text>
-<text x="640" y="136" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16.5" fill="#15201A" font-weight="700">My pick: the one page checkout form, for Email shoppers.</text>
-<rect x="640" y="152" width="544" height="62" rx="12" fill="#FBF1D8" stroke="#D9A437" stroke-dasharray="4 3"/>
-<text x="658" y="180" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#15201A" font-weight="800">+19</text><text x="658" y="200" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#3C453C" >orders a week, a guess</text>
-<text x="838" y="180" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#15201A" font-weight="800">-14 to +52</text><text x="838" y="200" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#3C453C" >likely range</text>
-<text x="1030" y="180" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#15201A" font-weight="800">8 weeks</text><text x="1030" y="200" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#3C453C" >to test</text>
-<text x="640" y="244" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#15201A" ><tspan font-weight="700">Why</tspan>  Your test review says people buy when you remove typing.</text>
-<text x="640" y="272" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#15201A" ><tspan font-weight="700">Also</tspan>  Size reminder in the basket, +11. Five of eight shoppers went back to check.</text>
-<text x="640" y="300" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#15201A" ><tspan font-weight="700" fill="#B4481C">Skip</tspan>  Dropping the newsletter step. Your strategy says to keep sign-ups.</text>
-<line x1="640" y1="320" x2="1184" y2="320" stroke="rgba(20,33,22,.08)"/>
-<text x="640" y="345" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#717C70" >Read: 22 past tests, strategy-2027, checkout interviews, test review deck</text>
+<rect x="612" y="36" width="596" height="328" rx="22" fill="#FFFFFF" stroke="rgba(0,0,0,.04)" filter="url(#sh)"/>
+<rect x="728" y="58" width="456" height="42" rx="16" fill="#E1F4EC"/><rect x="1168" y="84" width="16" height="16" rx="4" fill="#E1F4EC"/>
+<text x="750" y="84" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#09090B" >We need a new experiment for the cart page. What can we do?</text>
+<text x="640" y="136" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16.5" fill="#09090B" font-weight="700">My pick: the one page checkout form, for Email shoppers.</text>
+<rect x="640" y="152" width="544" height="62" rx="12" fill="#FEF3DF" stroke="#E89A1C" stroke-dasharray="4 3"/>
+<text x="658" y="180" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#09090B" font-weight="800">+19</text><text x="658" y="200" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#3F3F46" >orders a week, a guess</text>
+<text x="838" y="180" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#09090B" font-weight="800">-14 to +52</text><text x="838" y="200" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#3F3F46" >likely range</text>
+<text x="1030" y="180" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#09090B" font-weight="800">8 weeks</text><text x="1030" y="200" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#3F3F46" >to test</text>
+<text x="640" y="244" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#09090B" ><tspan font-weight="700">Why</tspan>  Your test review says people buy when you remove typing.</text>
+<text x="640" y="272" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#09090B" ><tspan font-weight="700">Also</tspan>  Size reminder in the basket, +11. Five of eight shoppers went back to check.</text>
+<text x="640" y="300" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#09090B" ><tspan font-weight="700" fill="#B91C1C">Skip</tspan>  Dropping the newsletter step. Your strategy says to keep sign-ups.</text>
+<line x1="640" y1="320" x2="1184" y2="320" stroke="rgba(0,0,0,.08)"/>
+<text x="640" y="345" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#63636B" >Read: 22 past tests, strategy-2027, checkout interviews, test review deck</text>
 </svg>

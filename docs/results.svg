@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
-<rect width="960" height="440" rx="18" fill="#F6F8F4"/>
-<text x="32" y="40" font-size="19" font-weight="700" fill="#15201A">Holdout: 10 simulated shops nothing was tuned on</text>
-<text x="32" y="64" font-size="13" fill="#566055">Bar: true extra orders of the 5 ideas it put first, as a share of the best 5 possible. Right: reworded traps it set aside.</text>
-<text x="32" y="113" font-size="14" fill="#15201A">Claude Sonnet 5.5 picks, code estimates</text>
-<rect x="330" y="98" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="98" width="276" height="20" rx="6" fill="#5DB021"/>
-<text x="744" y="113" font-size="14" font-weight="700" fill="#15201A">69%</text>
-<text x="928" y="113" font-size="14" text-anchor="end" fill="#566055">27 of 30 traps</text>
-<text x="32" y="157" font-size="14" fill="#15201A">DeepSeek V4.1 Flash picks, code estimates</text>
-<rect x="330" y="142" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="142" width="271" height="20" rx="6" fill="#5DB021"/>
-<text x="744" y="157" font-size="14" font-weight="700" fill="#15201A">68%</text>
-<text x="928" y="157" font-size="14" text-anchor="end" fill="#566055">17 of 30 traps</text>
-<text x="32" y="201" font-size="14" fill="#15201A">Claude Sonnet 5.5 estimates itself</text>
-<rect x="330" y="186" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="186" width="265" height="20" rx="6" fill="#5DB021"/>
-<text x="744" y="201" font-size="14" font-weight="700" fill="#15201A">66%</text>
-<text x="928" y="201" font-size="14" text-anchor="end" fill="#566055">27 of 30 traps</text>
-<text x="32" y="245" font-size="14" fill="#15201A">DeepSeek V4.1 Flash estimates itself</text>
-<rect x="330" y="230" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="230" width="239" height="20" rx="6" fill="#5DB021"/>
-<text x="744" y="245" font-size="14" font-weight="700" fill="#15201A">60%</text>
-<text x="928" y="245" font-size="14" text-anchor="end" fill="#566055">17 of 30 traps</text>
-<text x="32" y="289" font-size="14" fill="#15201A">Biggest page first</text>
-<rect x="330" y="274" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="274" width="141" height="20" rx="6" fill="#B9C2B5"/>
-<text x="744" y="289" font-size="14" font-weight="700" fill="#15201A">35%</text>
-<text x="928" y="289" font-size="14" text-anchor="end" fill="#566055">0 of 30 traps</text>
-<text x="32" y="333" font-size="14" fill="#15201A">Rules (same page, pooled)</text>
-<rect x="330" y="318" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="318" width="135" height="20" rx="6" fill="#4485B6"/>
-<text x="744" y="333" font-size="14" font-weight="700" fill="#15201A">34%</text>
-<text x="928" y="333" font-size="14" text-anchor="end" fill="#566055">0 of 30 traps</text>
-<text x="32" y="377" font-size="14" fill="#15201A">Random order</text>
-<rect x="330" y="362" width="400" height="20" rx="6" fill="#E6EAE2"/>
-<rect x="330" y="362" width="125" height="20" rx="6" fill="#B9C2B5"/>
-<text x="744" y="377" font-size="14" font-weight="700" fill="#15201A">31%</text>
+<rect width="960" height="440" rx="18" fill="#F2F2F7"/>
+<text x="32" y="40" font-size="19" font-weight="700" fill="#09090B">Holdout: 10 simulated shops nothing was tuned on</text>
+<text x="32" y="64" font-size="13" fill="#63636B">Bar: true extra orders of the 5 ideas it put first, as a share of the best 5 possible. Right: reworded traps it set aside.</text>
+<text x="32" y="113" font-size="14" fill="#09090B">Claude Sonnet 5.5 picks, code estimates</text>
+<rect x="330" y="98" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="98" width="276" height="20" rx="6" fill="#10B981"/>
+<text x="744" y="113" font-size="14" font-weight="700" fill="#09090B">69%</text>
+<text x="928" y="113" font-size="14" text-anchor="end" fill="#63636B">27 of 30 traps</text>
+<text x="32" y="157" font-size="14" fill="#09090B">DeepSeek V4.1 Flash picks, code estimates</text>
+<rect x="330" y="142" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="142" width="271" height="20" rx="6" fill="#10B981"/>
+<text x="744" y="157" font-size="14" font-weight="700" fill="#09090B">68%</text>
+<text x="928" y="157" font-size="14" text-anchor="end" fill="#63636B">17 of 30 traps</text>
+<text x="32" y="201" font-size="14" fill="#09090B">Claude Sonnet 5.5 estimates itself</text>
+<rect x="330" y="186" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="186" width="265" height="20" rx="6" fill="#10B981"/>
+<text x="744" y="201" font-size="14" font-weight="700" fill="#09090B">66%</text>
+<text x="928" y="201" font-size="14" text-anchor="end" fill="#63636B">27 of 30 traps</text>
+<text x="32" y="245" font-size="14" fill="#09090B">DeepSeek V4.1 Flash estimates itself</text>
+<rect x="330" y="230" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="230" width="239" height="20" rx="6" fill="#10B981"/>
+<text x="744" y="245" font-size="14" font-weight="700" fill="#09090B">60%</text>
+<text x="928" y="245" font-size="14" text-anchor="end" fill="#63636B">17 of 30 traps</text>
+<text x="32" y="289" font-size="14" fill="#09090B">Biggest page first</text>
+<rect x="330" y="274" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="274" width="141" height="20" rx="6" fill="#A1A1AA"/>
+<text x="744" y="289" font-size="14" font-weight="700" fill="#09090B">35%</text>
+<text x="928" y="289" font-size="14" text-anchor="end" fill="#63636B">0 of 30 traps</text>
+<text x="32" y="333" font-size="14" fill="#09090B">Rules (same page, pooled)</text>
+<rect x="330" y="318" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="318" width="135" height="20" rx="6" fill="#A1A1AA"/>
+<text x="744" y="333" font-size="14" font-weight="700" fill="#09090B">34%</text>
+<text x="928" y="333" font-size="14" text-anchor="end" fill="#63636B">0 of 30 traps</text>
+<text x="32" y="377" font-size="14" fill="#09090B">Random order</text>
+<rect x="330" y="362" width="400" height="20" rx="6" fill="#E1E1E8"/>
+<rect x="330" y="362" width="125" height="20" rx="6" fill="#A1A1AA"/>
+<text x="744" y="377" font-size="14" font-weight="700" fill="#09090B">31%</text>
 </svg>

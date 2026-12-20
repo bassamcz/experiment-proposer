@@ -18,7 +18,7 @@ def test_pages_render_and_escape_data(home):
     b.briefs[0] = b.briefs[0] | {"title": "<script>x</script>"}
     for html in (page.home(b), page.detail(b, b.briefs[0]), page.connections(b)):
         assert "<script>x</script>" not in html and "\u2014" not in html and "\u2013" not in html
-    assert "best guess" in page.home(b) and "Blue is measured" in page.detail(b, b.briefs[0])
+    assert "best guess" in page.home(b) and "Grey is measured" in page.detail(b, b.briefs[0])
     for x in b.briefs:
         assert "nan" not in page.detail(b, x).lower().replace("finance", "")
 

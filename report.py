@@ -29,20 +29,20 @@ def main():
     W, top, bar_x, bar_w, rh = 960, 92, 330, 400, 44
     H = top + rh * len(rows) + 40
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Inter,ui-sans-serif,system-ui,sans-serif">',
-           f'<rect width="{W}" height="{H}" rx="18" fill="#F6F8F4"/>',
-           '<text x="32" y="40" font-size="19" font-weight="700" fill="#15201A">Holdout: 10 simulated shops nothing was tuned on</text>',
-           '<text x="32" y="64" font-size="13" fill="#566055">Bar: true extra orders of the 5 ideas it put first, as a share of the best 5 possible.'
+           f'<rect width="{W}" height="{H}" rx="18" fill="#F2F2F7"/>',
+           '<text x="32" y="40" font-size="19" font-weight="700" fill="#09090B">Holdout: 10 simulated shops nothing was tuned on</text>',
+           '<text x="32" y="64" font-size="13" fill="#63636B">Bar: true extra orders of the 5 ideas it put first, as a share of the best 5 possible.'
            ' Right: reworded traps it set aside.</text>']
     for n, (name, v, traps) in enumerate(rows):
         y = top + n * rh
         llm = "Sonnet" in name or "DeepSeek" in name
-        colour = "#5DB021" if llm else "#4485B6" if name.startswith("Rules") else "#B9C2B5"
-        out += [f'<text x="32" y="{y + 21}" font-size="14" fill="#15201A">{esc(name)}</text>',
-                f'<rect x="{bar_x}" y="{y + 6}" width="{bar_w}" height="20" rx="6" fill="#E6EAE2"/>',
+        colour = "#10B981" if llm else "#A1A1AA"
+        out += [f'<text x="32" y="{y + 21}" font-size="14" fill="#09090B">{esc(name)}</text>',
+                f'<rect x="{bar_x}" y="{y + 6}" width="{bar_w}" height="20" rx="6" fill="#E1E1E8"/>',
                 f'<rect x="{bar_x}" y="{y + 6}" width="{max(2, bar_w * v):.0f}" height="20" rx="6" fill="{colour}"/>',
-                f'<text x="{bar_x + bar_w + 14}" y="{y + 21}" font-size="14" font-weight="700" fill="#15201A">{v:.0%}</text>']
+                f'<text x="{bar_x + bar_w + 14}" y="{y + 21}" font-size="14" font-weight="700" fill="#09090B">{v:.0%}</text>']
         if traps:
-            out.append(f'<text x="{W - 32}" y="{y + 21}" font-size="14" text-anchor="end" fill="#566055">{traps[0]} of {traps[1]} traps</text>')
+            out.append(f'<text x="{W - 32}" y="{y + 21}" font-size="14" text-anchor="end" fill="#63636B">{traps[0]} of {traps[1]} traps</text>')
     out.append("</svg>")
     os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
     open(os.path.join(HERE, "docs", "results.svg"), "w").write("\n".join(out))

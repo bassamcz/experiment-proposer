@@ -1,6 +1,6 @@
 """The web pages, in the Watchdog Board style: experiments on the left, the chat always on the right.
 
-Measured numbers are blue, guesses are amber and dashed, and the two never share a box.
+Measured numbers are grey, guesses are amber and dashed, and the two never share a box.
 """
 import html
 import json
@@ -283,7 +283,7 @@ def detail(br, b):
               "not_now": '<div class="problem">Not suggested now: similar tests lost here, so the best guess is a loss.</div>'}.get(b["group"], "")
     table = "".join(f'<tr><td><a href="/test/{esc(t["id"])}">{esc(t["id"])}</a></td><td>{esc(t["title"])}<small>{esc(t["surface"])} page, {"all visitors" if t["segment"] == "all" else esc(t["segment"])}</small></td>'
                     f'<td class="n">{pc(t["lift"])}<small>{pc(t["ci_low"])} to {pc(t["ci_high"])}</small></td><td>{verdict(t).capitalize()}</td></tr>' for t in tests)
-    past = (f'{forest(b)}<p class="cap">Blue is measured: the dot is the result, the line its 95% range. Amber is the guess for this idea, with its 80% range.</p>'
+    past = (f'{forest(b)}<p class="cap">Grey is measured: the dot is the result, the line its 95% range. Amber is the guess for this idea, with its 80% range.</p>'
             f'<details class="more"><summary>See the numbers</summary><div class="scroll"><table><thead><tr><th>Test</th><th>Change</th><th class="n">Lift</th><th>Result</th></tr></thead><tbody>{table}</tbody></table></div></details>'
             if tests else "<p>No past test is like this one. The guess starts at no change, with a wide range.</p>")
     if sh:
